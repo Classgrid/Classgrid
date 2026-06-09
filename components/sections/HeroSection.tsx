@@ -73,27 +73,26 @@ export function HeroSection({
           variants={{
             hidden: {},
             visible: {
-              transition: { staggerChildren: 0.08, delayChildren: 0.1 },
+              transition: { staggerChildren: 0.06, delayChildren: 0.05 },
             },
           }}
         >
           {typeof headline === "string"
             ? headline.split(" ").map((word, wordIndex) => (
-                <span key={wordIndex} className="inline-block overflow-hidden pb-4 -mb-4 mr-[0.25em] align-bottom">
-                  <motion.span
-                    variants={{
-                      hidden: { y: "120%", opacity: 0 },
-                      visible: {
-                        y: "0%",
-                        opacity: 1,
-                        transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-                      },
-                    }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.span>
-                </span>
+                <motion.span
+                  key={wordIndex}
+                  variants={{
+                    hidden: { opacity: 0, y: -18 },
+                    visible: {
+                      opacity: 1,
+                      y: 0,
+                      transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+                    },
+                  }}
+                  className="inline-block mr-[0.25em]"
+                >
+                  {word}
+                </motion.span>
               ))
             : headline}
         </motion.h1>
