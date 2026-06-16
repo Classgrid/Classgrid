@@ -11,7 +11,10 @@ async function run() {
     const db = mongoose.connection.db;
     const collection = db.collection('supporttickets'); 
 
-    const ticketId = new mongoose.Types.ObjectId("6a3127367231c6f781230cc3");
+    const ticketId = new mongoose.Types.ObjectId("6a312c9f7231c6f781230cfc");
+
+    const adminReply = `<p>Just checking in on this issue! Did the IndexedDB clearing steps solve the endless loop? If it worked, you can go ahead and mark this ticket as "Resolved". Otherwise, let me know and I will force a manual backend token invalidation.</p>
+<p>Regards,<br/>Nikhil Shinde<br/>Classgrid Support Team</p>`;
 
     const result = await collection.updateOne(
       { _id: ticketId },
@@ -22,14 +25,13 @@ async function run() {
             author: "Nikhil Shinde",
             role: "admin",
             avatar: "https://bumxgscngzjadyozdpce.supabase.co/storage/v1/object/public/LOGO%20AND%20%20SVG/201196389.jpg",
-            body: "<p>Hello! We have received your automated escalation regarding the Google SSO loop. Our engineering team is currently investigating the server logs for this issue. We have temporarily cleared the backend cache for your account. Please try logging in via incognito mode and let us know if you still face the issue.</p>",
+            body: adminReply,
             date: new Date(),
             footer: "",
             attachments: []
           } 
         },
         $set: {
-          status: "in_progress",
           lastComment: new Date()
         }
       }
@@ -37,7 +39,6 @@ async function run() {
     
     console.log("Update Result:", result);
     
-    // Push to replies array just in case
     await collection.updateOne(
         { _id: ticketId },
         {
@@ -46,7 +47,7 @@ async function run() {
                     _id: new mongoose.Types.ObjectId(),
                     authorName: "Nikhil Shinde",
                     authorRole: "admin",
-                    message: "<p>Hello! We have received your automated escalation regarding the Google SSO loop. Our engineering team is currently investigating the server logs for this issue. We have temporarily cleared the backend cache for your account. Please try logging in via incognito mode and let us know if you still face the issue.</p>",
+                    message: adminReply,
                     createdAt: new Date(),
                     attachments: []
                 }
@@ -54,7 +55,7 @@ async function run() {
         }
     );
 
-    console.log("Successfully replied to ticket!");
+    console.log("Successfully replied to ticket with a follow-up message!");
   } catch(e) {
     console.error("Error:", e);
   } finally {
