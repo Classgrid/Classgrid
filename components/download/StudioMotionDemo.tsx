@@ -48,6 +48,7 @@ import {
   Library,
   ListFilter,
   ListTree,
+  Maximize2,
   Mic,
   Minus,
   MoreVertical,
@@ -299,6 +300,11 @@ const CodeMark = () => (
 // ---------------------------------------------------------------------------------------------------------------
 // The pieces of a reply
 
+/** Takes the page to a moment of the demo (given by the window, used by the rows inside it) */
+const GoTo = React.createContext<(moment: Moment) => void>(() => {});
+/** The moment a step belongs to: a click on the step shows it (its file, its terminal run, its page) */
+const momentOf = (step: Step): Moment => (step.kind === "command" ? "test" : step.kind === "browser" ? "done" : step.kind === "edit" ? "files" : "chat");
+
 /** The user's message: the bubble, and a sent file as the app's file card under it */
 function Question({ n, file }: { n: number; file?: string }) {
   return (
@@ -377,6 +383,7 @@ function Thinking({ n, seconds, plain = false }: { n: number; seconds: number; p
  * `plain`: the finished row, as it shows when a finished reply's steps are opened again.
  */
 function StepRow({ step, plain = false }: { step: Step; plain?: boolean }) {
+  const goTo = React.useContext(GoTo);
   const edit = step.kind === "edit";
   const quiet = step.kind === "read" || step.kind === "command";
   const dot = quiet ? "bg-[#6b7280]/40 dark:bg-[#ededed]/40" : "bg-slate-300 dark:bg-[#4a4a4a]";
@@ -391,7 +398,11 @@ function StepRow({ step, plain = false }: { step: Step; plain?: boolean }) {
     </>
   ) : null;
   return (
-    <div data-d={plain ? undefined : "step"} className={cn("relative -ml-1 flex cursor-pointer items-center gap-3 p-1 pr-3 text-[14px]", words, !plain && HID)}>
+    <div
+      data-d={plain ? undefined : "step"}
+      onClick={() => goTo(momentOf(step))}
+      className={cn("relative -ml-1 flex cursor-pointer items-center gap-3 rounded-md p-1 pr-3 text-[14px] transition-colors hover:bg-black/[0.04] dark:hover:bg-white/[0.05]", words, !plain && HID)}
+    >
       <span className="flex h-8 w-8 shrink-0 items-center justify-center">
         <span className={cn("h-1.5 w-1.5 rounded-full", dot)} />
       </span>
@@ -497,6 +508,8 @@ export function StudioMotionDemo() {
   // The sidebar and the workspace, when the visitor opened or closed them by hand (it wins over the timeline)
   const [sideMine, setSideMine] = useState<"open" | "closed" | null>(null);
   const [paneMine, setPaneMine] = useState<"open" | "closed" | null>(null);
+  // The project's folder in the sidebar, open or closed
+  const [folderOpen, setFolderOpen] = useState(true);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -716,6 +729,7 @@ export function StudioMotionDemo() {
   };
 
   return (
+    <GoTo.Provider value={goTo}>
     <section className="border-b border-border [&_a]:cursor-pointer [&_button]:cursor-pointer" aria-label="Classgrid Studio at work">
       {/* The track: the page scrolls twelve screens through it, so each moment has time to be seen, while the
           window stays held */}
@@ -767,14 +781,23 @@ export function StudioMotionDemo() {
                   <div className="flex h-full w-[256px] flex-col">
                     {/* Only the name, with no logo in front of it */}
                     <div className="flex h-14 shrink-0 items-center px-4">
-                      <span data-d="aside-reveal" className={cn("flex-1 pl-2 text-2xl font-semibold leading-none tracking-tight text-black dark:text-white", SIDE_HID)}>
+                      <span data-d="aside-reveal" className={cn("min-w-0 flex-1 pl-2 text-2xl font-semibold leading-none tracking-tight text-black dark:text-white", SIDE_HID)}>
                         Classgrid
                       </span>
-                      <span data-d="aside-reveal" className={cn("flex items-center gap-1", MUTED, SIDE_HID)}>
-                        <span className="flex size-7 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
+                      {/* Back, forward (nothing to go forward to yet), search and collapse: the same four as on the home page preview */}
+                      <span data-d="aside-reveal" className={cn("flex shrink-0 items-center gap-0.5", MUTED, SIDE_HID)}>
+                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
+                          <ArrowLeft className="size-4" />
+                        </span>
+                        <span className="flex size-6 items-center justify-center opacity-40">
+                          <ArrowRight className="size-4" />
+                        </span>
+                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
                           <Search className="size-4" />
                         </span>
-                        <ChevronsUpDown className="size-4" />
+                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
+                          <ChevronsUpDown className="size-4" />
+                        </span>
                       </span>
                     </div>
                     <div className="mx-2 mb-3 shrink-0 border-b border-[#d4d4d8]/50 pb-3 dark:border-white/[0.07]">
@@ -794,12 +817,17 @@ export function StudioMotionDemo() {
                         <ListFilter className="h-3.5 w-3.5" />
                         <FolderPlus className="ml-2 h-3.5 w-3.5" />
                       </div>
-                      <div data-d="aside-reveal" className={cn("flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}>
+                      <div
+                        data-d="aside-reveal"
+                        onClick={() => setFolderOpen((v) => !v)}
+                        className={cn("group/folder flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}
+                      >
                         <Folder className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 flex-1 truncate">{PROJECT}</span>
-                        <ChevronDown className={cn("h-3.5 w-3.5", MUTED)} />
+                        <Plus className={cn("h-3.5 w-3.5 opacity-0 transition-opacity group-hover/folder:opacity-100", MUTED)} />
+                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", MUTED, !folderOpen && "-rotate-90")} />
                       </div>
-                      <div className="pl-4">
+                      <div className={cn("pl-4", !folderOpen && "hidden")}>
                         {/* The open chat: small dots while Classgrid AI answers, its time when it is done */}
                         <div data-d="aside-reveal" className={cn("flex h-8 items-center gap-2 rounded-md bg-[#eaeaea] px-2 text-sm font-medium dark:bg-[#262626]", SIDE_HID)}>
                           <span className="min-w-0 flex-1 truncate">{CHAT_TITLE}</span>
@@ -820,6 +848,9 @@ export function StudioMotionDemo() {
                             <span className={cn("shrink-0 text-xs", MUTED)}>{c.time}</span>
                           </div>
                         ))}
+                        <div data-d="aside-reveal" className={cn("cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium hover:bg-[#eaeaea] dark:hover:bg-[#262626]", MUTED, SIDE_HID)}>
+                          Show 1 more
+                        </div>
                       </div>
                       <div data-d="aside-reveal" className={cn("mt-1 flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", MUTED, SIDE_HID)}>
                         <Folder className="h-4 w-4 shrink-0" />
@@ -828,11 +859,11 @@ export function StudioMotionDemo() {
                       </div>
                     </div>
 
-                    {/* The person: a round avatar with their initial, their name, and the bell */}
+                    {/* The account: the Classgrid logo, the name "Classgrid", and the bell */}
                     <div className={cn("flex shrink-0 items-center gap-2.5 border-t p-3 pl-5", LINE)}>
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">G</span>
+                      <img src="/logo.png" alt="" className="h-8 w-8 shrink-0 object-contain" />
                       <span data-d="aside-reveal" className={cn("min-w-0 flex-1 truncate text-sm font-medium", SIDE_HID)}>
-                        Guest
+                        Classgrid
                       </span>
                       <span data-d="aside-reveal" className={cn("flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}>
                         <Bell className="h-4 w-4" />
@@ -860,9 +891,9 @@ export function StudioMotionDemo() {
                         <CodeMark />
                         Open
                       </span>
-                      <span className={ICON_BTN}>
+                      <button type="button" onClick={() => goTo("files")} aria-label="Overview" className={ICON_BTN}>
                         <ClipboardList className="h-4 w-4" />
-                      </span>
+                      </button>
                       <button type="button" onClick={togglePane} aria-label="Show the workspace" className={ICON_BTN}>
                         <PanelRightOpen className="h-4 w-4" />
                       </button>
@@ -947,12 +978,17 @@ export function StudioMotionDemo() {
                       onSubmit={sendToStudio}
                       className="@container relative mx-auto w-full rounded-2xl border border-[#d4d4d8] bg-white shadow-sm transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.14] dark:bg-[#1e1e1e] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
                     >
-                      <input
+                      {/* A taller box, as in the app: the words start at the top and the buttons sit under them. Enter sends. */}
+                      <textarea
+                        rows={2}
                         value={mine}
                         onChange={(e) => setMine(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" && !e.shiftKey) sendToStudio(e);
+                        }}
                         aria-label="Message Classgrid Studio"
                         placeholder="Ask a question..."
-                        className="mb-12 block min-h-[40px] w-full bg-transparent px-4 pb-1 pt-4 text-sm outline-none placeholder:text-[#6b7280] dark:placeholder:text-[#ededed]/60"
+                        className="mb-12 block min-h-[72px] w-full resize-none bg-transparent px-4 pb-1 pt-4 text-[15px] leading-6 outline-none [scrollbar-width:none] placeholder:text-[#6b7280] dark:placeholder:text-[#ededed]/60"
                       />
                       <div className={cn("absolute bottom-3 left-4 flex items-center gap-1", MUTED)} aria-hidden>
                         <span data-d="clip" className={ROUND_BTN}>
@@ -1015,7 +1051,10 @@ export function StudioMotionDemo() {
                       <span className={cn(ICON_BTN, MUTED)}>
                         <Plus className="h-4 w-4" />
                       </span>
-                      <button type="button" onClick={togglePane} aria-label="Close the workspace" className={cn(ICON_BTN, MUTED, "ml-auto")}>
+                      <span className={cn(ICON_BTN, MUTED, "ml-auto cursor-pointer")} title="Full size">
+                        <Maximize2 className="h-4 w-4" />
+                      </span>
+                      <button type="button" onClick={togglePane} aria-label="Close the workspace" className={cn(ICON_BTN, MUTED)}>
                         <PanelRightClose className="h-4 w-4" />
                       </button>
                     </div>
@@ -1185,5 +1224,6 @@ export function StudioMotionDemo() {
         </div>
       </div>
     </section>
+    </GoTo.Provider>
   );
 }
