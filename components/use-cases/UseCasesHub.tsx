@@ -47,7 +47,7 @@ export function UseCasesHub({ useCases }: { useCases: UseCase[] }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search..."
-              className="h-12 w-full rounded-xl border border-black/10 bg-white pl-11 pr-4 text-[15px] text-black outline-none transition-colors placeholder:text-black/40 focus:border-black/30 dark:border-white/10 dark:bg-[#0a0a0a] dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/30"
+              className="h-12 w-full rounded-xl border border-black/10 bg-white pl-11 pr-4 text-[15px] text-black outline-none transition-colors placeholder:text-black/40 focus:border-black/30 dark:border-white/10 dark:bg-[#181818] dark:text-white dark:placeholder:text-white/40 dark:focus:border-white/30"
             />
           </label>
 
@@ -80,7 +80,7 @@ export function UseCasesHub({ useCases }: { useCases: UseCase[] }) {
               <Link
                 key={item.slug}
                 href={`/use-cases/${item.slug}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition-colors hover:border-black/30 dark:border-white/10 dark:bg-[#0a0a0a] dark:hover:border-white/30"
+                className="group flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition-colors hover:border-black/30 dark:border-white/10 dark:bg-[#181818] dark:hover:border-white/30"
               >
                 <div className="flex aspect-[4/3] items-center justify-center bg-black/[0.03] dark:bg-white/[0.03]">
                   <span className="flex h-20 w-20 items-center justify-center rounded-2xl border border-black/10 bg-white text-black transition-transform duration-300 group-hover:scale-105 dark:border-white/10 dark:bg-black dark:text-white">

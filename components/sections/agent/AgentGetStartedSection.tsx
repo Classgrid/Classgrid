@@ -31,7 +31,7 @@ const STEPS = [
 
 export function AgentGetStartedSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32 lg:pb-40">
         <Reveal className="text-center">
           <h2 className="text-balance text-4xl font-medium tracking-[-0.035em] md:text-5xl lg:text-[64px]">
@@ -45,7 +45,7 @@ export function AgentGetStartedSection() {
         <div className="mx-auto mt-12 grid max-w-[1520px] gap-5 md:mt-16 md:grid-cols-3 lg:gap-9">
           {STEPS.map((step, i) => (
             <Reveal key={step.title} delay={i * 0.08}>
-              <div className="flex h-full flex-col rounded-2xl border border-black/10 p-6 md:p-7 dark:border-white/10 dark:bg-[#0f0f0f]">
+              <div className="flex h-full flex-col rounded-2xl border border-black/10 p-6 md:p-7 dark:border-white/10 dark:bg-[#1e1e1e]">
                 <h3 className="text-3xl font-medium tracking-[-0.02em] md:text-[40px] md:leading-[1.15]">
                   {step.title}
                 </h3>

@@ -186,15 +186,10 @@
     { "name": "Microsoft Outlook", "line": "Read and send email, create meetings" },
     { "name": "Microsoft Teams", "line": "Read and send channel messages" },
     { "name": "Zoom", "line": "List and create Zoom meetings" },
-    { "name": "WhatsApp Business", "line": "Send texts from your Business account" },
     { "name": "Vercel", "line": "Create projects and deploy branches" },
-    { "name": "Canva", "line": "Create new designs and export them" },
-    { "name": "Spotify", "line": "Search music and control playback" },
     { "name": "YouTube", "line": "Search videos and read comments" },
     { "name": "Supabase", "line": "Run SQL queries on your projects" },
-    { "name": "Sanity CMS", "line": "Query, create and update documents" },
-    { "name": "Facebook Pages", "line": "Publish posts and reply to comments" },
-    { "name": "Instagram Business", "line": "Publish image posts and read insights" }
+    { "name": "Sanity CMS", "line": "Query, create and update documents" }
   ],
   "tasksHeading": "Try one of these",
   "exampleTasks": [
@@ -243,7 +238,7 @@
     "Its answers are not only plain text. When it helps, it shows proper cards inside the chat: charts and diagrams, flashcards you can flip, quizzes you can tap to answer, a day-by-day planner with tick-boxes, a countdown to a date, live weather, a live stock price, a map with a pin, star ratings and score bars, and even small interactive cards it builds itself, like a poll, a calculator or a quick game. Maths is shown with proper symbols, the way it looks in print.",
     "It can work for you in the background, for a long time. If a job needs waiting, like waiting for your reply or for a later time, the agent can pause, wake up later and carry on, for up to two days. When it finishes, it tells you \"Task completed\" and gives you the link to the chat. You can also email your work to its own address, agent@classgrid.in, and it will pick it up and work on it.",
     "It can send you reminders. You can ask it to remind you once, every day, every week or on the days you pick. At that time you get the reminder by email, and on WhatsApp too if you have verified your number. The reminder text is written when you set it up, so it is perfect for \"pay the electricity bill tonight\" or \"call the client at 4\", not for fresh news every morning.",
-    "It can work inside the apps you already use, once you connect them from the AI Hub. With Gmail it can read and send your emails. With Google Drive it can find and read your files. With Google Calendar it can tell you your day and add events. It also connects to Notion, Slack, GitHub, Google Classroom, Google Meet, Google Forms, Outlook, Microsoft Teams, Zoom, Canva, Spotify, YouTube, Supabase, Sanity, Facebook Pages, Instagram Business, Vercel and WhatsApp Business. You can see all of them on the Plugins page.",
+    "It can work inside the apps you already use, once you connect them from the AI Hub. With Gmail it can read and send your emails. With Google Drive it can find and read your files. With Google Calendar it can tell you your day and add events. It also connects to Notion, Slack, GitHub, Google Classroom, Google Meet, Google Forms, Outlook, Microsoft Teams, Zoom, YouTube, Supabase, Sanity and Vercel. You can see all of them on the Plugins page.",
     "You choose how smart or how fast it should be. \"Auto\" picks the best model for each message by itself, or you can pick one yourself: Claude (Haiku, Sonnet, Opus and the most powerful one, Fable), DeepSeek, and more than ten other well-known models. Claude models are on Pro and Max. You can switch any time, even in the middle of a chat.",
     "It keeps your work tidy and private. Every file you upload or the agent makes is saved in your Library, where you can search and sort them. You can teach the agent about yourself, like your name, your job and how you like answers, and it will remember that in every chat. If you want a chat that is not saved at all, you can open an Incognito chat, and it disappears when you close it. You can delete any chat and disconnect any app whenever you want.",
     "You can also reach the agent on WhatsApp. After you verify your number, you can call the Classgrid number on WhatsApp, tell it what you need, hang up, and get the result back on WhatsApp. You can share any chat as a read-only link, or invite up to three other people into the same chat so you all work with the agent together.",

@@ -98,7 +98,7 @@ export function SolutionDocShell({
   const allItem = { href: "/solutions", label: "All solutions", icon: LayoutGrid };
 
   return (
-    <div className="min-h-screen bg-background text-foreground dark:bg-black">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Phones: the side menu becomes a row of links */}
       <div className="border-b border-border/60 px-4 py-3 lg:hidden">
         <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">

@@ -3,25 +3,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* The colours are Classgrid Studio mode's own, so the website and the app look like one product (owner,
+   2026-11-28). Light: page #fbfbf8, side surfaces #f8f8f4, hover #eaeaea, cards white. Dark: page #121212, side
+   surfaces #181818, hover #262626, cards #1e1e1e. */
 :root {
   --radius: 0.75rem;
-  --background: #FFFFFF;
+  --background: #fbfbf8;
   --foreground: #000000;
-  --card: #FFFFFF;
+  --card: #ffffff;
   --card-foreground: #000000;
-  --popover: #FFFFFF;
+  --popover: #ffffff;
   --popover-foreground: #000000;
   --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #F5F5F5;
+  --secondary: #f8f8f4;
   --secondary-foreground: #000000;
-  --muted: #F5F5F5;
-  --muted-foreground: #666666;
-  --accent: #F5F5F5;
+  --muted: #f1f1ef;
+  --muted-foreground: #6b7280;
+  --accent: #eaeaea;
   --accent-foreground: #000000;
   --destructive: #ef4444;
-  --border: #EAEAEA;
-  --input: #EAEAEA;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: #d4d4d8;
   --ring: #a1a1a1;
   --chart-1: oklch(0.68 0.18 255);
   --chart-2: oklch(0.74 0.13 220);
@@ -31,19 +34,19 @@
 }
 
 .dark {
-  --background: #000000;
+  --background: #121212;
   --foreground: #ffffff;
-  --card: #111111;
+  --card: #1e1e1e;
   --card-foreground: #ffffff;
-  --popover: #0f0f0f;
+  --popover: #1e1e1e;
   --popover-foreground: #ffffff;
   --primary: #ffffff;
   --primary-foreground: #000000;
-  --secondary: #0f0f0f;
+  --secondary: #181818;
   --secondary-foreground: #ffffff;
-  --muted: #141414;
+  --muted: #181818;
   --muted-foreground: #ededed;
-  --accent: #222222;
+  --accent: #262626;
   --accent-foreground: #ffffff;
   --destructive: #f43f5e;
   --border: rgba(255, 255, 255, 0.14);
@@ -58,36 +61,36 @@
 
 .light {
   --radius: 0.75rem;
-  --background: #FFFFFF;
+  --background: #fbfbf8;
   --foreground: #000000;
-  --card: #FFFFFF;
+  --card: #ffffff;
   --card-foreground: #000000;
-  --popover: #FFFFFF;
+  --popover: #ffffff;
   --popover-foreground: #000000;
   --primary: #000000;
   --primary-foreground: #ffffff;
-  --secondary: #F5F5F5;
+  --secondary: #f8f8f4;
   --secondary-foreground: #000000;
-  --muted: #F5F5F5;
-  --muted-foreground: #666666;
-  --accent: #F5F5F5;
+  --muted: #f1f1ef;
+  --muted-foreground: #6b7280;
+  --accent: #eaeaea;
   --accent-foreground: #000000;
   --destructive: #ef4444;
-  --border: #EAEAEA;
-  --input: #EAEAEA;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: #d4d4d8;
   --ring: #a1a1a1;
   --chart-1: oklch(0.68 0.18 255);
   --chart-2: oklch(0.74 0.13 220);
   --chart-3: oklch(0.78 0.14 180);
   --chart-4: oklch(0.72 0.18 300);
   --chart-5: oklch(0.78 0.16 75);
-  --sidebar: #FFFFFF;
+  --sidebar: #f8f8f4;
   --sidebar-foreground: #000000;
   --sidebar-primary: #000000;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #F5F5F5;
+  --sidebar-accent: #eaeaea;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #EAEAEA;
+  --sidebar-border: rgba(0, 0, 0, 0.1);
   --sidebar-ring: #a1a1a1;
 }
 

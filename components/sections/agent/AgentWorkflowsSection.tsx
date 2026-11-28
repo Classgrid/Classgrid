@@ -17,7 +17,7 @@ const CHAT_APP_URL = "https://chat.classgrid.in";
 
 export function AgentWorkflowsSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 py-24 md:px-10 md:py-32 lg:py-40">
         <Reveal className="mx-auto max-w-[68rem] text-center">
           <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl lg:text-[64px]">

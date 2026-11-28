@@ -22,7 +22,7 @@ const DEFAULT_SUBHEADING =
 
 export const metadata = buildPageMetadata({
   title: "Plugins",
-  description: "Connect Classgrid AI to Gmail, Google Drive, Notion, Slack, GitHub, WhatsApp Business and more.",
+  description: "Connect Classgrid AI to Gmail, Google Drive, Notion, Slack, GitHub, Zoom and more.",
   path: "/plugins",
 });
 
@@ -50,7 +50,7 @@ export default async function PluginsPage() {
       }));
 
   return (
-    <div className="relative overflow-x-clip bg-background text-foreground dark:bg-black">
+    <div className="relative overflow-x-clip bg-background text-foreground">
       <section className="relative text-[#0d0d0d] dark:text-white">
         <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-20 md:px-10 md:pb-20 md:pt-28">
           <Reveal className="mx-auto max-w-[68rem] text-center">

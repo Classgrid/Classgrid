@@ -120,7 +120,7 @@ const FAQ_SCHEMA = {
 
 export function AgentFaqSection({ title = "Frequently asked questions", faqs = FAQS }: AgentFaqSectionProps = {}) {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       {faqs === FAQS ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }} />
       ) : null}

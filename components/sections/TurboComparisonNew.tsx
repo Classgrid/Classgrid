@@ -94,7 +94,7 @@ function TerminalCard({ cardIndex, lines }: { cardIndex: number; lines: string[]
                 initial="cardHidden"
                 whileInView="cardVisible"
                 viewport={{ once: true, amount: 0.3 }}
-                className="w-[72px] h-[72px] rounded-full flex items-center justify-center bg-white dark:bg-[#111] shadow-[0_0_0_1.5px_rgba(0,0,0,0.1),0_0_18px_6px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1.5px_rgba(255,255,255,0.22),0_0_18px_6px_rgba(255,255,255,0.13),0_0_40px_10px_rgba(255,255,255,0.07)] text-zinc-600 dark:text-white"
+                className="w-[72px] h-[72px] rounded-full flex items-center justify-center bg-white dark:bg-[#1e1e1e] shadow-[0_0_0_1.5px_rgba(0,0,0,0.1),0_0_18px_6px_rgba(0,0,0,0.03)] dark:shadow-[0_0_0_1.5px_rgba(255,255,255,0.22),0_0_18px_6px_rgba(255,255,255,0.13),0_0_40px_10px_rgba(255,255,255,0.07)] text-zinc-600 dark:text-white"
                 style={{
                     backgroundImage: "var(--monitor-bg)"
                 }}
@@ -527,7 +527,7 @@ export function TurboComparisonNew({
 
     return (
         <section
-            className="hidden md:block relative overflow-x-clip py-10 pb-44 md:py-24 lg:py-32 bg-background dark:bg-black"
+            className="hidden md:block relative overflow-x-clip py-10 pb-44 md:py-24 lg:py-32 bg-background"
         >
             <div className="relative mx-auto max-w-[1400px] px-6">
 

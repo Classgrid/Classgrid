@@ -13,7 +13,7 @@ import type { SolutionPageContent } from "@/content/solutions/types";
 
 export function SolutionPageView({ page, logos }: { page: SolutionPageContent; logos: Record<string, PluginLogo> }) {
   return (
-    <div className="bg-background dark:bg-black">
+    <div className="bg-background">
       <AgentHeroSection
         eyebrow={page.eyebrow}
         headline={page.headline}

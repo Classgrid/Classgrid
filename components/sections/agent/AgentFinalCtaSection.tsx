@@ -8,7 +8,7 @@ const CHAT_APP_URL = "https://chat.classgrid.in";
 // where it started.
 export function AgentFinalCtaSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#d4d4d8] via-[#5e9fe0] to-[#93a9f6] px-6 py-20 text-center md:py-28 lg:py-36 dark:from-[#27272a] dark:via-[#1b3d78] dark:to-[#363d8c]">

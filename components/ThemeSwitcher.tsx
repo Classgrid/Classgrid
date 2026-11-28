@@ -27,7 +27,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#fafafa]/90 p-1 dark:border-zinc-700 dark:bg-zinc-950/90",
+        "inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#f8f8f4]/90 p-1 dark:border-zinc-700 dark:bg-zinc-950/90",
         className
       )}
       aria-label="Theme switcher"

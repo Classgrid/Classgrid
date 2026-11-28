@@ -6,7 +6,7 @@
   "menuDescription": "Content plans, captions and posts",
   "eyebrow": "Content and social",
   "headline": "Make more. Post more.",
-  "subheadline": "Plan a week of content, write captions, make thumbnails and post to your Facebook Page or Instagram, from one chat.",
+  "subheadline": "Plan a week of content, write captions, make thumbnails and see what your YouTube audience says, from one chat.",
   "primaryCta": { "label": "Use Agent", "href": "https://chat.classgrid.in" },
   "demoHeading": "From idea to post in one chat",
   "demoTabs": [
@@ -63,19 +63,19 @@
       }
     },
     {
-      "label": "Post it",
+      "label": "Check it",
       "visual": {
         "main": {
           "kind": "chat",
-          "title": "Festival post",
-          "userMessage": "Post 'Happy Diwali' to my Facebook Page",
+          "title": "Channel check",
+          "userMessage": "How did my last video do?",
           "workedFor": "Worked for 12s",
           "steps": [
-            "Showed the post to confirm",
-            "Facebook Pages · Published post"
+            "YouTube · Read channel stats",
+            "YouTube · Read comments"
           ],
           "resultLines": [
-            "Posted to FreshBox Foods."
+            "4,210 views and 37 comments so far. Most people ask for a part 2."
           ]
         },
         "floating": {
@@ -144,16 +144,16 @@
       }
     },
     {
-      "title": "Post and check your pages",
-      "text": "Connect your Facebook Page or Instagram Business account. The agent publishes posts when you ask, replies to comments and pulls your insights. It can also find and export your Canva designs and check your YouTube stats and comments.",
+      "title": "See what your audience says",
+      "text": "Connect YouTube and the agent searches videos, checks your channel stats and reads the comments. It drafts the replies for you to post, keeps your plans in Notion and finds your files in Google Drive.",
       "visual": {
         "main": {
           "kind": "chat",
           "title": "Comment replies",
-          "userMessage": "Reply to the top 3 comments on my last post",
+          "userMessage": "Draft replies to the top 3 comments on my last video",
           "workedFor": "Worked for 19s",
           "steps": [
-            "Instagram Business · Read comments",
+            "YouTube · Read comments",
             "Wrote 3 replies"
           ],
           "resultLines": [
@@ -164,8 +164,8 @@
         },
         "floating": {
           "kind": "status",
-          "title": "Replied to 3 comments",
-          "subtitle": "Instagram Business",
+          "title": "3 replies drafted",
+          "subtitle": "YouTube",
           "tone": "success"
         }
       }
@@ -200,12 +200,9 @@
       }
     }
   ],
-  "pluginsHeading": "Connect the apps you post and design with",
+  "pluginsHeading": "Connect the apps you plan and publish with",
   "plugins": [
-    { "name": "Instagram Business", "line": "Post with an image, reply, see insights" },
-    { "name": "Facebook Pages", "line": "Publish posts, reply to comments, see insights" },
     { "name": "YouTube", "line": "Search videos, check channel stats, read comments" },
-    { "name": "Canva", "line": "Find and export designs, fill brand templates" },
     { "name": "Google Drive", "line": "Find and save your files" },
     { "name": "Notion", "line": "Keep your content plans in pages" }
   ],
@@ -213,7 +210,7 @@
   "exampleTasks": [
     "Plan content for the whole week.",
     "Write captions for your posts.",
-    "Post 'Happy Diwali' to my Facebook Page",
+    "Check the comments on my last YouTube video.",
     "Turn a voice note into text.",
     "Build a landing page for your idea.",
     "Make a portfolio site in one chat.",
@@ -223,15 +220,11 @@
   "faqs": [
     {
       "question": "Can it post for me?",
-      "answer": "Yes, to your connected Facebook Page or Instagram Business account, when you ask it to. Instagram posts need an image."
+      "answer": "No. It plans, writes and makes the images, and gives you each caption in a box you can copy. You post it yourself."
     },
     {
       "question": "Can it schedule my posts?",
-      "answer": "No. It posts when you ask. A schedule can send you a reminder, like \"Post the Tuesday reel\", by email or WhatsApp."
-    },
-    {
-      "question": "Can it design inside Canva?",
-      "answer": "No. It can find your designs, export them, upload images and fill your brand templates. It can't edit inside a design."
+      "answer": "No. A schedule can send you a reminder, like \"Post the Tuesday reel\", by email or WhatsApp."
     },
     {
       "question": "Can it make videos?",
@@ -248,18 +241,18 @@
   ],
   "plainEnglishHeading": "What it can do, in plain English",
   "plainEnglish": [
-    "Classgrid AI helps you make content faster. You tell it what you make and who it is for, and it helps with the rest. It plans, writes, makes images and posts for you. Everything happens in one chat.",
+    "Classgrid AI helps you make content faster. You tell it what you make and who it is for, and it helps with the rest. It plans, writes and makes images for you. Everything happens in one chat.",
     "Ask it to plan your content for the week. It gives you a day-by-day plan with a topic and a format for each day, like a reel, a post or a short. It also writes the hook and the caption for each one. Each caption comes in a box you can copy with one click.",
     "You can teach it how you talk. In Skills, tell it how you want it to write, like fun and short, or simple and friendly. It uses that style every time it writes for you. If you say \"remember this\", it can save it for next time.",
     "Need a thumbnail or a poster? Describe it, and the agent makes the image for you. You can download it and use it right away. Text inside a made image can come out wrong, so it's best to add your title yourself.",
     "The agent can work with your video files too. It can cut a clip down to the part you want, change it to another format, or pull the sound out as an MP3. It can also turn a voice note into text. You don't need to install any editing software.",
-    "Connect your Facebook Page or Instagram Business account. When you ask, the agent publishes a post for you. Instagram posts need an image. It does not post on its own or at a set time, but a schedule can send you a reminder to post.",
-    "It can read the comments on your posts and help you reply to them. It can also read your Page messages and pull your insights, like reach and reactions. On YouTube it can search videos, check your channel stats and read comments. This helps you see what your audience likes.",
-    "If you use Canva, the agent can find your designs and export them as PNG, PDF or MP4. It can upload images and fill your brand templates, but it can't edit inside a design. It can also find and save files in Google Drive and keep your plans in Notion.",
+    "It does not post for you. It gives you each post ready to copy, with its caption and its image, and you post it yourself. A schedule can send you a reminder to post, by email or WhatsApp.",
+    "On YouTube it can search videos, check your channel stats and read the comments on your videos. This helps you see what your audience likes, and it can draft the replies for you.",
+    "It can find and save files in Google Drive and keep your plans in Notion.",
     "Making content with someone else? Share one AI chat with up to 3 other people using Share Grid, and each person's messages are tagged with their name. You can also share a finished chat as a read-only link on WhatsApp or LinkedIn. It is free to start, and you can move to Pro or Max when you need more."
   ],
   "seo": {
     "title": "AI for content and social media | Classgrid AI",
-    "description": "Plan a week of content, write captions, make thumbnails, trim videos and post to Facebook and Instagram with one AI agent. Free to start."
+    "description": "Plan a week of content, write captions, make thumbnails, trim videos and check your YouTube comments with one AI agent. Free to start."
   }
 }

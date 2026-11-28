@@ -22,7 +22,7 @@ import {
   PanelRight,
   Paperclip,
   Pencil,
-  Share,
+  CornerDownRight,
   ShieldCheck,
   Square,
   SquareTerminal,
@@ -34,6 +34,7 @@ import { cn } from "@/lib/utils";
 import { StudioSidebar } from "./studio-preview/StudioSidebar";
 import { StudioWorkspace, type WorkspaceTab } from "./studio-preview/StudioWorkspace";
 import { CHAT_TITLE, PROJECT, STEPS } from "./studio-preview/data";
+import { FileBadge } from "./studio-preview/FileBadge";
 
 const CHAT_APP_URL = "https://chat.classgrid.in";
 
@@ -56,7 +57,7 @@ const CodeMark = () => (
 );
 
 const Chip = ({ children }: { children: React.ReactNode }) => (
-  <code className="rounded-md bg-black/[0.06] px-1.5 py-0.5 font-mono text-[13px] text-[#c7254e] dark:bg-white/[0.08] dark:text-[#ff7b72]">{children}</code>
+  <code className="mx-0.5 rounded-[3px] border border-slate-200 bg-slate-100 px-[5px] py-[2px] font-mono text-[13px] text-[#c92a2a] shadow-sm dark:border-white/10 dark:bg-white/10 dark:text-[#ff6b6b]">{children}</code>
 );
 
 const STEP_ICON = { Read: FileText, Created: FilePlus2, Edited: Pencil, Ran: SquareTerminal, Opened: Globe } as const;
@@ -67,12 +68,12 @@ const actBtn =
 
 function AnswerActions({ time }: { time: string }) {
   return (
-    <div className="mt-3 flex items-center gap-1">
-      <span className={actBtn} title="Copy"><Copy className="h-3.5 w-3.5" /></span>
+    <div className="mt-2 flex items-center gap-1">
+      <span className={actBtn} title="Copy response"><Copy className="h-3.5 w-3.5" /></span>
       <span className={actBtn} title="Helpful"><ThumbsUp className="h-3.5 w-3.5" /></span>
-      <span className={actBtn} title="Share"><Share className="h-3.5 w-3.5" /></span>
+      <span className={actBtn} title="Reply to message"><CornerDownRight className="h-3.5 w-3.5" /></span>
       <span className={actBtn} title="Not helpful"><ThumbsDown className="h-3.5 w-3.5" /></span>
-      <span className="ml-1.5 text-[12px] text-black/35 dark:text-white/35">{time}</span>
+      <span className="ml-auto pr-1 text-[12px] text-black/45 dark:text-white/45">{time}</span>
     </div>
   );
 }
@@ -108,9 +109,9 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
     <section className="bg-background text-foreground">
       <div className={cn("mx-auto max-w-[1400px] px-4 md:px-6", flush ? "pb-10 md:pb-14" : "py-10 md:py-16")}>
         {/* The window follows the site theme: light in light mode, dark in dark mode */}
-        <div className="mx-auto flex h-[620px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/10 bg-white text-[#0d0d0d] shadow-2xl ring-1 ring-black/5 md:h-[700px] dark:border-white/10 dark:bg-[#121212] dark:text-[#ececec]">
+        <div className="mx-auto flex h-[620px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#fbfbf8] text-[#0d0d0d] shadow-2xl ring-1 ring-black/5 md:h-[700px] dark:border-white/10 dark:bg-[#121212] dark:text-[#eaeaea]">
           {/* Title bar */}
-          <div className="flex h-10 shrink-0 items-center gap-3 border-b border-black/[0.08] bg-[#f7f7f7] pl-3 dark:border-white/[0.08] dark:bg-[#181818]">
+          <div className="flex h-10 shrink-0 items-center gap-3 border-b border-black/[0.08] bg-[#f8f8f4] pl-3 dark:border-white/[0.08] dark:bg-[#181818]">
             <img src="/logo.png" alt="" className="h-4 w-4 shrink-0 object-contain" />
             <nav className="flex items-center gap-0.5 text-[13px] text-black/65 dark:text-white/65">
               {["File", "Edit", "View", "Help"].map((m) => (
@@ -135,7 +136,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
             )}
 
             {/* Chat column */}
-            <div className="relative flex min-w-0 flex-1 flex-col bg-white dark:bg-[#121212]">
+            <div className="relative flex min-w-0 flex-1 flex-col bg-[#fbfbf8] dark:bg-[#121212]">
               {/* Top bar: sidebar button, project / chat, menu, Open, panel toggle */}
               <div className="flex h-12 shrink-0 items-center gap-1 px-2">
                 <button
@@ -147,7 +148,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                   <PanelLeft className="h-4 w-4" />
                 </button>
                 <div className="flex min-w-0 items-center gap-0.5">
-                  <span className="hidden max-w-[12rem] shrink-0 truncate rounded-md px-1.5 py-0.5 text-[13.5px] uppercase text-black/55 hover:bg-black/[0.06] dark:text-white/55 dark:hover:bg-white/[0.06] sm:inline">
+                  <span className="hidden max-w-[12rem] shrink-0 truncate rounded-md px-1.5 py-0.5 text-[13.5px] text-black/55 hover:bg-black/[0.06] dark:text-white/55 dark:hover:bg-white/[0.06] sm:inline">
                     {PROJECT}
                   </span>
                   <span className="hidden shrink-0 text-black/35 dark:text-white/35 sm:inline">/</span>
@@ -175,12 +176,12 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
               <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
                 <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 md:px-8">
                   <div className="flex justify-end">
-                    <div className="max-w-[85%] rounded-3xl bg-[#ececec] px-5 py-3 text-[15px] leading-relaxed dark:bg-[#262626] sm:max-w-[75%]">
+                    <div className="max-w-[85%] rounded-[16px] bg-[#f1f1ef] px-[14px] py-[6px] text-[16px] leading-[24px] text-[#37352f] dark:bg-[#2C2C2C] dark:text-[#F0EFED] sm:max-w-[75%]">
                       Add a pricing section to the home page with three plans, then check that the build passes.
                     </div>
                   </div>
 
-                  <div className="mt-6 text-[15px] leading-relaxed">
+                  <div className="mt-6 text-[16px] leading-[24px] text-[#2C2C2B] dark:text-[#F0EFED]">
                     <button type="button" onClick={() => setThoughtOpen((v) => !v)} className="flex items-center gap-1 text-[14px] text-black/50 hover:text-black/80 dark:text-white/50 dark:hover:text-white/80">
                       Thought for 14s
                       <ChevronRight className={cn("h-3.5 w-3.5 transition-transform", thoughtOpen && "rotate-90")} />
@@ -193,7 +194,8 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                     )}
 
                     {/* The agent's steps: each one opens its tab in the workspace */}
-                    <div className="mt-3 space-y-0.5">
+                    <div className="relative mt-3 space-y-0.5">
+                      <span className="absolute bottom-4 left-[15px] top-4 w-[2px] bg-slate-200 dark:bg-[#2a2a2a]" aria-hidden />
                       {STEPS.map((s) => {
                         const Icon = STEP_ICON[s.verb as keyof typeof STEP_ICON];
                         return (
@@ -201,13 +203,16 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                             key={s.verb + s.target}
                             type="button"
                             onClick={() => openTab(s.tab)}
-                            className="group flex w-full items-center gap-2 rounded-md px-1.5 py-1 text-left text-[13.5px] text-black/55 transition-colors hover:bg-black/[0.04] hover:text-black/85 dark:text-white/55 dark:hover:bg-white/[0.04] dark:hover:text-white/85"
+                            className="group relative flex w-full cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-left text-[14px] font-medium text-slate-600 transition-colors hover:text-black dark:text-[#a3a3a3] dark:hover:text-white"
                           >
-                            <Icon className="h-3.5 w-3.5 shrink-0" />
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center">
+                              <span className="h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-[#6b6b6b]" />
+                            </span>
                             <span>{s.verb}</span>
-                            <span className="min-w-0 truncate font-mono text-[12.5px] text-black/75 dark:text-white/75">{s.target}</span>
-                            {s.add !== undefined && <span className="text-[12px] text-emerald-600 dark:text-emerald-400">+{s.add}</span>}
-                            {s.del !== undefined && <span className="text-[12px] text-red-600 dark:text-red-400">-{s.del}</span>}
+                            {s.tab === "files" && <FileBadge name={s.target} />}
+                            <span className="min-w-0 truncate text-black/75 dark:text-white/75">{s.tab === "files" ? s.target.split("/").pop() : s.target}</span>
+                            {s.add !== undefined && <span className="text-xs text-[#16a34a] dark:text-[#22c55e]">+{s.add}</span>}
+                            {s.del !== undefined && <span className="text-xs text-red-600 dark:text-red-500">-{s.del}</span>}
                             <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-0 group-hover:opacity-100" />
                           </button>
                         );
@@ -224,16 +229,16 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                       <button type="button" onClick={() => openTab("terminal")} className="rounded-full border border-black/10 px-3 py-1 text-[12.5px] text-black/70 hover:bg-black/[0.06] dark:border-white/10 dark:text-white/70 dark:hover:bg-white/[0.06]">See the build</button>
                       <button type="button" onClick={() => openTab("browser")} className="rounded-full border border-black/10 px-3 py-1 text-[12.5px] text-black/70 hover:bg-black/[0.06] dark:border-white/10 dark:text-white/70 dark:hover:bg-white/[0.06]">Open the page</button>
                     </div>
-                    <AnswerActions time="4:12 PM" />
+                    <AnswerActions time="4:12 PM · 2m ago" />
                   </div>
 
                   {/* Messages the visitor sends get the preview answer */}
                   {sent.map((m, i) => (
                     <div key={i} className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                       <div className="mt-8 flex justify-end">
-                        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-3xl bg-[#ececec] px-5 py-3 text-[15px] leading-relaxed dark:bg-[#262626] sm:max-w-[75%]">{m}</div>
+                        <div className="max-w-[85%] whitespace-pre-wrap break-words rounded-[16px] bg-[#f1f1ef] px-[14px] py-[6px] text-[16px] leading-[24px] text-[#37352f] dark:bg-[#2C2C2C] dark:text-[#F0EFED] sm:max-w-[75%]">{m}</div>
                       </div>
-                      <div className="mt-6 text-[15px] leading-relaxed">
+                      <div className="mt-6 text-[16px] leading-[24px] text-[#2C2C2B] dark:text-[#F0EFED]">
                         <p>This is a preview of Classgrid Studio.</p>
                         <p className="mt-1 text-black/60 dark:text-white/60">Download the app to give the agent real projects, or open it in your browser.</p>
                         <div className="mt-4 flex flex-wrap gap-2">
@@ -244,7 +249,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                             Open in browser <ArrowUpRight className="h-4 w-4" />
                           </a>
                         </div>
-                        <AnswerActions time="now" />
+                        <AnswerActions time="4:14 PM · just now" />
                       </div>
                     </div>
                   ))}
@@ -253,7 +258,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
 
               {/* Input box */}
               <form onSubmit={submit} className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-4 md:px-8">
-                <div className="relative w-full rounded-2xl border border-black/10 bg-[#f7f7f7] shadow-sm transition-colors focus-within:border-black/40 dark:border-white/10 dark:bg-[#1e1e1e] dark:focus-within:border-white/40">
+                <div className="@container relative w-full rounded-2xl border border-black/10 bg-white shadow-sm transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.14] dark:bg-[#1e1e1e] dark:focus-within:border-white/50 dark:focus-within:ring-white/50">
                   <textarea
                     rows={1}
                     value={input}
@@ -261,7 +266,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                     onKeyDown={(e) => {
                       if (e.key === "Enter" && !e.shiftKey) submit(e);
                     }}
-                    placeholder="Ask a question..."
+                    placeholder="Ask anything, analyse a file, or schedule a task…"
                     aria-label="Ask Classgrid Studio a question"
                     className="mb-12 max-h-[120px] min-h-[40px] w-full resize-none bg-transparent px-4 pt-4 text-[16px] text-black placeholder:text-black/40 focus:outline-none dark:text-white dark:placeholder:text-white/40 sm:text-sm"
                   />
@@ -272,7 +277,9 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                   <div className="absolute bottom-3 right-3 flex items-center gap-0.5">
                     <span className="hidden h-8 w-8 items-center justify-center rounded-full text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white sm:flex" title="Permissions"><ShieldCheck className="h-4 w-4" /></span>
                     <span className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white">
-                      Auto <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                      <img src="/download/deepseek.svg" alt="" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 scale-[1.7] object-contain @max-[28rem]:hidden" />
+                      <span className="hidden whitespace-nowrap sm:inline @max-[28rem]:hidden">DeepSeek V4.1 Flash</span>
+                      <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-60" />
                     </span>
                     <span className="flex h-8 w-8 items-center justify-center rounded-full text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white"><Mic className="h-4 w-4" /></span>
                     <button type="submit" disabled={!input.trim()} aria-label="Send" className="ml-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#0d0d0d] text-white shadow-sm transition-all hover:bg-black/85 active:scale-95 disabled:opacity-50 dark:bg-white dark:text-black dark:hover:bg-zinc-200">

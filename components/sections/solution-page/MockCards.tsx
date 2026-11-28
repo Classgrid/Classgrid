@@ -26,7 +26,7 @@ const GITHUB_LOGO = "https://cdn.classgrid.in/classgrid_intgration/github-icon.s
 const MAIN_SHELL =
   "rounded-2xl bg-white/60 p-5 shadow-sm ring-1 ring-white/60 backdrop-blur-xl md:p-7 dark:bg-black/45 dark:ring-white/10";
 const FLOATING_SHELL =
-  "rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#0f0f0f] dark:ring-white/10";
+  "rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#1e1e1e] dark:ring-white/10";
 
 const MUTED = "text-black/45 dark:text-white/45";
 const SOFT = "text-black/70 dark:text-white/70";

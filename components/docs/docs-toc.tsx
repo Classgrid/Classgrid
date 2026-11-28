@@ -343,7 +343,7 @@ export function DocsToc() {
                 </div>
                 <svg className="w-3.5 h-3.5 text-slate-400 mr-2 opacity-50 group-hover/nav:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
               </button>
-              <div className="absolute right-0 top-full mt-1 w-[260px] rounded-[10px] border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111] shadow-xl opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-200 p-1.5 text-left flex flex-col z-[110]">
+              <div className="absolute right-0 top-full mt-1 w-[260px] rounded-[10px] border border-slate-200 dark:border-white/10 bg-white dark:bg-[#1e1e1e] shadow-xl opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-200 p-1.5 text-left flex flex-col z-[110]">
                 <button onClick={handleCopyMarkdown} className="flex flex-col text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors group/btn">
                   <div className="flex items-center gap-2 text-[13px] font-semibold text-slate-900 dark:text-white mb-0.5">
                     {copiedMarkdown ? <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg> : <Copy className="w-4 h-4 text-slate-400 group-hover/btn:text-foreground" />}

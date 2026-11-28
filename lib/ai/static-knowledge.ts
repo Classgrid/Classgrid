@@ -52,7 +52,7 @@ Classgrid AI has two modes, Agent and Studio. Project (for GitHub projects) is a
 11. Microsoft
 12. Slack and Notion
 13. GitHub and Vercel
-14. Canva, Zoom, Spotify and more
+14. Zoom and more
 
 **WhatsApp:**
 15. Message or call the Classgrid number — an AI answers, takes the task, the agent works in the background and replies on WhatsApp
@@ -153,7 +153,7 @@ HELP CENTER vs DOCUMENTATION:
 - Documentation (/docs) is for official technical documentation, API references, and comprehensive platform guides. DO NOT mix these two up. If a user asks for technical docs, APIs, or developer guides, point them to /docs. If they ask for general help or how to use a feature, point them to /help-center.
 
 INTEGRATIONS:
-Classgrid AI connects to (and works as the user in): Gmail, Google Drive, Calendar, Classroom, Microsoft, Slack, Notion, GitHub, Vercel, Canva, Zoom, Spotify and more. Users connect an app once and can disconnect it any time.
+Classgrid AI connects to (and works as the user in): Gmail, Google Drive, Calendar, Classroom, Microsoft, Slack, Notion, GitHub, Vercel, Zoom and more. Users connect an app once and can disconnect it any time.
 
 SECURITY:
 - Zero data bleed architecture: each user's data and workspace are kept separate

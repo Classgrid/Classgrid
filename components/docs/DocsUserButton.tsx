@@ -163,7 +163,7 @@ export function DocsUserButton() {
 
         {/* Dropdown menu */}
         {dropdownOpen && (
-          <div className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#111] shadow-xl dark:shadow-2xl dark:shadow-black/60 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="absolute right-0 top-full mt-2 w-64 rounded-xl border border-slate-200 dark:border-white/[0.08] bg-white dark:bg-[#1e1e1e] shadow-xl dark:shadow-2xl dark:shadow-black/60 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-150">
             {/* Name & Email */}
             <div className="px-4 py-3 border-b border-slate-200 dark:border-white/[0.06]">
               <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{userName}</p>

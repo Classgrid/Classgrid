@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { CODE, PROJECT, TERMINAL, TREE } from "./data";
+import { FileBadge } from "./FileBadge";
 
 export type WorkspaceTab = "files" | "terminal" | "browser";
 
@@ -27,7 +28,7 @@ const TABS: { kind: WorkspaceTab; label: string; Icon: typeof Globe }[] = [
 ];
 
 const iconBtn =
-  "flex h-8 w-8 items-center justify-center rounded-md text-black/55 transition-colors hover:bg-[#ececec] hover:text-black dark:text-white/55 dark:hover:bg-[#262626] dark:hover:text-white";
+  "flex h-8 w-8 items-center justify-center rounded-md text-black/55 transition-colors hover:bg-[#eaeaea] hover:text-black dark:text-white/55 dark:hover:bg-[#262626] dark:hover:text-white";
 
 function FilesView() {
   return (
@@ -41,7 +42,7 @@ function FilesView() {
             className={cn(
               "flex h-7 items-center gap-1.5 pr-2 text-[12.5px]",
               r.active
-                ? "bg-[#ececec] text-black dark:bg-[#262626] dark:text-white"
+                ? "bg-[#eaeaea] text-black dark:bg-[#262626] dark:text-white"
                 : "text-black/70 hover:bg-black/[0.04] dark:text-white/70 dark:hover:bg-white/[0.04]",
             )}
           >
@@ -51,7 +52,7 @@ function FilesView() {
                 <Folder className="h-3.5 w-3.5 text-black/50 dark:text-white/50" />
               </>
             ) : (
-              <FileCode2 className="ml-[18px] h-3.5 w-3.5 text-[#4078f2] dark:text-[#61afef]/80" />
+              <span className="ml-[18px] flex"><FileBadge name={r.name} /></span>
             )}
             <span className="min-w-0 flex-1 truncate">{r.name}</span>
             {r.badge && <span className={cn("text-[10.5px] font-semibold", r.badge === "A" ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400")}>{r.badge}</span>}
@@ -119,7 +120,7 @@ function BrowserView() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex h-10 shrink-0 items-center gap-2 border-b border-black/[0.08] px-3 dark:border-white/[0.08]">
         <RotateCw className="h-3.5 w-3.5 text-black/50 dark:text-white/50" />
-        <div className="flex h-7 flex-1 items-center gap-2 rounded-md bg-[#ececec] px-2.5 text-[12px] text-black/70 dark:bg-[#262626] dark:text-white/70">
+        <div className="flex h-7 flex-1 items-center gap-2 rounded-md bg-[#eaeaea] px-2.5 text-[12px] text-black/70 dark:bg-[#262626] dark:text-white/70">
           <Lock className="h-3 w-3 text-black/40 dark:text-white/40" />
           localhost:3000/#pricing
         </div>
@@ -158,7 +159,7 @@ export function StudioWorkspace({
   className?: string;
 }) {
   return (
-    <div className={cn("flex min-w-0 flex-col border-l border-black/[0.08] bg-[#f7f7f7] dark:border-white/[0.08] dark:bg-[#181818]", className)}>
+    <div className={cn("flex min-w-0 flex-col border-l border-black/[0.08] bg-[#f8f8f4] dark:border-white/[0.08] dark:bg-[#181818]", className)}>
       {/* Tab bar */}
       <div className="flex h-12 shrink-0 items-center gap-1 border-b border-black/[0.08] pl-2 pr-2 dark:border-white/[0.08]">
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]">
@@ -171,10 +172,10 @@ export function StudioWorkspace({
                 onClick={() => onTab(kind)}
                 className={cn(
                   "group relative flex h-8 shrink-0 items-center gap-1.5 rounded-md pl-2.5 pr-1 text-sm transition-colors",
-                  on ? "text-black dark:text-white" : "text-black/55 hover:bg-[#ececec]/60 hover:text-black dark:text-white/55 dark:hover:bg-[#262626]/60 dark:hover:text-white",
+                  on ? "text-black dark:text-white" : "text-black/55 hover:bg-[#eaeaea]/60 hover:text-black dark:text-white/55 dark:hover:bg-[#262626]/60 dark:hover:text-white",
                 )}
               >
-                {on && <span className="absolute inset-0 rounded-md bg-[#ececec] dark:bg-[#262626]" />}
+                {on && <span className="absolute inset-0 rounded-md bg-[#eaeaea] dark:bg-[#262626]" />}
                 <Icon className="relative h-4 w-4 shrink-0" />
                 <span className="relative">{label}</span>
                 <span className={cn("relative flex h-5 w-5 items-center justify-center rounded", on ? "opacity-100" : "opacity-0 group-hover:opacity-100")}>

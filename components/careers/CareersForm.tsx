@@ -1034,7 +1034,7 @@ export function CareersForm({
               </label>
             </motion.div>
 
-            <motion.div variants={itemVariants} className="block text-sm border border-border p-5 rounded-xl bg-slate-50/50 dark:bg-[#111]">
+            <motion.div variants={itemVariants} className="block text-sm border border-border p-5 rounded-xl bg-slate-50/50 dark:bg-[#1e1e1e]">
               <span className="mb-2 block font-medium text-foreground">GitHub Portfolio <span className="text-red-500">*</span></span>
               <p className="text-xs text-muted-foreground mb-4">Connect your GitHub to select your best project to show us.</p>
 
@@ -1051,7 +1051,7 @@ export function CareersForm({
               ) : (
                 <div className="space-y-4">
                   {isGithubVerified ? (
-                    <div className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-[#111] space-y-2">
+                    <div className="p-4 rounded-xl border border-slate-200 dark:border-zinc-800 bg-slate-50/50 dark:bg-[#1e1e1e] space-y-2">
                       <div className="text-[11px] font-bold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase">
                         GITHUB VERIFIED
                       </div>
@@ -1177,14 +1177,14 @@ export function CareersForm({
                 <button
                   type="button"
                   onClick={() => setShowStacks(!showStacks)}
-                  className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-medium text-muted-foreground transition-all hover:border-slate-400 hover:bg-slate-100 dark:border-zinc-700 dark:bg-[#111] dark:hover:border-zinc-600 dark:hover:bg-[#1a1a1a]"
+                  className="w-full flex items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-medium text-muted-foreground transition-all hover:border-slate-400 hover:bg-slate-100 dark:border-zinc-700 dark:bg-[#1e1e1e] dark:hover:border-zinc-600 dark:hover:bg-[#1a1a1a]"
                 >
                   {showStacks ? "▲ Hide Tech Stack List" : "▼ Select from 200+ Technologies"}
                 </button>
 
                 {/* Collapsible grouped list */}
                 {showStacks && (
-                  <div className="mt-3 space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-[#111] max-h-[400px] overflow-y-auto">
+                  <div className="mt-3 space-y-4 rounded-xl border border-slate-200 bg-slate-50/50 p-4 dark:border-zinc-800 dark:bg-[#1e1e1e] max-h-[400px] overflow-y-auto">
                     {Object.entries(techStackGroups).map(([group, items]) => (
                       <div key={group}>
                         <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-2">
@@ -1234,7 +1234,7 @@ export function CareersForm({
                   whileHover={(!isSubmitting ? { scale: 1.01 } : {}) as any}
                   whileTap={(!isSubmitting ? { scale: 0.99 } : {}) as any}
                   className={`flex items-center gap-3 h-11 w-full rounded-lg border border-dashed bg-white px-3 transition-colors relative overflow-hidden ${isSubmitting ? 'border-slate-200 dark:border-zinc-800' : 'border-slate-300 hover:border-slate-900 dark:border-zinc-700 dark:hover:border-white'
-                    } dark:bg-[#0A0A0A]`}
+                    } dark:bg-[#181818]`}
                 >
                   <input
                     ref={fileInputRef}

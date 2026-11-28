@@ -498,7 +498,7 @@ export function ComparisonDetailClient({ comparison }: ComparisonDetailClientPro
 
         {/* Slide-up TOC panel — only mounted when open to avoid GPU layer conflicts */}
         {mobileTocOpen && (
-          <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#0a0a0a] border-t border-slate-200 dark:border-white/10 rounded-t-2xl animate-in slide-in-from-bottom duration-300">
+          <div className="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-[#181818] border-t border-slate-200 dark:border-white/10 rounded-t-2xl animate-in slide-in-from-bottom duration-300">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-white/10">
               <span className="text-[13px] font-semibold text-slate-900 dark:text-white tracking-wide">On this page</span>
               <button
@@ -535,7 +535,7 @@ export function ComparisonDetailClient({ comparison }: ComparisonDetailClientPro
         {/* Floating pill trigger button */}
         <button
           onClick={() => setMobileTocOpen((v) => !v)}
-          className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full bg-white dark:bg-[#111] border border-slate-200 dark:border-white/15 px-4 py-2.5 text-[13px] font-medium text-slate-900 dark:text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all hover:border-foreground/40 hover:bg-slate-50 dark:hover:bg-[#1a1a1a] active:scale-95"
+          className="fixed bottom-5 right-4 z-40 flex items-center gap-2 rounded-full bg-white dark:bg-[#1e1e1e] border border-slate-200 dark:border-white/15 px-4 py-2.5 text-[13px] font-medium text-slate-900 dark:text-white shadow-[0_4px_20px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_20px_rgba(0,0,0,0.5)] transition-all hover:border-foreground/40 hover:bg-slate-50 dark:hover:bg-[#1a1a1a] active:scale-95"
           aria-label="Open table of contents"
         >
           <svg className="w-3.5 h-3.5 text-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
