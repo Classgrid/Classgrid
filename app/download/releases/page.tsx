@@ -59,7 +59,7 @@ export default async function DownloadReleasesPage() {
         <div className="mx-auto max-w-5xl px-6 pb-14 pt-12 md:pb-20 md:pt-16">
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Classgrid for desktop</p>
-            <h1 className="mt-5 max-w-3xl text-balance text-5xl font-medium leading-[1.04] tracking-[-0.035em] md:text-7xl">What&apos;s new.</h1>
+            <h1 className="mt-5 max-w-3xl text-balance text-5xl font-medium leading-[1.04] tracking-[-0.035em] md:text-7xl">What&apos;s new</h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-8 text-muted-foreground md:text-[21px]">
               Every version of the Classgrid app and Classgrid Code, newest first. The app updates itself, so you are
               always on the latest one.
@@ -150,7 +150,7 @@ export default async function DownloadReleasesPage() {
         <section className="border-b border-border">
           <div className="mx-auto max-w-5xl px-6 py-14 md:py-20">
             <Reveal>
-              <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Earlier versions.</h2>
+              <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Earlier versions</h2>
             </Reveal>
             <div className="mt-12 space-y-14">
               {months.map((month) => (
@@ -190,7 +190,7 @@ export default async function DownloadReleasesPage() {
       {/* The way back to the download */}
       <section className="bg-[linear-gradient(135deg,#fb923c_0%,#f97316_45%,#ea580c_100%)] text-white">
         <div className="mx-auto flex max-w-5xl flex-col gap-8 px-6 py-16 md:flex-row md:items-end md:justify-between md:py-24">
-          <h2 className="text-4xl font-medium leading-none tracking-[-0.04em] md:text-6xl">Get the latest version.</h2>
+          <h2 className="text-4xl font-medium leading-none tracking-[-0.04em] md:text-6xl">Get the latest version</h2>
           <Link href="/download" className="inline-flex h-12 w-fit cursor-pointer items-center gap-2 rounded-full bg-[#0d0d0d] px-7 text-[16px] font-medium text-white transition-opacity hover:opacity-85 md:h-14 md:px-8 md:text-[17px]">
             Download Classgrid
             <ArrowRight className="h-4 w-4" />

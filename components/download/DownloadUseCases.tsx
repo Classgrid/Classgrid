@@ -41,20 +41,20 @@ const APP_PARTS: Part[] = [
     id: "understand",
     label: "Understand",
     Icon: Search,
-    heading: "Find out, with the sources.",
+    heading: "Find out, with the sources",
     features: [
       {
-        title: "Research on the live web.",
+        title: "Research on the live web",
         text: "It searches the web, opens the pages and reads them, then answers with its sources. Facts are checked at the official source.",
         Picture: ResearchPicture,
       },
       {
-        title: "It reads your files.",
+        title: "It reads your files",
         text: "PDF, Word, Excel, PowerPoint, CSV, images and screenshots. It can turn audio into text too.",
         Picture: FilesReadPicture,
       },
       {
-        title: "Learn anything, step by step.",
+        title: "Learn anything, step by step",
         text: "Explanations at your level, quizzes with clickable answers, flashcards, and a revision plan day by day.",
         Picture: LearnPicture,
       },
@@ -64,20 +64,20 @@ const APP_PARTS: Part[] = [
     id: "create",
     label: "Create",
     Icon: Sparkles,
-    heading: "Make the finished thing.",
+    heading: "Make the finished thing",
     features: [
       {
-        title: "Real files, ready to send.",
+        title: "Real files, ready to send",
         text: "It makes Word, Excel, PowerPoint and PDF files, and edits the ones you already have. PDFs can be merged, split, filled and numbered.",
         Picture: FilesMadePicture,
       },
       {
-        title: "Images and videos.",
+        title: "Images and videos",
         text: "Posters, banners and logos from a sentence. It edits a picture you upload, and makes short animated videos.",
         Picture: MediaPicture,
       },
       {
-        title: "Pages you share by link.",
+        title: "Pages you share by link",
         text: "Web pages, dashboards, slides and small apps, built in the chat and opened by anyone with the link.",
         Picture: PagesPicture,
       },
@@ -87,20 +87,20 @@ const APP_PARTS: Part[] = [
     id: "computer",
     label: "On your computer",
     Icon: Monitor,
-    heading: "It works your computer for you.",
+    heading: "It works your computer for you",
     features: [
       {
-        title: "It uses apps the way you do.",
+        title: "It uses apps the way you do",
         text: "In the desktop app it can operate what is on the screen: it clicks, types and scrolls like a person.",
         Picture: ScreenPicture,
       },
       {
-        title: "The Studio browser.",
+        title: "The Studio browser",
         text: "It opens websites, clicks through them and reads the pages, in a browser you can watch beside the chat.",
         Picture: BrowserPicture,
       },
       {
-        title: "Data, video and audio.",
+        title: "Data, video and audio",
         text: "It analyses your data and draws the charts, and it can record the screen and cut video and audio.",
         Picture: DataPicture,
       },
@@ -110,20 +110,20 @@ const APP_PARTS: Part[] = [
     id: "connect",
     label: "Connect and plan",
     Icon: Plug,
-    heading: "Inside the apps you already use.",
+    heading: "Inside the apps you already use",
     features: [
       {
-        title: "Connected apps.",
+        title: "Connected apps",
         text: "Google, Microsoft 365, Slack, Notion, GitHub and more. Connect them in AI Hub and Classgrid AI works in them as you.",
         Picture: AppsPicture,
       },
       {
-        title: "Reminders and schedules.",
+        title: "Reminders and schedules",
         text: "Set a task once and it runs again on its own: every morning, every Monday, every hour.",
         Picture: SchedulePicture,
       },
       {
-        title: "Helpers that work side by side.",
+        title: "Helpers that work side by side",
         text: "A long task is planned and split across helpers that work at the same time, then put together.",
         Picture: HelpersPicture,
       },
@@ -137,40 +137,40 @@ const CODE_PARTS: Part[] = [
     id: "write",
     label: "Write",
     Icon: Code2,
-    heading: "The Agent, next to your code.",
+    heading: "The Agent, next to your code",
     features: [
-      { title: "Ask for a change.", text: "Describe it in plain words. The Agent edits the files in your project and shows you each change.", Picture: DiffPicture },
-      { title: "It runs the project.", text: "Commands, builds and dev servers run in the editor's own terminal.", Picture: RunPicture },
-      { title: "An editor you already know.", text: "Classgrid Code is built on VS Code, so your files, tabs and shortcuts work the way you expect.", Picture: EditorPicture },
+      { title: "Ask for a change", text: "Describe it in plain words. The Agent edits the files in your project and shows you each change.", Picture: DiffPicture },
+      { title: "It runs the project", text: "Commands, builds and dev servers run in the editor's own terminal.", Picture: RunPicture },
+      { title: "An editor you already know", text: "Classgrid Code is built on VS Code, so your files, tabs and shortcuts work the way you expect.", Picture: EditorPicture },
     ],
   },
   {
     id: "understand-code",
     label: "Understand",
     Icon: BookOpen,
-    heading: "It reads the project before it changes it.",
+    heading: "It reads the project before it changes it",
     features: [
-      { title: "It looks first.", text: "The Agent opens the files that matter and follows how they fit together before it writes a line.", Picture: ReadingPicture },
-      { title: "Ask about any file.", text: "Ask what a file does or where something happens, and get the answer from your own code.", Picture: AskCodePicture },
-      { title: "One click from the app.", text: "Open any project from the Classgrid app in Classgrid Code. One login works for both.", Picture: OpenInCodePicture },
+      { title: "It looks first", text: "The Agent opens the files that matter and follows how they fit together before it writes a line.", Picture: ReadingPicture },
+      { title: "Ask about any file", text: "Ask what a file does or where something happens, and get the answer from your own code.", Picture: AskCodePicture },
+      { title: "One click from the app", text: "Open any project from the Classgrid app in Classgrid Code. One login works for both.", Picture: OpenInCodePicture },
     ],
   },
   {
     id: "ship",
     label: "Ship",
     Icon: GitPullRequest,
-    heading: "From the change to GitHub.",
+    heading: "From the change to GitHub",
     features: [
-      { title: "Your code stays on GitHub.", text: "Mastero keeps the project in sync with GitHub, so the work is never only on one computer.", Picture: SyncPicture },
-      { title: "You see what changed.", text: "Every file the Agent touched is listed with its added and removed lines.", Picture: ChangesPicture },
-      { title: "Tests before it is done.", text: "The Agent runs your tests and tells you the result before it says the work is finished.", Picture: TestsPicture },
+      { title: "Your code stays on GitHub", text: "Mastero keeps the project in sync with GitHub, so the work is never only on one computer.", Picture: SyncPicture },
+      { title: "You see what changed", text: "Every file the Agent touched is listed with its added and removed lines.", Picture: ChangesPicture },
+      { title: "Tests before it is done", text: "The Agent runs your tests and tells you the result before it says the work is finished.", Picture: TestsPicture },
     ],
   },
 ];
 
 const BLOCKS = {
-  app: { heading: "What you can do with it.", label: "What you can do with Classgrid", parts: APP_PARTS },
-  code: { heading: "How Classgrid Code works.", label: "How Classgrid Code works", parts: CODE_PARTS },
+  app: { heading: "What you can do with it", label: "What you can do with Classgrid", parts: APP_PARTS },
+  code: { heading: "How Classgrid Code works", label: "How Classgrid Code works", parts: CODE_PARTS },
 };
 
 /** A feature's picture, coming in as the page reaches it */
@@ -348,7 +348,7 @@ export function DownloadBuiltFor() {
           <img data-icon src="/download/classgrid-code.png" alt="" className="h-12 w-12" />
         </div>
         <p onMouseLeave={() => hover(-1)} className="mt-8 text-balance text-4xl font-medium leading-[1.1] tracking-[-0.035em] md:text-6xl">
-          {["For builders.", "For students.", "For teams."].map((text, i) => (
+          {["For builders", "For students", "For teams"].map((text, i) => (
             <span key={text} data-line-wrap className="block overflow-hidden pb-[0.08em]">
               <span data-line onMouseEnter={() => hover(i)} className="inline-block cursor-default will-change-transform">
                 {text}

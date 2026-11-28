@@ -123,22 +123,22 @@ function SyncPicture() {
 
 const ROWS = [
   {
-    title: "It works in your own folders.",
+    title: "It works in your own folders",
     text: "Open any folder on your computer as a project. Classgrid AI reads the files there and makes its changes in them.",
     Picture: FolderPicture,
   },
   {
-    title: "A terminal and a browser, built in.",
+    title: "A terminal and a browser, built in",
     text: "It runs the commands and opens the page it built, and you see every line and every screen beside the chat.",
     Picture: TerminalPicture,
   },
   {
-    title: "Everything in one window.",
+    title: "Everything in one window",
     text: "Chats, projects and helpers sit together, so you never switch apps to follow the work.",
     Picture: WindowPicture,
   },
   {
-    title: "Your work stays yours.",
+    title: "Your work stays yours",
     text: "Your chats stay on your computer, and Mastero keeps a project in sync with GitHub.",
     Picture: SyncPicture,
   },
@@ -183,7 +183,7 @@ export function DownloadFeatures() {
       <div className="mx-auto max-w-6xl px-6 pt-16 md:pt-24">
         <Reveal>
           <h2 className="max-w-3xl text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">
-            The whole job, on your computer.
+            The whole job, on your computer
           </h2>
         </Reveal>
       </div>

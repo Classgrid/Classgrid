@@ -72,7 +72,7 @@ export function DownloadFaq() {
       <div className="mx-auto grid max-w-6xl lg:grid-cols-[1fr_2fr]">
         <div className="px-6 pb-4 pt-16 md:pt-24 lg:pb-24">
           <Reveal>
-            <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Questions, answered.</h2>
+            <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Questions, answered</h2>
           </Reveal>
         </div>
         <div className="border-border pb-10 lg:border-l lg:pb-0">

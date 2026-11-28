@@ -101,7 +101,7 @@ export default async function DownloadPage() {
       {/* The last word: one band, one way in */}
       <section className="bg-[linear-gradient(135deg,#fb923c_0%,#f97316_45%,#ea580c_100%)] text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-20 md:flex-row md:items-end md:justify-between md:py-28">
-          <h2 className="text-5xl font-medium leading-none tracking-[-0.04em] md:text-7xl">Get started.</h2>
+          <h2 className="text-5xl font-medium leading-none tracking-[-0.04em] md:text-7xl">Get started</h2>
           <div className="flex flex-wrap gap-3">
             {latest.windows ? (
               <a

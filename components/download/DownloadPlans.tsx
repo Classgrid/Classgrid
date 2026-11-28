@@ -10,7 +10,7 @@ export function DownloadPlans({ plans }: { plans: ViewPlan[] }) {
   return (
     <section className="border-b border-border">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16 text-center md:pb-14 md:pt-24">
-        <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Start free.</h2>
+        <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl">Start free</h2>
         <p className="mx-auto mt-5 max-w-xl text-pretty text-lg leading-8 text-muted-foreground">
           One account and one plan for the desktop app, the browser and your phone.
         </p>
