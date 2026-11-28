@@ -10,7 +10,7 @@ const CREATED_FILES = [
 
 export function AgentRealWorkSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 pt-8 md:px-10 md:pb-32 lg:pb-40">
         <Reveal>
           <h2 className="text-balance text-center text-3xl font-medium tracking-[-0.03em] md:text-[44px] md:leading-[1.15]">
@@ -71,7 +71,7 @@ export function AgentRealWorkSection() {
                 distance={24}
                 className="relative mt-4 md:absolute md:bottom-[9%] md:right-[4%] md:mt-0 md:w-[54%]"
               >
-                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#0f0f0f] dark:ring-white/10">
+                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#1e1e1e] dark:ring-white/10">
                   <div className="flex items-center gap-4">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.05] dark:bg-white/10">
                       <Files className="h-5 w-5" />

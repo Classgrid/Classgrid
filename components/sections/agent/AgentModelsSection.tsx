@@ -57,7 +57,7 @@ export function AgentModelsSection() {
   let rowIndex = 0; // staggers the rows like a menu opening
 
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32 lg:pb-40">
         <Reveal className="mx-auto max-w-[68rem] text-center">
           <h2 className="text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl lg:text-[64px]">

@@ -31,7 +31,7 @@ export default async function UseCasesPage() {
   ];
 
   return (
-    <div className="relative overflow-x-clip bg-background text-foreground dark:bg-black">
+    <div className="relative overflow-x-clip bg-background text-foreground">
       <JsonLd data={jsonLdData} />
       <section className="text-[#0d0d0d] dark:text-white">
         <div className="mx-auto grid max-w-[1400px] lg:grid-cols-[1fr_minmax(320px,420px)]">

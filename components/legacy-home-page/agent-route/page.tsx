@@ -28,8 +28,8 @@ const appStructuredData = {
 export default function ViewPlatformPage() {
   return (
     // Pure black page in dark mode. The preview's own <main> uses bg-background (#0f0f0f in dark), which
-    // showed as a charcoal box; `dark:[&>main]:bg-black` turns it black from here without editing it.
-    <div className="bg-background dark:bg-black dark:[&>main]:bg-black">
+    // showed as a charcoal box; `dark:[&>main]:bg-background` turns it black from here without editing it.
+    <div className="bg-background dark:[&>main]:bg-background">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appStructuredData) }} />
       <AgentHeroSection />
       <ViewPlatformPreview />

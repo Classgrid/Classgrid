@@ -27,7 +27,7 @@ export function IPhone15Pro({
       <div className="absolute -left-[2.3%] top-[29.2%] h-[9%] w-[1.8%] rounded-r-md bg-slate-300 dark:bg-zinc-700" />
 
       {/* Screen */}
-      <div className="relative h-full w-full overflow-hidden rounded-[2.85rem] bg-[#fafafa] dark:bg-zinc-950">
+      <div className="relative h-full w-full overflow-hidden rounded-[2.85rem] bg-[#f8f8f4] dark:bg-zinc-950">
         {/* Dynamic Island */}
         <div className="absolute left-1/2 top-[1.7%] z-20 h-[3.95%] w-[32%] -translate-x-1/2 rounded-full bg-black">
           <div className="absolute right-[14%] top-[28%] h-[29%] w-[7.1%] rounded-full bg-zinc-800" />

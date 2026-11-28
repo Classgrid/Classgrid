@@ -10,7 +10,7 @@ const GMAIL = PLUGINS.find((plugin) => plugin.id === "gmail")!;
 
 export function AgentPluginsSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32 lg:pb-40">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Text */}
@@ -62,7 +62,7 @@ export function AgentPluginsSection() {
                       key={plugin.id}
                       className="flex items-center gap-3 rounded-xl bg-white/70 px-3 py-2.5 ring-1 ring-black/5 dark:bg-white/[0.06] dark:ring-white/10"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-black/5 dark:bg-[#0f0f0f] dark:ring-white/10">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white ring-1 ring-black/5 dark:bg-[#1e1e1e] dark:ring-white/10">
                         <img
                           src={plugin.logo}
                           alt=""
@@ -83,7 +83,7 @@ export function AgentPluginsSection() {
                 distance={24}
                 className="relative mt-4 md:absolute md:bottom-[8%] md:right-[4%] md:mt-0 md:w-[40%]"
               >
-                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#0f0f0f] dark:ring-white/10">
+                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#1e1e1e] dark:ring-white/10">
                   <div className="flex items-center gap-4">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.05] dark:bg-white/10">
                       <img src={GMAIL.logo} alt="" className="h-6 w-6 object-contain" />

@@ -40,7 +40,7 @@ export function SolutionsDocIndex({ items }: { items: SolutionIndexItem[] }) {
                 <li key={item.slug}>
                   <Link
                     href={`/solutions/${item.slug}`}
-                    className="group flex h-full flex-col gap-2 rounded-xl border border-border/70 p-5 transition-colors hover:bg-accent dark:bg-[#0f0f0f]"
+                    className="group flex h-full flex-col gap-2 rounded-xl border border-border/70 p-5 transition-colors hover:bg-accent dark:bg-[#1e1e1e]"
                   >
                     <span className="flex items-center justify-between gap-3 text-[16px] font-semibold text-foreground">
                       {item.label}

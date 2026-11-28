@@ -290,7 +290,7 @@ export function Navbar({
   const navItems = docsMode ? docsNavItems : normalNavItems;
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-border bg-[#F7F7F7]/90 dark:bg-[#0A0A0A]/90 shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.32)] backdrop-blur-[14px] backdrop-saturate-150 transition-colors duration-300">
+    <header className="sticky top-0 z-[100] w-full border-b border-border bg-[#f8f8f4]/90 dark:bg-[#181818]/90 shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.32)] backdrop-blur-[14px] backdrop-saturate-150 transition-colors duration-300">
       <div className="container mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           {(logoUrl || brandName) && (

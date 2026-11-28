@@ -12,7 +12,7 @@ export function SolutionDemo({ heading, tabs }: { heading: string; tabs: DemoTab
   if (!tab) return null;
 
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1400px] px-5 pb-24 md:px-10 md:pb-32">
         <Reveal className="text-center">
           <h2 className="text-balance text-3xl font-medium tracking-[-0.03em] md:text-[44px] md:leading-[1.15]">

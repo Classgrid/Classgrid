@@ -354,7 +354,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
   );
 
   return (
-    <div className="relative overflow-x-clip bg-background text-foreground selection:bg-[#ff0080]/30 dark:bg-black">
+    <div className="relative overflow-x-clip bg-background text-foreground selection:bg-[#ff0080]/30">
       <ScrollToTop />
       <HomeDevScrollReset />
       <div className="pointer-events-none absolute inset-0 z-0">
@@ -372,7 +372,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
       <AgentHeroSection />
 
       {showShowcase ? (
-        <div className="relative z-10 w-full dark:[&>main]:bg-black">
+        <div className="relative z-10 w-full dark:[&>main]:bg-background">
           <ViewPlatformPreview />
         </div>
       ) : null}

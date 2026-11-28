@@ -11,7 +11,7 @@ const GROUPS: { key: SolutionPageContent["menuGroup"]; title: string }[] = [
 
 export function SolutionsIndexView({ pages }: { pages: SolutionPageContent[] }) {
   return (
-    <div className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <div className="bg-background text-[#0d0d0d] dark:text-white">
       <section className="mx-auto max-w-[1400px] px-5 pb-16 pt-20 md:px-10 md:pb-20 md:pt-28">
         <Reveal className="mx-auto max-w-[68rem] text-center">
           <h1 className="text-balance text-[44px] font-medium leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[72px]">
@@ -34,7 +34,7 @@ export function SolutionsIndexView({ pages }: { pages: SolutionPageContent[] }) 
                   <li key={page.slug}>
                     <Link
                       href={`/solutions/${page.slug}`}
-                      className="group flex h-full flex-col justify-between gap-8 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-black/[0.03] md:p-7 dark:border-white/10 dark:bg-[#0f0f0f] dark:hover:bg-white/[0.06]"
+                      className="group flex h-full flex-col justify-between gap-8 rounded-2xl border border-black/10 p-6 transition-colors hover:bg-black/[0.03] md:p-7 dark:border-white/10 dark:bg-[#1e1e1e] dark:hover:bg-white/[0.06]"
                     >
                       <span>
                         <span className="block text-[13px] font-medium uppercase tracking-wider text-black/45 dark:text-white/45">

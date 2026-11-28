@@ -4,7 +4,7 @@ import { StudioModePreview } from "@/components/sections/StudioModePreview";
 // Studio mode preview with its heading and line under it, in the same type as the other home page sections
 export function AgentStudioSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       {/* No top padding: the section above already ends with its own bottom space */}
       <StudioModePreview flush />
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32 lg:pb-40">

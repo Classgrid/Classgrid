@@ -162,8 +162,7 @@
     { "name": "Google Calendar", "line": "See your day and add events" },
     { "name": "Google Drive", "line": "Find and read files, save new ones" },
     { "name": "Notion", "line": "Search, create and update pages" },
-    { "name": "Slack", "line": "Read and send messages" },
-    { "name": "WhatsApp Business", "line": "Send texts from your own business account" }
+    { "name": "Slack", "line": "Read and send messages" }
   ],
   "tasksHeading": "Try one of these",
   "exampleTasks": [

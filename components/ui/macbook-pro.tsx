@@ -30,7 +30,7 @@ export function MacbookPro({
         </div>
 
         {/* Display Container */}
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.2rem] bg-[#fafafa] dark:bg-zinc-950">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-[1.2rem] bg-[#f8f8f4] dark:bg-zinc-950">
           {videoSrc ? (
             <video
               src={videoSrc}

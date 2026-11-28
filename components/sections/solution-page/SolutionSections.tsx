@@ -5,7 +5,7 @@ import { SolutionPanel } from "@/components/sections/solution-page/SolutionPanel
 import { cn } from "@/lib/utils";
 import type { SolutionFeature } from "@/content/solutions/types";
 
-const SECTION = "bg-background text-[#0d0d0d] dark:bg-black dark:text-white";
+const SECTION = "bg-background text-[#0d0d0d] dark:text-white";
 const H2 = "text-balance text-4xl font-medium leading-[1.08] tracking-[-0.035em] md:text-5xl lg:text-[56px]";
 const BODY = "text-pretty text-lg leading-8 text-black/75 md:text-[21px] md:leading-[1.65] dark:text-white/70";
 
@@ -60,7 +60,7 @@ export function SolutionPlugins({
               return (
                 <li
                   key={plugin.name}
-                  className="flex items-start gap-4 rounded-2xl border border-black/10 p-5 dark:border-white/10 dark:bg-[#0f0f0f]"
+                  className="flex items-start gap-4 rounded-2xl border border-black/10 p-5 dark:border-white/10 dark:bg-[#1e1e1e]"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white ring-1 ring-black/5 dark:bg-black dark:ring-white/10">
                     {logo ? (
@@ -114,7 +114,7 @@ export function SolutionTasks({ heading, tasks }: { heading: string; tasks: stri
               <li key={task}>
                 <a
                   href={CHAT_APP_URL}
-                  className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-black/10 p-5 transition-colors hover:bg-black/[0.03] dark:border-white/10 dark:bg-[#0f0f0f] dark:hover:bg-white/[0.06]"
+                  className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-black/10 p-5 transition-colors hover:bg-black/[0.03] dark:border-white/10 dark:bg-[#1e1e1e] dark:hover:bg-white/[0.06]"
                 >
                   <MessageSquareText className="h-5 w-5 text-black/40 dark:text-white/40" />
                   <span className="text-[16px] font-medium leading-6">{task}</span>

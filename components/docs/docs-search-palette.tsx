@@ -171,7 +171,7 @@ export function DocsSearchPalette({
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-x-0 top-[12vh] z-[101] mx-auto w-[min(92vw,580px)]"
           >
-            <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white/95 dark:bg-[#0a0a0a]/95 shadow-[0_25px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+            <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-white/[0.12] bg-white/95 dark:bg-[#181818]/95 shadow-[0_25px_60px_rgba(0,0,0,0.15)] dark:shadow-[0_25px_60px_rgba(0,0,0,0.5)] backdrop-blur-xl">
               {/* Search Input */}
               <div className="flex items-center gap-3 border-b border-slate-200 dark:border-white/[0.08] px-4 py-3">
                 <Search className="h-5 w-5 shrink-0 text-slate-900 dark:text-white/40" />

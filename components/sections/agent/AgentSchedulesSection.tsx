@@ -12,7 +12,7 @@ const SCHEDULE_ROWS = [
 
 export function AgentSchedulesSection() {
   return (
-    <section className="bg-background text-[#0d0d0d] dark:bg-black dark:text-white">
+    <section className="bg-background text-[#0d0d0d] dark:text-white">
       <div className="mx-auto max-w-[1728px] px-5 pb-24 md:px-10 md:pb-32 lg:pb-40">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Text: right on desktop (mirrors the "real work" block), first on phones */}
@@ -64,7 +64,7 @@ export function AgentSchedulesSection() {
                 distance={24}
                 className="relative mt-4 md:absolute md:bottom-[9%] md:left-[4%] md:mt-0 md:w-[50%]"
               >
-                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#0f0f0f] dark:ring-white/10">
+                <div className="rounded-2xl bg-white p-5 shadow-xl ring-1 ring-black/5 md:p-6 dark:bg-[#1e1e1e] dark:ring-white/10">
                   <div className="flex items-center gap-3">
                     <img src={WHATSAPP_LOGO} alt="WhatsApp" className="h-9 w-9 shrink-0 object-contain" />
                     <div className="min-w-0">

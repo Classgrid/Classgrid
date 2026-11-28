@@ -206,7 +206,7 @@ export function Footer({
   const dict = getDictionary(lang);
 
   return (
-    <footer className="w-full border-t border-border/40 bg-[#F7F7F7] dark:bg-[#0A0A0A]">
+    <footer className="w-full border-t border-border/40 bg-[#f8f8f4] dark:bg-[#181818]">
 
       {/* ══════════════════════════════════════
           SECTION 1 — 3-Column Link Grid

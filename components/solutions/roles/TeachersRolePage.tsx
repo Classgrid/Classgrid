@@ -122,7 +122,7 @@ export function TeachersRolePage() {
       </section>
 
       {/* ── CTA / TRUST ── */}
-      <section className="pt-24 pb-12 border-t border-border bg-slate-50 text-center dark:bg-[#0a0a0a]">
+      <section className="pt-24 pb-12 border-t border-border bg-slate-50 text-center dark:bg-[#181818]">
         <div className="mx-auto max-w-3xl px-6">
           <ShieldCheck className="h-12 w-12 text-foreground mx-auto mb-6" />
           <SectionAccentBar />

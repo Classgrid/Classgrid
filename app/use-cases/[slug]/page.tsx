@@ -74,7 +74,7 @@ export default async function UseCasePage({ params }: PageProps) {
   const border = "border-black/10 dark:border-white/10";
 
   return (
-    <div className="relative overflow-x-clip bg-background text-foreground dark:bg-black">
+    <div className="relative overflow-x-clip bg-background text-foreground">
       <JsonLd data={jsonLdData} />
 
       <section className="text-[#0d0d0d] dark:text-white">
@@ -105,7 +105,7 @@ export default async function UseCasePage({ params }: PageProps) {
 
           {/* Try it: the prompt as it would look in the chat */}
           <Reveal delay={0.05} className="flex items-center bg-black/[0.03] px-5 py-12 md:px-10 dark:bg-white/[0.03]">
-            <div className={`w-full rounded-2xl border bg-white p-5 shadow-sm dark:bg-[#0a0a0a] ${border}`}>
+            <div className={`w-full rounded-2xl border bg-white p-5 shadow-sm dark:bg-[#181818] ${border}`}>
               <p className="font-mono text-[11.5px] uppercase tracking-[0.06em] text-black/50 dark:text-white/50">Try asking</p>
               <div className="mt-4 flex justify-end">
                 <p className="max-w-[90%] rounded-2xl rounded-br-md bg-black/[0.06] px-4 py-3 text-[15px] leading-relaxed text-black dark:bg-white/[0.08] dark:text-white">
@@ -178,7 +178,7 @@ export default async function UseCasePage({ params }: PageProps) {
                 <Link
                   key={item.slug}
                   href={`/use-cases/${item.slug}`}
-                  className={`group flex items-start gap-4 rounded-xl border bg-white p-5 transition-colors hover:border-black/30 dark:bg-[#0a0a0a] dark:hover:border-white/30 ${border}`}
+                  className={`group flex items-start gap-4 rounded-xl border bg-white p-5 transition-colors hover:border-black/30 dark:bg-[#181818] dark:hover:border-white/30 ${border}`}
                 >
                   <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-black dark:text-white ${border}`}>
                     <UseCaseIcon name={item.icon} className="h-5 w-5" />
