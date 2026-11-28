@@ -22,7 +22,8 @@ const PLATFORMS: { key: Platform; name: string; Icon: typeof WindowsIcon }[] = [
   { key: "linux", name: "Linux", Icon: LinuxIcon },
 ];
 
-const WEB_APP = "https://chat.classgrid.in";
+// "Open in browser" goes to Studio mode on the web, the same mode the page shows
+const WEB_APP = "https://chat.classgrid.in/c/studio";
 const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.classgrid.mobile";
 
 function systemOf(userAgent: string): System {
@@ -36,7 +37,7 @@ function systemOf(userAgent: string): System {
 const primaryBtn =
   "inline-flex h-12 items-center gap-2 bg-foreground text-[16px] font-medium text-background transition-opacity hover:opacity-85 md:h-14 md:text-[17px]";
 const secondBtn =
-  "inline-flex h-12 items-center gap-1.5 rounded-full border border-border px-7 text-[16px] font-medium text-foreground transition-colors hover:bg-muted/60 md:h-14 md:px-8 md:text-[17px]";
+  "group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full bg-[#f1f1ef] pl-1.5 pr-6 text-[16px] font-medium text-foreground ring-1 ring-black/10 transition-all duration-300 hover:bg-[#eaeaea] hover:ring-black/20 md:h-14 md:pl-2 md:pr-7 md:text-[17px] dark:bg-[#1e1e1e] dark:ring-white/15 dark:hover:bg-[#262626] dark:hover:ring-white/30";
 
 /** `versions`: the newest version of each desktop system that can be downloaded today */
 export function DownloadHero({ versions }: { versions: Partial<Record<Platform, string>> }) {
@@ -146,8 +147,13 @@ export function DownloadHero({ versions }: { versions: Partial<Record<Platform, 
           )}
 
           <a href={WEB_APP} target="_blank" rel="noreferrer" className={secondBtn}>
-            Open in browser
-            <ArrowUpRight className="h-4 w-4" />
+            {/* a soft shine crosses the button on hover */}
+            <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/60 opacity-0 blur-sm transition-all duration-700 ease-out group-hover:left-[110%] group-hover:opacity-100 dark:bg-white/10" />
+            <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-black/5 md:h-10 md:w-10 dark:bg-black dark:ring-white/10">
+              <img src="/download/chrome.svg" alt="" aria-hidden="true" className="h-5 w-5 object-contain transition-transform duration-500 group-hover:rotate-[60deg]" />
+            </span>
+            <span className="relative">Open in browser</span>
+            <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         </div>
 
