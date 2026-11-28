@@ -3,28 +3,35 @@ import { ClassgridLogo } from '@/components/ui/ClassgridLogo';
 import { SectionAccentBar } from '@/components/ui/section-accent-bar';
 
 export default function BrandGuidelinesPage() {
-  // The two logo colours (emerald and orange) never change. The dark surfaces are the dark theme in globals.css,
-  // which is Classgrid Studio mode's own (owner, 2026-11-28): page #121212, cards #1e1e1e, side areas #181818.
+  // The site's main colours are the neutral light and dark colours of the app's Studio mode (the same values as
+  // the themes in globals.css). Primary is the page background and secondary is the side areas, in each mode.
   const brandColors = [
-    { name: 'Dark Background', hex: '#121212', text: 'text-white' },
-    { name: 'Primary Emerald', hex: '#34d399', text: 'text-black' },
-    { name: 'Classgrid Orange', hex: '#f97316', text: 'text-white' },
+    { name: 'Primary (page background)', hex: '#121212', text: 'text-white' },
+    { name: 'Secondary (side areas)', hex: '#181818', text: 'text-white' },
     { name: 'Card Surface', hex: '#1e1e1e', text: 'text-white' },
-    { name: 'Muted Accent', hex: '#181818', text: 'text-white' },
+    { name: 'Hover and Selected', hex: '#262626', text: 'text-white' },
+    { name: 'Text', hex: '#ffffff', text: 'text-black' },
+    { name: 'Muted Text', hex: '#ededed', text: 'text-black' },
   ];
 
-  // Light mode colors (same values as the light theme in globals.css)
   const lightBrandColors = [
-    { name: 'Light Background', hex: '#fbfbf8', text: 'text-black' },
-    { name: 'Light Text', hex: '#000000', text: 'text-white' },
-    { name: 'Light Side Surface', hex: '#f8f8f4', text: 'text-black' },
-    { name: 'Light Muted', hex: '#f1f1ef', text: 'text-black' },
-    { name: 'Light Hover', hex: '#eaeaea', text: 'text-black' },
-    { name: 'Light Card', hex: '#ffffff', text: 'text-black' },
+    { name: 'Primary (page background)', hex: '#fbfbf8', text: 'text-black' },
+    { name: 'Secondary (side areas)', hex: '#f8f8f4', text: 'text-black' },
+    { name: 'Card Surface', hex: '#ffffff', text: 'text-black' },
+    { name: 'Hover and Selected', hex: '#eaeaea', text: 'text-black' },
+    { name: 'Text', hex: '#000000', text: 'text-white' },
+    { name: 'Muted Text', hex: '#6b7280', text: 'text-white' },
+  ];
+
+  // The logo's two colours. They are not main colours: they belong to the logo, and to a rare highlight that
+  // truly needs a colour.
+  const logoColors = [
+    { name: 'Logo Emerald', hex: '#34d399', text: 'text-black' },
+    { name: 'Logo Orange', hex: '#f97316', text: 'text-white' },
   ];
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-12 font-sans selection:bg-[#34d399] selection:text-black flex flex-col items-center">
+    <div className="min-h-screen bg-background text-foreground p-12 font-sans flex flex-col items-center">
       <div className="max-w-4xl mx-auto space-y-16 flex flex-col items-center text-center w-full">
         {/* Header */}
         <header className="space-y-6 flex flex-col items-center">
@@ -49,11 +56,11 @@ export default function BrandGuidelinesPage() {
 
         {/* Colors Section */}
         <section className="space-y-8 w-full flex flex-col items-center">
-          <h2 className="text-2xl font-semibold">Color Palette</h2>
+          <h2 className="text-2xl font-semibold">Dark Mode Colors</h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-left w-full">
             {brandColors.map((color) => (
               <div 
-                key={color.hex}
+                key={color.name}
                 className="group relative rounded-md overflow-hidden border border-border shadow-sm transition-all hover:border-foreground/20"
               >
                 <div 
@@ -63,7 +70,7 @@ export default function BrandGuidelinesPage() {
                 <div className="p-4 bg-muted space-y-1">
                   <h3 className="font-medium text-foreground dark:text-gray-200">{color.name}</h3>
                   <div className="flex items-center justify-between">
-                    <code className="text-[#34d399] font-mono text-sm">{color.hex}</code>
+                    <code className="text-muted-foreground font-mono text-sm">{color.hex}</code>
                   </div>
                 </div>
               </div>
@@ -77,7 +84,7 @@ export default function BrandGuidelinesPage() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-left w-full">
             {lightBrandColors.map((color) => (
               <div
-                key={color.hex}
+                key={color.name}
                 className="group relative rounded-md overflow-hidden border border-border shadow-sm transition-all hover:border-foreground/20"
               >
                 <div
@@ -87,7 +94,37 @@ export default function BrandGuidelinesPage() {
                 <div className="p-4 bg-muted space-y-1">
                   <h3 className="font-medium text-foreground dark:text-gray-200">{color.name}</h3>
                   <div className="flex items-center justify-between">
-                    <code className="text-[#34d399] font-mono text-sm">{color.hex}</code>
+                    <code className="text-muted-foreground font-mono text-sm">{color.hex}</code>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Logo Colors Section */}
+        <section className="space-y-8 w-full flex flex-col items-center">
+          <div className="space-y-3">
+            <h2 className="text-2xl font-semibold">Logo Colors</h2>
+            <p className="text-muted-foreground max-w-2xl">
+              These two colours belong to the logo. They are not main colours of the site or the app: use them only in
+              the logo, or for a rare highlight that truly needs a colour.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-left w-full">
+            {logoColors.map((color) => (
+              <div
+                key={color.name}
+                className="group relative rounded-md overflow-hidden border border-border shadow-sm transition-all hover:border-foreground/20"
+              >
+                <div
+                  className="h-32 w-full transition-transform group-hover:scale-105"
+                  style={{ backgroundColor: color.hex }}
+                />
+                <div className="p-4 bg-muted space-y-1">
+                  <h3 className="font-medium text-foreground dark:text-gray-200">{color.name}</h3>
+                  <div className="flex items-center justify-between">
+                    <code className="text-muted-foreground font-mono text-sm">{color.hex}</code>
                   </div>
                 </div>
               </div>
