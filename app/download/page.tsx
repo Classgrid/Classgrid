@@ -1,6 +1,7 @@
 import { buildPageMetadata } from "@/lib/metadata";
 import { formatReleaseDate, getLatestPerPlatform, getReleases } from "@/lib/desktopRelease";
 import { AppleIcon, LinuxIcon, WindowsIcon } from "@/components/download/OsIcons";
+import { AvailableOn } from "@/components/download/AvailableOn";
 
 export const metadata = buildPageMetadata({
   title: "Download Classgrid",
@@ -77,6 +78,9 @@ export default async function DownloadPage() {
           })}
         </div>
       </section>
+
+      {/* Everywhere Classgrid runs */}
+      <AvailableOn />
 
       {/* The two apps */}
       <section className="border-b border-border">
