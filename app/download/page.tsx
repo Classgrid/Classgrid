@@ -113,13 +113,17 @@ export default async function DownloadPage() {
               </a>
             ) : null}
             <a
-              href="https://chat.classgrid.in"
+              href="https://chat.classgrid.in/c/studio"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex h-12 items-center gap-1.5 rounded-full border border-white/60 px-7 text-[16px] font-medium transition-colors hover:bg-white/15 md:h-14 md:px-8 md:text-[17px]"
+              className="group relative inline-flex h-12 items-center gap-3 overflow-hidden rounded-full bg-white/15 pl-1.5 pr-6 text-[16px] font-medium ring-1 ring-white/50 transition-all duration-300 hover:bg-white/25 hover:ring-white md:h-14 md:pl-2 md:pr-7 md:text-[17px]"
             >
-              Open in browser
-              <ArrowUpRight className="h-4 w-4" />
+              <span aria-hidden className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/3 -skew-x-12 bg-white/40 opacity-0 blur-sm transition-all duration-700 ease-out group-hover:left-[110%] group-hover:opacity-100" />
+              <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-sm md:h-10 md:w-10">
+                <img src="/download/chrome.svg" alt="" aria-hidden="true" className="h-5 w-5 object-contain transition-transform duration-500 group-hover:rotate-[60deg]" />
+              </span>
+              <span className="relative">Open in browser</span>
+              <ArrowUpRight className="relative h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </div>

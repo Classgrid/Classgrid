@@ -334,6 +334,8 @@ const THOUGHTS = [
  * reply's "Worked for ..." (no running state, and the timeline does not touch it).
  */
 function Thinking({ n, seconds, plain = false }: { n: number; seconds: number; plain?: boolean }) {
+  // A click on "Thought for Ns" closes its text, and a second click opens it again
+  const [open, setOpen] = useState(true);
   return (
     <div data-d={plain ? undefined : `think-${n}`} className={plain ? undefined : HID}>
       <div className="relative -ml-1 flex items-center gap-3 p-1 pr-3 text-[14px] font-medium">
@@ -342,10 +344,16 @@ function Thinking({ n, seconds, plain = false }: { n: number; seconds: number; p
           <span className="h-1.5 w-1.5 rounded-full bg-[#6b7280]/40 dark:bg-[#ededed]/40" />
         </span>
         <span className="relative">
-          <span data-d={plain ? undefined : "done"} className={cn("flex items-center gap-1 whitespace-nowrap", MUTED)}>
-            <ChevronRight className="h-3.5 w-3.5 rotate-90" />
+          <button
+            type="button"
+            data-d={plain ? undefined : "done"}
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className={cn("flex items-center gap-1 whitespace-nowrap transition-colors hover:text-black dark:hover:text-white", MUTED)}
+          >
+            <ChevronRight className={cn("h-3.5 w-3.5 transition-transform duration-300", open && "rotate-90")} />
             Thought for {seconds}s
-          </span>
+          </button>
           {!plain && (
             <span data-d="run" className="invisible absolute inset-y-0 left-0 flex items-center gap-1.5 whitespace-nowrap opacity-0">
               <span className={SHIMMER}>Thinking</span>
@@ -357,7 +365,9 @@ function Thinking({ n, seconds, plain = false }: { n: number; seconds: number; p
         </span>
       </div>
       {/* The thought itself, open, under its row */}
-      <p className="max-w-[440px] pb-1 pl-[48px] text-[13px] font-[425] leading-[20px] tracking-tight text-slate-500 dark:text-[#737373]">{THOUGHTS[n - 1]}</p>
+      <motion.div initial={false} animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
+        <p className="max-w-[440px] pb-1 pl-[48px] text-[13px] font-[425] leading-[20px] tracking-tight text-slate-500 dark:text-[#737373]">{THOUGHTS[n - 1]}</p>
+      </motion.div>
     </div>
   );
 }
