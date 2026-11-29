@@ -18,6 +18,7 @@ import { getDictionary } from "@/lib/i18n-dictionary";
 import { normalizeAppHref } from "@/lib/route-maps";
 import { cn } from "@/lib/utils";
 import { DocsUserButton } from "@/components/docs/DocsUserButton";
+import { DocsNavbar, type DocsNavbarProps } from "@/components/layout/DocsNavbar";
 import { ClassgridLogo } from "@/components/ui/ClassgridLogo";
 import { MobileNav } from "@/components/layout/nav/MobileNav";
 import { NavPreview } from "@/components/layout/nav/NavPreviews";
@@ -301,7 +302,13 @@ function Measured({ onSize, children }: { onSize: (size: { width: number; height
 }
 
 // ─── The header ──────────────────────────────────────────────────────────────
-export function Navbar({
+/** The docs pages keep their own, earlier header (DocsNavbar.tsx); every other page gets the new one */
+export function Navbar(props: NavbarProps) {
+  if (props.docsMode) return <DocsNavbar {...(props as DocsNavbarProps)} />;
+  return <SiteNavbar {...props} />;
+}
+
+function SiteNavbar({
   primaryCtaLabel,
   primaryCtaHref,
   latestReleaseDate,
