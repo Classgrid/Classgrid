@@ -11,6 +11,7 @@ import { DocsImage } from '@/components/docs/docs-image';
 import { DocsNavigation } from '@/components/docs/docs-navigation';
 import { DocsFAQItem, DocsFAQSummary } from '@/components/docs/docs-faq';
 import { JsonLd } from "@/components/seo/JsonLd";
+import { CopyPageMenu } from '@/components/docs/copy-page-menu';
 
 // Kept for a day, and built again at once when a doc is published in Sanity (app/api/sync-embeddings/route.ts)
 export const revalidate = 86400;
@@ -87,9 +88,15 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
       <JsonLd data={jsonLdData} />
       <article className="min-w-0 flex-1 pb-24">
       <header className="mb-10 border-b border-slate-300 dark:border-white/10 pb-6">
-        <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-3">
-          {doc.title}
-        </h1>
+        {/* The title, with "Copy page" and its menu beside it (components/docs/copy-page-menu.tsx) */}
+        <div className="mb-3 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+          <h1 className="text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {doc.title}
+          </h1>
+          <div className="pt-1">
+            <CopyPageMenu />
+          </div>
+        </div>
         <p className="text-sm text-slate-600 dark:text-zinc-400">
           {dateLabel}
         </p>

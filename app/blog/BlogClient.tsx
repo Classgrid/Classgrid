@@ -1,15 +1,13 @@
 "use client";
 
+// The blog list. At the top: a small "Blog" pill, the title and one line under it, the search box, then one row of
+// category tabs (a line slides under the chosen one) with the sort and date pills beside them. Below: the newest
+// post as one wide card, then the other posts as cards that come in one after another and move into place when the
+// tab, the search or a filter changes.
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "framer-motion";
-import Image from "next/image";
-import Link from "next/link";
-import Script from "next/script";
-import { formatDate } from "date-fns";
-import { Search, Eye, ChevronRight } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 // import GoogleOneTap from "@/components/auth/GoogleOneTap";
 import {
@@ -21,26 +19,15 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination";
-import { SectionAccentBar } from "@/components/ui/section-accent-bar";
-import { urlFor } from "@/sanity/lib/image";
-import { buildLangHref, extractLocaleString, type SupportedLang } from "@/lib/locale";
+import { extractLocaleString, type SupportedLang } from "@/lib/locale";
+import { cn } from "@/lib/utils";
+
+import { BlogFeaturedCard, BlogPostCard, getPostSlug, type BlogCardPost } from "./BlogPostCard";
 
 const MotionSpan = motion.span as any;
 const MotionDiv = motion.div as any;
-const MotionSection = motion.section as any;
 
-interface Post {
-  _id?: string;
-  title: unknown;
-  slug: string | { current?: string } | null;
-  excerpt?: unknown;
-  coverImage?: unknown;
-  publishedAt?: string;
-  category?: unknown;
-  author?: string;
-  authorImage?: any;
-  authors?: { name?: string; image?: any; profileLink?: string; bio?: string }[];
-}
+type Post = BlogCardPost;
 
 interface PostMetric {
   likes: number;
@@ -63,10 +50,29 @@ const MONTH_MAP: Record<string, number> = {
   dec: 11,
 };
 
-const GRID_PAGE_SIZE = 6;
+const SORT_OPTIONS = [
+  { value: "latest", label: "Latest" },
+  { value: "popular", label: "Popular" },
+  { value: "oldest", label: "Oldest" },
+];
 
-const formatPubDate = (date?: string) =>
-  date ? formatDate(new Date(date), "MMM dd, yyyy") : "Mar 15, 2024";
+const MONTH_OPTIONS = [
+  { value: "all", label: "All months" },
+  { value: "jan", label: "January" },
+  { value: "feb", label: "February" },
+  { value: "mar", label: "March" },
+  { value: "apr", label: "April" },
+  { value: "may", label: "May" },
+  { value: "jun", label: "June" },
+  { value: "jul", label: "July" },
+  { value: "aug", label: "August" },
+  { value: "sep", label: "September" },
+  { value: "oct", label: "October" },
+  { value: "nov", label: "November" },
+  { value: "dec", label: "December" },
+];
+
+const GRID_PAGE_SIZE = 6;
 
 type PaginationToken = number | "ellipsis-left" | "ellipsis-right";
 
@@ -95,12 +101,6 @@ function buildPaginationTokens(currentPage: number, totalPages: number): Paginat
   return tokens;
 }
 
-const getSlug = (slugData: Post["slug"]): string => {
-  if (typeof slugData === "string") return slugData;
-  if (slugData && typeof slugData === "object" && slugData.current) return slugData.current;
-  return "";
-};
-
 const toNumber = (value: unknown): number => {
   if (typeof value === "number" && Number.isFinite(value) && value >= 0) {
     return Math.trunc(value);
@@ -108,32 +108,101 @@ const toNumber = (value: unknown): number => {
   return 0;
 };
 
+// Cards rise in one after another; the same values move them when the list changes
+const gridVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.05 } },
+};
+const cardVariants = {
+  hidden: { opacity: 0, y: 16 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] } },
+};
+const cardExit = { opacity: 0, scale: 0.98, transition: { duration: 0.2 } };
+const layoutTransition = { type: "spring", stiffness: 380, damping: 38 };
+
 export function LoadingDots() {
   const dots = [0, 1, 2, 3, 4];
 
   return (
     <div className="relative flex w-full min-h-[50vh] items-center justify-center space-x-2 overflow-hidden bg-background py-10">
       <div className="pointer-events-none absolute inset-0 opacity-20">
-        <div className="absolute left-[20%] top-[30%] h-[300px] w-[300px] rounded-[50px] border-[1px] border-foreground/20 mix-blend-screen" />
-        <div className="absolute bottom-[10%] right-[15%] h-[400px] w-[400px] rounded-[60px] border-[1px] border-cyan-500/20 mix-blend-screen" />
+        <div className="absolute left-[20%] top-[30%] h-[300px] w-[300px] rounded-[50px] border-[1px] border-foreground/20" />
+        <div className="absolute bottom-[10%] right-[15%] h-[400px] w-[400px] rounded-[60px] border-[1px] border-foreground/10" />
       </div>
 
-      {dots.map((i) => (
-        <MotionSpan
-          key={i}
-          className="h-3 w-3 rounded-full bg-foreground"
-          animate={{
-            y: [0, -8, 0],
-            opacity: [0.4, 1, 0.4],
-          }}
-          transition={{
-            duration: 0.8,
-            repeat: Infinity,
-            delay: i * 0.15,
-            ease: "easeInOut",
-          }}
-        />
-      ))}
+      <MotionConfig reducedMotion="user">
+        {dots.map((i) => (
+          <MotionSpan
+            key={i}
+            className="h-3 w-3 rounded-full bg-foreground"
+            animate={{
+              y: [0, -8, 0],
+              opacity: [0.4, 1, 0.4],
+            }}
+            transition={{
+              duration: 0.8,
+              repeat: Infinity,
+              delay: i * 0.15,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
+      </MotionConfig>
+    </div>
+  );
+}
+
+/**
+ * A small pill holding one of the list's dropdowns, with its name before the chosen value ("Sort: Latest"). On
+ * phones the system's own list opens instead (a see-through <select> lies over the pill).
+ */
+function FilterPill({
+  label,
+  ariaLabel,
+  value,
+  onChange,
+  options,
+}: {
+  label: string;
+  ariaLabel: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+}) {
+  const labelOf = (v: unknown) => options.find((o) => o.value === v)?.label ?? String(v ?? "");
+
+  return (
+    <div className="relative">
+      <Select value={value} onValueChange={(v) => onChange(String(v ?? options[0].value))}>
+        <SelectTrigger
+          aria-label={ariaLabel}
+          className="h-9 data-[size=default]:h-9 cursor-pointer gap-1.5 rounded-full border border-border bg-card py-0 pl-3.5 pr-3 text-[13px] text-foreground shadow-none transition-colors hover:bg-accent dark:bg-card dark:hover:bg-accent"
+        >
+          <span className="text-muted-foreground">{label}:</span>
+          <SelectValue className="font-medium">{(v: unknown) => labelOf(v)}</SelectValue>
+        </SelectTrigger>
+        <SelectContent className="rounded-xl border-border bg-popover text-foreground">
+          {options.map((option) => (
+            <SelectItem key={option.value} value={option.value} className="cursor-pointer">
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <select
+        aria-label={ariaLabel}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onClick={(e) => e.stopPropagation()}
+        onPointerDown={(e) => e.stopPropagation()}
+        className="absolute inset-0 z-10 h-full w-full cursor-pointer appearance-none opacity-0 sm:hidden"
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
     </div>
   );
 }
@@ -168,7 +237,7 @@ export function BlogClient({
 
   useEffect(() => {
     const slugs = Array.from(
-      new Set((posts || []).map((post) => getSlug(post.slug)).filter(Boolean))
+      new Set((posts || []).map((post) => getPostSlug(post.slug)).filter(Boolean))
     );
     if (slugs.length === 0) {
       setMetricsBySlug({});
@@ -221,22 +290,22 @@ export function BlogClient({
     return ["All", ...discovered];
   }, [lang, posts]);
 
-  const years = useMemo(() => {
+  const yearOptions = useMemo(() => {
     const discovered = Array.from(
       new Set(
         (posts || [])
           .map((post) => post.publishedAt ? new Date(post.publishedAt).getFullYear().toString() : null)
           .filter(Boolean)
       )
-    ).sort((a, b) => Number(b) - Number(a));
-    return ["all", ...discovered as string[]];
+    ).sort((a, b) => Number(b) - Number(a)) as string[];
+    return [{ value: "all", label: "All years" }, ...discovered.map((year) => ({ value: year, label: year }))];
   }, [posts]);
 
   const filteredAndSortedPosts = useMemo(() => {
     if (!posts) return [];
 
     const filtered = posts.filter((post) => {
-      const hasSlug = Boolean(getSlug(post.slug));
+      const hasSlug = Boolean(getPostSlug(post.slug));
       const category = extractLocaleString(post.category, lang).toLowerCase();
       const matchesTab = activeTab.toLowerCase() === "all" || category === activeTab.toLowerCase();
       const matchesSearch =
@@ -260,8 +329,8 @@ export function BlogClient({
 
     return [...filtered].sort((a, b) => {
       if (sortOrder === "popular") {
-        const scoreA = metricsBySlug[getSlug(a.slug)]?.score ?? 0;
-        const scoreB = metricsBySlug[getSlug(b.slug)]?.score ?? 0;
+        const scoreA = metricsBySlug[getPostSlug(a.slug)]?.score ?? 0;
+        const scoreB = metricsBySlug[getPostSlug(b.slug)]?.score ?? 0;
         if (scoreA !== scoreB) {
           return scoreB - scoreA;
         }
@@ -280,372 +349,224 @@ export function BlogClient({
     return <LoadingDots />;
   }
 
-  const allGridPosts = filteredAndSortedPosts;
+  const clearFilters = () => {
+    setActiveTab("All");
+    setSearchQuery("");
+    setMonthFilter("all");
+    setYearFilter("all");
+    setSortOrder("latest");
+  };
+
+  // The newest post is shown wide on its own while the full list is shown newest first (no tab, search or filter)
+  const isDefaultView =
+    activeTab === "All" && !searchQuery && monthFilter === "all" && yearFilter === "all" && sortOrder === "latest";
+  const featuredPost = isDefaultView ? filteredAndSortedPosts[0] : undefined;
+  const allGridPosts = featuredPost ? filteredAndSortedPosts.slice(1) : filteredAndSortedPosts;
+
   const totalPages = Math.max(1, Math.ceil(allGridPosts.length / GRID_PAGE_SIZE));
   const activePage = Math.min(currentPage, totalPages);
   const gridStartIndex = (activePage - 1) * GRID_PAGE_SIZE;
   const gridPosts = allGridPosts.slice(gridStartIndex, gridStartIndex + GRID_PAGE_SIZE);
   const paginationTokens = buildPaginationTokens(activePage, totalPages);
   const hasAnyPost = filteredAndSortedPosts.length > 0;
+  const showFeatured = Boolean(featuredPost) && activePage === 1;
+  // Two or four cards sit in two columns, so the last row is never left half empty
+  const twoColumns = gridPosts.length === 2 || gridPosts.length === 4;
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 lg:px-8">
-      {/* Reusable Google One Tap Login Popup */}
-      {/* <GoogleOneTap /> */}
+    <MotionConfig reducedMotion="user">
+      <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
+        {/* Reusable Google One Tap Login Popup */}
+        {/* <GoogleOneTap /> */}
 
-      <section className="mt-0 flex flex-col items-center space-y-4 pb-10 pt-0 text-center">
-        <SectionAccentBar align="center" />
-        <h1 className="max-w-3xl text-4xl font-extrabold tracking-tight text-foreground md:text-6xl">
-          {title || "Welcome to Our Blog"}
-        </h1>
+        <section className="flex flex-col items-start pb-8 pt-6 md:pt-10">
+          <span className="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-[13px] font-medium text-foreground">
+            Blog
+          </span>
+          <h1 className="type-h1 mt-5 max-w-[860px] text-foreground">
+            {title || "Welcome to our blog"}
+          </h1>
 
-        <p className="max-w-2xl text-lg text-muted-foreground">
-          {subtitle || "Stay updated with the latest insights, tips, and stories from the Classgrid team."}
-        </p>
+          <p className="type-lead mt-5 max-w-2xl text-muted-foreground">
+            {subtitle || "Stay updated with the latest insights, tips, and stories from the Classgrid team."}
+          </p>
 
-        <div className="flex w-full max-w-xl items-center pt-2">
-          <div className="relative w-full text-left">
+          <div className="relative mt-8 w-full max-w-md">
             <label htmlFor="search-input" className="sr-only">Search a blog</label>
-            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               id="search-input"
               type="text"
               placeholder="Search a blog..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-12 rounded-md border border-border bg-background pl-10 text-[15px] text-foreground shadow-none placeholder:text-muted-foreground focus-visible:border-foreground focus-visible:ring-0 focus-visible:ring-offset-0"
+              className="h-11 rounded-full border border-border bg-card pl-10 pr-4 text-[15px] text-foreground shadow-none placeholder:text-muted-foreground focus-visible:border-foreground/40 focus-visible:ring-0 focus-visible:ring-offset-0 dark:bg-card md:text-[15px]"
             />
           </div>
-        </div>
-      </section>
-
-      <section className="flex flex-col items-start justify-between gap-4 py-4 md:flex-row md:items-center">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
-            <Select value={sortOrder} onValueChange={setSortOrder}>
-              <SelectTrigger
-                aria-label="Sort Order"
-                className="h-11 w-[130px] rounded-md border border-border bg-background text-foreground shadow-none"
-              >
-                <SelectValue placeholder="Sort: Latest" />
-              </SelectTrigger>
-              <SelectContent className="rounded-md border-border bg-background text-foreground">
-                <SelectItem value="latest">Latest</SelectItem>
-                <SelectItem value="popular">Popular</SelectItem>
-                <SelectItem value="oldest">Oldest</SelectItem>
-              </SelectContent>
-            </Select>
-            <select
-              value={sortOrder}
-              onChange={(e) => setSortOrder(e.target.value)}
-              onClick={(e) => e.stopPropagation()}
-              onPointerDown={(e) => e.stopPropagation()}
-              className="absolute inset-0 w-full h-full opacity-0 sm:hidden z-10 appearance-none"
-            >
-              <option value="latest">Latest</option>
-              <option value="popular">Popular</option>
-              <option value="oldest">Oldest</option>
-            </select>
-          </div>
-
-          <div className="relative">
-            <Select value={monthFilter} onValueChange={setMonthFilter}>
-              <SelectTrigger
-                aria-label="Month Filter"
-                className="h-11 w-[150px] rounded-md border border-border bg-background text-foreground shadow-none"
-              >
-                <SelectValue placeholder="Month" />
-              </SelectTrigger>
-              <SelectContent className="rounded-md border-border bg-background text-foreground">
-                <SelectItem value="all">All Months</SelectItem>
-                <SelectItem value="jan">January</SelectItem>
-                <SelectItem value="feb">February</SelectItem>
-                <SelectItem value="mar">March</SelectItem>
-                <SelectItem value="apr">April</SelectItem>
-                <SelectItem value="may">May</SelectItem>
-                <SelectItem value="jun">June</SelectItem>
-                <SelectItem value="jul">July</SelectItem>
-                <SelectItem value="aug">August</SelectItem>
-                <SelectItem value="sep">September</SelectItem>
-                <SelectItem value="oct">October</SelectItem>
-                <SelectItem value="nov">November</SelectItem>
-                <SelectItem value="dec">December</SelectItem>
-              </SelectContent>
-            </Select>
-            <select
-              value={monthFilter}
-              onChange={(e) => setMonthFilter(e.target.value)}
-              onClick={(e) => e.stopPropagation()}
-              onPointerDown={(e) => e.stopPropagation()}
-              className="absolute inset-0 w-full h-full opacity-0 sm:hidden z-10 appearance-none"
-            >
-              <option value="all">All Months</option>
-              <option value="jan">January</option>
-              <option value="feb">February</option>
-              <option value="mar">March</option>
-              <option value="apr">April</option>
-              <option value="may">May</option>
-              <option value="jun">June</option>
-              <option value="jul">July</option>
-              <option value="aug">August</option>
-              <option value="sep">September</option>
-              <option value="oct">October</option>
-              <option value="nov">November</option>
-              <option value="dec">December</option>
-            </select>
-          </div>
-
-          <div className="relative">
-            <Select value={yearFilter} onValueChange={setYearFilter}>
-              <SelectTrigger
-                aria-label="Year Filter"
-                className="h-11 w-[120px] rounded-md border border-border bg-background text-foreground shadow-none"
-              >
-                <SelectValue placeholder="Year" />
-              </SelectTrigger>
-              <SelectContent className="rounded-md border-border bg-background text-foreground">
-                {years.map((year) => (
-                  <SelectItem key={year} value={year}>
-                    {year === "all" ? "All Years" : year}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <select
-              value={yearFilter}
-              onChange={(e) => setYearFilter(e.target.value)}
-              onClick={(e) => e.stopPropagation()}
-              onPointerDown={(e) => e.stopPropagation()}
-              className="absolute inset-0 w-full h-full opacity-0 sm:hidden z-10 appearance-none"
-            >
-              {years.map((year) => (
-                <option key={year} value={year}>
-                  {year === "all" ? "All Years" : year}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="scrollbar-hide flex w-full gap-2 overflow-x-auto pb-2 md:w-auto md:pb-0">
-          {categories.map((cat) => (
-            <Button
-              key={cat}
-              variant="outline"
-              onClick={() => setActiveTab(cat)}
-              className={`rounded-md border px-4 py-2 font-medium shadow-none transition ${activeTab === cat
-                  ? "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background"
-                  : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:bg-muted hover:text-foreground"
-                }`}
-            >
-              {cat}
-            </Button>
-          ))}
-        </div>
-      </section>
-
-      {gridPosts.length > 0 ? (
-        <MotionSection
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
-          }}
-          className="grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-3"
-        >
-          {gridPosts.map((post, i) => {
-            const slug = getSlug(post.slug);
-            const metrics = metricsBySlug[slug];
-            return (
-              <Link key={post._id || i} href={buildLangHref(`/blog/${slug}`, lang)}>
-                <MotionDiv
-                  variants={{
-                    hidden: { opacity: 0, y: 30 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } },
-                  }}
-                  className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-background transition-colors duration-300 hover:border-foreground/40"
-                >
-                  {/* Card Image */}
-                  <div className="relative h-48 w-full flex-shrink-0 overflow-hidden bg-muted">
-                    {post.coverImage ? (
-                      <Image
-                        src={urlFor(post.coverImage).url()}
-                        alt={extractLocaleString(post.title, lang)}
-                        fill
-                        className="object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-foreground/5">
-                        <span className="text-3xl font-bold text-foreground/30">BLOG</span>
-                      </div>
-                    )}
-                    {/* Category pill floating on image */}
-                    <span className="absolute left-3 top-3 rounded-sm bg-background px-2 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.15em] text-foreground">
-                      {extractLocaleString(post.category, lang) || "Updates"}
-                    </span>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="flex flex-grow flex-col p-5">
-                    <div className="mb-2 text-xs text-muted-foreground">
-                      {formatPubDate(post.publishedAt)}
-                    </div>
-                    <h3 className="mb-3 line-clamp-2 text-xl font-medium leading-snug tracking-[-0.01em] text-foreground transition-colors group-hover:text-foreground/70">
-                      {extractLocaleString(post.title, lang)}
-                    </h3>
-                    {post.excerpt && (
-                      <p className="mb-4 line-clamp-2 flex-grow text-sm text-muted-foreground">
-                        {extractLocaleString(post.excerpt, lang)}
-                      </p>
-                    )}
-
-                    {/* Footer row */}
-                    <div className="mt-auto flex flex-col gap-3 border-t border-border pt-4">
-                      {(() => {
-                        // Build authors list: prefer new multi-author array, fallback to legacy single author
-                        const authorsList = (post.authors && post.authors.length > 0)
-                          ? post.authors.slice(0, 3)
-                          : [{ name: post.author || 'ClassGrid Team', image: post.authorImage }];
-
-                        // Build display name string
-                        const names = authorsList.map(a => a.name || 'Unknown');
-                        let displayName = '';
-                        if (names.length === 1) displayName = names[0];
-                        else if (names.length === 2) displayName = `${names[0]} and ${names[1]}`;
-                        else displayName = `${names[0]}, ${names[1]}, and ${names[2]}`;
-
-                        return (
-                          <div className="flex items-center gap-2">
-                            {/* Stacked overlapping avatars */}
-                            <div className="flex items-center -space-x-2">
-                              {authorsList.map((a, idx) => (
-                                a.image ? (
-                                  <Image
-                                    key={idx}
-                                    src={urlFor(a.image).url()}
-                                    alt={a.name || 'Author'}
-                                    width={24}
-                                    height={24}
-                                    className="h-6 w-6 rounded-full object-cover ring-2 ring-card"
-                                    style={{ zIndex: authorsList.length - idx }}
-                                  />
-                                ) : (
-                                  <div
-                                    key={idx}
-                                    className="h-6 w-6 rounded-full bg-foreground/10 flex items-center justify-center text-[10px] font-bold text-foreground ring-2 ring-card"
-                                    style={{ zIndex: authorsList.length - idx }}
-                                  >
-                                    {(a.name || 'C').charAt(0)}
-                                  </div>
-                                )
-                              ))}
-                            </div>
-                            <span className="text-xs font-medium text-foreground truncate">{displayName}</span>
-                          </div>
-                        );
-                      })()}
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                          {metrics && (
-                            <span className="flex items-center gap-1">
-                              <Eye className="h-3.5 w-3.5 text-foreground" />
-                              {metrics.views}
-                            </span>
-                          )}
-                        </div>
-                        <span className="flex items-center gap-1 rounded-md bg-muted px-2.5 py-1 text-[13px] font-medium text-foreground transition-colors group-hover:bg-foreground group-hover:text-background">
-                          Read
-                          <ChevronRight className="h-3.5 w-3.5" />
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </MotionDiv>
-              </Link>
-            );
-          })}
-        </MotionSection>
-      ) : !hasAnyPost ? (
-        <section className="flex flex-col items-center justify-center py-24 text-center">
-          <div className="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-surface-container-low">
-            <Search className="h-10 w-10 text-muted-foreground" />
-          </div>
-          <h3 className="mb-2 text-2xl font-bold text-foreground">No blogs found</h3>
-          <p className="text-muted-foreground">Try changing your filters or searching for something else.</p>
-          <Button
-            variant="outline"
-            className="mt-6 border-border text-foreground hover:bg-foreground/5"
-            onClick={() => {
-              setActiveTab("All");
-              setSearchQuery("");
-              setMonthFilter("all");
-              setYearFilter("all");
-              setSortOrder("latest");
-            }}
-          >
-            Clear Filters
-          </Button>
         </section>
-      ) : null}
 
-      {totalPages > 1 && (
-        <Pagination className="pb-20 pt-8">
-          <PaginationContent className="gap-1 rounded-md border border-border bg-background p-1">
-            <PaginationItem>
-              <PaginationPrevious
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (activePage <= 1) return;
-                  setCurrentPage(activePage - 1);
-                }}
-                aria-disabled={activePage <= 1}
-                className={`rounded-lg text-muted-foreground transition hover:bg-accent ${activePage <= 1 ? "pointer-events-none opacity-50" : ""
-                  }`}
+        <section className="flex flex-col gap-4 border-b border-border md:flex-row md:items-end md:justify-between">
+          <div role="tablist" aria-label="Categories" className="scrollbar-hide -mb-px flex gap-6 overflow-x-auto">
+            {categories.map((cat) => {
+              const isActive = activeTab === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(cat)}
+                  className={cn(
+                    "relative cursor-pointer whitespace-nowrap pb-3 pt-1 text-[14px] font-medium transition-colors",
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                >
+                  {cat}
+                  {isActive ? (
+                    <MotionSpan
+                      layoutId="blog-tab-underline"
+                      className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-foreground"
+                      transition={{ type: "spring", stiffness: 500, damping: 40 }}
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* On phones the pills sit above the tabs, so the tabs' line stays on the row's bottom edge */}
+          <div className="order-first flex flex-wrap items-center gap-2 md:order-none md:pb-3">
+            <FilterPill label="Sort" ariaLabel="Sort order" value={sortOrder} onChange={setSortOrder} options={SORT_OPTIONS} />
+            <FilterPill label="Month" ariaLabel="Month filter" value={monthFilter} onChange={setMonthFilter} options={MONTH_OPTIONS} />
+            <FilterPill label="Year" ariaLabel="Year filter" value={yearFilter} onChange={setYearFilter} options={yearOptions} />
+          </div>
+        </section>
+
+        <AnimatePresence initial={false}>
+          {showFeatured && featuredPost ? (
+            <MotionDiv
+              key="featured"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } }}
+              exit={{ opacity: 0, transition: { duration: 0.2 } }}
+              className="pt-10"
+            >
+              <BlogFeaturedCard
+                post={featuredPost}
+                lang={lang}
+                views={metricsBySlug[getPostSlug(featuredPost.slug)]?.views}
               />
-            </PaginationItem>
+            </MotionDiv>
+          ) : null}
+        </AnimatePresence>
 
-            {paginationTokens.map((token, index) => (
-              <PaginationItem key={`${token}-${index}`}>
-                {typeof token === "number" ? (
-                  <PaginationLink
-                    href="#"
-                    isActive={token === activePage}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      if (token === activePage) return;
-                      setCurrentPage(token);
-                    }}
-                    className={`h-10 min-w-10 rounded-lg ${token === activePage
-                        ? "border-foreground bg-foreground text-background hover:bg-foreground"
-                        : "text-muted-foreground hover:bg-accent"
-                      }`}
+        {gridPosts.length > 0 ? (
+          <MotionDiv
+            layout
+            transition={layoutTransition}
+            initial="hidden"
+            animate="visible"
+            variants={gridVariants}
+            className={cn(
+              "relative grid gap-x-6 gap-y-12 pb-12 pt-10 md:grid-cols-2",
+              twoColumns ? "lg:grid-cols-2" : "lg:grid-cols-3"
+            )}
+          >
+            <AnimatePresence mode="popLayout">
+              {gridPosts.map((post, i) => {
+                const slug = getPostSlug(post.slug);
+                return (
+                  <MotionDiv
+                    key={post._id || slug || i}
+                    layout
+                    variants={cardVariants}
+                    exit={cardExit}
+                    transition={layoutTransition}
+                    className="h-full"
                   >
-                    {token}
-                  </PaginationLink>
-                ) : (
-                  <PaginationEllipsis className="text-muted-foreground" />
-                )}
-              </PaginationItem>
-            ))}
+                    <BlogPostCard post={post} lang={lang} views={metricsBySlug[slug]?.views} />
+                  </MotionDiv>
+                );
+              })}
+            </AnimatePresence>
+          </MotionDiv>
+        ) : !hasAnyPost ? (
+          <section className="flex flex-col items-center justify-center py-24 text-center">
+            <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-muted">
+              <Search className="h-8 w-8 text-muted-foreground" />
+            </div>
+            <h3 className="type-h3 mb-2 text-foreground">No blogs found</h3>
+            <p className="text-muted-foreground">Try changing your filters or searching for something else.</p>
+            <button
+              type="button"
+              className="mt-6 inline-flex h-9 cursor-pointer items-center rounded-full border border-border bg-card px-4 text-[14px] font-medium text-foreground transition-colors hover:bg-accent"
+              onClick={clearFilters}
+            >
+              Clear filters
+            </button>
+          </section>
+        ) : (
+          <div className="pb-12" />
+        )}
 
-            <PaginationItem>
-              <PaginationNext
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (activePage >= totalPages) return;
-                  setCurrentPage(activePage + 1);
-                }}
-                aria-disabled={activePage >= totalPages}
-                className={`rounded-lg text-muted-foreground transition hover:bg-accent ${activePage >= totalPages ? "pointer-events-none opacity-50" : ""
-                  }`}
-              />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
-      )}
-    </div>
+        {totalPages > 1 && (
+          <Pagination className="pb-20 pt-4">
+            <PaginationContent className="gap-1 rounded-full border border-border bg-card p-1">
+              <PaginationItem>
+                <PaginationPrevious
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (activePage <= 1) return;
+                    setCurrentPage(activePage - 1);
+                  }}
+                  aria-disabled={activePage <= 1}
+                  className={`cursor-pointer rounded-full text-muted-foreground transition hover:bg-accent ${activePage <= 1 ? "pointer-events-none opacity-50" : ""
+                    }`}
+                />
+              </PaginationItem>
+
+              {paginationTokens.map((token, index) => (
+                <PaginationItem key={`${token}-${index}`}>
+                  {typeof token === "number" ? (
+                    <PaginationLink
+                      href="#"
+                      isActive={token === activePage}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        if (token === activePage) return;
+                        setCurrentPage(token);
+                      }}
+                      className={`h-9 min-w-9 cursor-pointer rounded-full ${token === activePage
+                          ? "border-foreground bg-foreground text-background hover:bg-foreground hover:text-background"
+                          : "text-muted-foreground hover:bg-accent"
+                        }`}
+                    >
+                      {token}
+                    </PaginationLink>
+                  ) : (
+                    <PaginationEllipsis className="text-muted-foreground" />
+                  )}
+                </PaginationItem>
+              ))}
+
+              <PaginationItem>
+                <PaginationNext
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (activePage >= totalPages) return;
+                    setCurrentPage(activePage + 1);
+                  }}
+                  aria-disabled={activePage >= totalPages}
+                  className={`cursor-pointer rounded-full text-muted-foreground transition hover:bg-accent ${activePage >= totalPages ? "pointer-events-none opacity-50" : ""
+                    }`}
+                />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
+        )}
+      </div>
+    </MotionConfig>
   );
 }

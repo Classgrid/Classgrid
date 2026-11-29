@@ -258,7 +258,7 @@ export function ViewPlatformPreview() {
                       </div>
                     ) : (
                       <>
-                        <div className="flex-1 overflow-y-auto overscroll-contain scroll-smooth pb-12">
+                        <div className="flex-1 overflow-y-auto scroll-smooth pb-12">
                            <div className="flex w-full flex-col gap-1 items-end pt-8 px-4 md:px-8 max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
                              <div className="relative max-w-[70%] rounded-3xl bg-muted/60 px-5 py-3 text-[15px] text-foreground">
                                {submittedMessage}

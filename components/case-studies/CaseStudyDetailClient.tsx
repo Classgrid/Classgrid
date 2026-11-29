@@ -8,6 +8,52 @@ import { PortableText } from "@portabletext/react";
 import { urlFor } from "@/sanity/lib/image";
 import { ImageGallery } from "@/components/shared/ImageGallery";
 import { FeedbackWidget } from "@/components/shared/FeedbackWidget";
+import { useState } from "react";
+
+/**
+ * A YouTube video that shows its own cover picture and a play button until it is clicked, then loads the player.
+ * Before, the player loaded at once in a black box, which stayed an empty black block until YouTube answered (and
+ * for good where YouTube is slow or blocked). The video plays exactly as before once clicked.
+ */
+function YouTubeVideo({ embedUrl, title }: { embedUrl: string; title: string }) {
+  const [playing, setPlaying] = useState(false);
+  const id = embedUrl.split("/embed/")[1]?.split(/[?&#]/)[0] ?? "";
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-xl bg-muted shadow-2xl ring-1 ring-border">
+      {playing ? (
+        <iframe
+          src={`${embedUrl}?autoplay=1`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="absolute inset-0 h-full w-full"
+        />
+      ) : (
+        <button
+          type="button"
+          onClick={() => setPlaying(true)}
+          aria-label={`Play video: ${title}`}
+          className="group absolute inset-0 h-full w-full cursor-pointer"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+          />
+          <span className="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/30" aria-hidden="true" />
+          <span
+            aria-hidden="true"
+            className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-xl transition-transform duration-200 group-hover:scale-105"
+          >
+            <svg viewBox="0 0 24 24" className="ml-1 h-7 w-7 fill-black"><path d="M8 5v14l11-7z" /></svg>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
 
 type Metric = {
   _key: string;
@@ -347,17 +393,7 @@ export function CaseStudyDetailClient({ data }: { data: CaseStudyData }) {
                     const youtubeEmbed = videoSrc ? getYouTubeEmbedUrl(videoSrc) : null;
 
                     if (youtubeEmbed) {
-                      mediaElement = (
-                        <div className="relative aspect-video rounded-xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">
-                          <iframe
-                            src={youtubeEmbed}
-                            title={block.media.caption || "Video"}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            className="absolute inset-0 w-full h-full"
-                          />
-                        </div>
-                      );
+                      mediaElement = <YouTubeVideo embedUrl={youtubeEmbed} title={block.media.caption || "Video"} />;
                     } else if (videoSrc) {
                       mediaElement = (
                         <div className="relative aspect-video rounded-xl overflow-hidden bg-black shadow-2xl ring-1 ring-white/10">

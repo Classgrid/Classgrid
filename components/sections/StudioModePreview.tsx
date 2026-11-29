@@ -173,7 +173,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
               </div>
 
               {/* Thread */}
-              <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:thin]">
+              <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin]">
                 <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 md:px-8">
                   <div className="flex justify-end">
                     <div className="max-w-[85%] rounded-[16px] bg-[#f1f1ef] px-[14px] py-[6px] text-[16px] leading-[24px] text-[#37352f] dark:bg-[#2C2C2C] dark:text-[#F0EFED] sm:max-w-[75%]">

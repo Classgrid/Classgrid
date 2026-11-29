@@ -92,7 +92,7 @@ export function AgentHeroSection({
         <div className="absolute inset-0 opacity-[0.16] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
 
         {/* Melts into the page / preview below */}
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-background dark:to-black" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-background" />
       </div>
 
       {/* â”€â”€ Content â”€â”€ */}
