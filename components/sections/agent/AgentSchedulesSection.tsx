@@ -1,5 +1,6 @@
 import { CalendarClock, CheckCheck, Ellipsis, Repeat, Send } from "lucide-react";
 import { Reveal } from "@/components/sections/Reveal";
+import { AgentTwoToneHeading } from "@/components/sections/agent/AgentTwoToneHeading";
 
 // Scheduled tasks (Schedule page + schedule worker) delivered on WhatsApp — features the agent has today.
 const WHATSAPP_LOGO = "https://cdn.classgrid.in/classgrid_intgration/whatsapp-svgrepo-com_(1).svg";
@@ -17,12 +18,11 @@ export function AgentSchedulesSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
           {/* Text: right on desktop (mirrors the "real work" block), first on phones */}
           <Reveal className="cg-split-text lg:order-2 lg:col-span-4 lg:pb-8">
-            <h3 className="text-balance text-3xl font-medium leading-[1.12] tracking-[-0.03em] md:text-[44px]">
+            <AgentTwoToneHeading as="h3" muted="Ask once and the agent keeps going">
               Works while you&apos;re away
-            </h3>
+            </AgentTwoToneHeading>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-8 text-black/75 md:text-[21px] md:leading-[1.65] dark:text-white/70">
-              Ask once and the agent keeps going. Schedule daily briefs, weekly reports and reminders, and get
-              the results straight on WhatsApp.
+              Schedule daily briefs, weekly reports and reminders, and get the results straight on WhatsApp.
             </p>
           </Reveal>
 

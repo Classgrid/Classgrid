@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
-import { ThumbsUp, ThumbsDown, Copy, Bot, Sparkles } from 'lucide-react';
+import { ThumbsUp, ThumbsDown } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 import { motion } from 'framer-motion';
+import { OnThisPageTrack } from '@/components/docs/on-this-page-track';
 
 interface TocItem {
   id: string;
@@ -20,7 +21,6 @@ export function DocsToc() {
   
   const [headings, setHeadings] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
-  const [copiedMarkdown, setCopiedMarkdown] = useState(false);
   const [hasVoted, setHasVoted] = useState(false);
   const [votedValue, setVotedValue] = useState<boolean | null>(null);
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
@@ -139,37 +139,46 @@ export function DocsToc() {
     setCommentTitle('');
     setActiveId('');
 
-    let observer: IntersectionObserver | null = null;
+    let onScroll: (() => void) | null = null;
+    let frame = 0;
 
     // Small delay ensures the new page's Markdown DOM has finished rendering before we query it
     const timeoutId = setTimeout(() => {
-      const elements = Array.from(document.querySelectorAll('.docs-content h2, .docs-content h3'));
+      const elements = Array.from(document.querySelectorAll<HTMLElement>('.docs-content h2, .docs-content h3'));
       const items = elements.map((elem) => ({
         id: elem.id,
         text: elem.textContent || '',
         level: Number(elem.tagName.charAt(1)),
       }));
-      
+
       setHeadings(items);
 
-      // Intersection Observer to highlight active section
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveId(entry.target.id);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -80% 0px' }
-      );
-
-      elements.forEach((elem) => observer?.observe(elem));
+      // The section being read: the last heading that has passed a line a little below the header. The first
+      // heading counts until then, and at the very bottom of the page the last one does, so one is always lit.
+      const update = () => {
+        frame = 0;
+        if (!elements.length) return;
+        const line = 140;
+        let current = elements[0];
+        for (const elem of elements) {
+          if (elem.getBoundingClientRect().top <= line) current = elem;
+          else break;
+        }
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        if (atBottom) current = elements[elements.length - 1];
+        setActiveId(current.id);
+      };
+      onScroll = () => {
+        if (!frame) frame = requestAnimationFrame(update);
+      };
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
     }, 150);
 
     return () => {
       clearTimeout(timeoutId);
-      if (observer) observer.disconnect();
+      if (onScroll) window.removeEventListener('scroll', onScroll);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 
@@ -227,30 +236,6 @@ export function DocsToc() {
 
   }, [sessionStatus, session, searchParams, pathname]);
 
-
-  const handleCopyMarkdown = () => {
-    const el = document.getElementById('markdown-content-wrapper');
-    const content = el?.getAttribute('data-markdown') || el?.textContent || 'No content found.';
-    navigator.clipboard.writeText(content);
-    setCopiedMarkdown(true);
-    setTimeout(() => setCopiedMarkdown(false), 2000);
-  };
-
-  const handleCopyAI = (aiName: string) => {
-    const url = window.location.href;
-    const prompt = `Read from ${url} so I can ask questions about its contents`;
-    navigator.clipboard.writeText(prompt);
-
-    setTimeout(() => {
-      if (aiName === 'ChatGPT') {
-        window.open(`https://chatgpt.com/?q=${encodeURIComponent(prompt)}`, '_blank');
-      } else if (aiName === 'Claude') {
-        window.open(`https://claude.ai/new?q=${encodeURIComponent(prompt)}`, '_blank');
-      } else if (aiName === 'Classgrid') {
-        window.open(`https://chat.classgrid.in/?q=${encodeURIComponent(prompt)}`, '_blank');
-      }
-    }, 1000);
-  };
 
   useEffect(() => {
     if (!activeId) return;
@@ -331,88 +316,11 @@ export function DocsToc() {
           )}
         </div>
 
-        {/* Utility Actions */}
-        <div className="shrink-0 mb-6 border-b border-slate-200 dark:border-white/10 pb-6 hidden xl:block">
-          <h4 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-500 mb-3">AI Tools</h4>
-          <ul className="space-y-1.5 text-[13px]">
-            <li className="relative group/nav z-[100]">
-              <button className="flex justify-between items-center hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors w-full text-left px-2 py-1.5 rounded-md -ml-2 text-slate-600 cursor-pointer">
-                <div className="flex items-center gap-2.5">
-                  <Copy className="w-4 h-4" />
-                  <span>Copy as Markdown</span>
-                </div>
-                <svg className="w-3.5 h-3.5 text-slate-400 mr-2 opacity-50 group-hover/nav:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-              </button>
-              <div className="absolute right-0 top-full mt-1 w-[260px] rounded-[10px] border border-slate-200 dark:border-white/10 bg-white dark:bg-[#1e1e1e] shadow-xl opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-200 p-1.5 text-left flex flex-col z-[110]">
-                <button onClick={handleCopyMarkdown} className="flex flex-col text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors group/btn">
-                  <div className="flex items-center gap-2 text-[13px] font-semibold text-slate-900 dark:text-white mb-0.5">
-                    {copiedMarkdown ? <svg className="w-4 h-4 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg> : <Copy className="w-4 h-4 text-slate-400 group-hover/btn:text-foreground" />}
-                    Copy page
-                  </div>
-                  <div className="text-[13px] text-slate-500 pl-6 leading-relaxed">Copy page as Markdown for LLMs</div>
-                </button>
-                <button onClick={() => {
-                  const el = document.getElementById('markdown-content-wrapper');
-                  const content = el?.getAttribute('data-markdown') || el?.textContent || 'No content found.';
-                  const blob = new Blob([content], { type: 'text/markdown' });
-                  const url = URL.createObjectURL(blob);
-                  window.open(url, '_blank');
-                }} className="flex flex-col text-left px-3 py-2 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors group/btn mt-1">
-                  <div className="flex items-center gap-2 text-[13px] font-semibold text-slate-900 dark:text-white mb-0.5">
-                    <div className="w-4 h-4 rounded-[3px] border border-slate-400 group-hover/btn:border-foreground flex items-center justify-center text-[8px] font-bold text-slate-400 group-hover/btn:text-foreground">M↓</div>
-                    View as Markdown
-                  </div>
-                  <div className="text-[13px] text-slate-500 pl-6 leading-relaxed">Open this page as plain text</div>
-                </button>
-              </div>
-            </li>
-            <li>
-              <button onClick={() => handleCopyAI('ChatGPT')} className="flex items-center gap-2.5 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors w-full text-left px-2 py-1.5 rounded-md -ml-2 text-slate-600 cursor-pointer">
-                <img src="https://bumxgscngzjadyozdpce.supabase.co/storage/v1/object/public/LOGO%20AND%20%20SVG/images.jpg" alt="ChatGPT" className="w-4 h-4 rounded-full object-cover" />
-                <span>Ask ChatGPT</span>
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleCopyAI('Claude')} className="flex items-center gap-2.5 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors w-full text-left px-2 py-1.5 rounded-md -ml-2 text-slate-600 cursor-pointer">
-                <img src="https://bumxgscngzjadyozdpce.supabase.co/storage/v1/object/public/LOGO%20AND%20%20SVG/claude-color.svg" alt="Claude" className="w-4 h-4" />
-                <span>Ask Claude</span>
-              </button>
-            </li>
-            <li>
-              <button onClick={() => handleCopyAI('Classgrid')} className="flex items-center gap-2.5 hover:bg-slate-100 dark:hover:bg-white/5 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white transition-colors w-full text-left px-2 py-1.5 rounded-md -ml-2 text-slate-600 cursor-pointer">
-                <img src="/logo.png" alt="Classgrid" className="w-4 h-4 object-contain" />
-                <span>Ask Classgrid</span>
-              </button>
-            </li>
-          </ul>
-        </div>
+        {/* (The AI tools moved next to the page title: components/docs/copy-page-menu.tsx) */}
 
-        {/* On this page */}
-        {headings.length > 0 && (
-          <div className="flex flex-col flex-1 min-h-0">
-            <h4 className="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-zinc-500 mb-3 shrink-0">On this page</h4>
-            <ul className="space-y-2.5 overflow-y-auto custom-scrollbar pr-2 pb-4 -ml-6 pl-6">
-              {headings.map((heading) => (
-                <li id={`toc-item-${heading.id}`} key={heading.id} className={`relative shrink-0 ${heading.level === 3 ? 'pl-4' : ''}`}>
-                  {activeId === heading.id && (
-                    <motion.div 
-                      layoutId="toc-indicator"
-                      className="absolute -left-6 top-0 bottom-0 w-[2px] bg-slate-900 dark:bg-white rounded-full" 
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    />
-                  )}
-                  <a
-                    href={`#${heading.id}`}
-                    className={`block truncate transition-colors py-0.5 ${activeId === heading.id ? 'text-slate-900 dark:text-white font-medium' : 'text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                  >
-                    {heading.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {/* On this page: a line that bends with the sub-headings, with a bright part that slides to the section
+            being read (components/docs/on-this-page-track.tsx) */}
+        {headings.length > 0 && <OnThisPageTrack headings={headings} activeId={activeId} />}
       </div>
 
       {/* Clean Minimal Feedback Modal (Supabase Style) */}

@@ -326,6 +326,25 @@ function SiteNavbar({
   const [openId, setOpenId] = React.useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = React.useState(false);
   const [showNewBadge, setShowNewBadge] = React.useState(false);
+  // At the very top the header is a wide, see-through bar; after a small scroll it narrows into a floating glass
+  // bar (the way maritime.sh does it), and it goes back when the page returns to the top
+  const [scrolled, setScrolled] = React.useState(false);
+  React.useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 10);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // The sliding highlight: where it is and how wide, measured from the item pointed at
   const listRef = React.useRef<HTMLUListElement>(null);
@@ -435,10 +454,17 @@ function SiteNavbar({
   const openMenu = NAV_MENUS.find((m) => m.id === openId) ?? null;
 
   return (
-    <header className="@container sticky top-0 z-[100] h-16 w-full px-2 pt-2 md:px-6 xl:px-10" onPointerLeave={leaveHeader} onPointerEnter={stayInHeader}>
-      <div className="relative mx-auto h-14 max-w-[1320px]">
-        {/* ── The bar ── */}
-        <div className="flex h-14 items-center gap-4 rounded-[18px] bg-[#f1f1ef]/[0.72] px-3.5 backdrop-blur-[12px] backdrop-saturate-150 dark:bg-[#181818]/[0.72] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] @min-[920px]:gap-6">
+    <header className="@container sticky top-0 z-[100] h-16 w-full px-2 md:px-6 xl:px-10" onPointerLeave={leaveHeader} onPointerEnter={stayInHeader}>
+      {/* ── The bar: one element that moves as a whole (maritime.sh: transition-all, 500ms, ease-out) ── */}
+      <div
+        className={cn(
+          "relative mx-auto h-14 rounded-xl border transition-all duration-500 ease-out motion-reduce:transition-none",
+          scrolled
+            ? "mt-2 max-w-[1060px] border-black/10 bg-white/85 shadow-2xl shadow-black/10 backdrop-blur-xl dark:border-white/[0.08] dark:bg-[#121212]/80 dark:shadow-black/60"
+            : "mt-1 max-w-[1400px] border-transparent bg-transparent shadow-none",
+        )}
+      >
+        <div className="flex h-full items-center gap-4 px-4 @min-[920px]:gap-6 @min-[920px]:px-5">
           {/* Logo */}
           {docsMode ? (
             <div className="flex shrink-0 items-center">
@@ -534,7 +560,19 @@ function SiteNavbar({
                 ? NAV_PLAIN.map((item) => {
                     const isChangelog = item.href === "/changelog";
                     return (
-                      <li key={item.label} className={isChangelog ? "hide-when-ask-ai-open hidden @min-[1100px]:block" : undefined}>
+                      <li
+                        key={item.label}
+                        className={
+                          isChangelog
+                            ? cn(
+                                // (the Ask AI fold is on the link inside: the site's .hide-when-ask-ai-open rule sets
+                                // its own max-width, which would undo this one)
+                                "hidden overflow-hidden transition-all duration-500 ease-out @min-[1100px]:block",
+                                scrolled ? "max-w-0 opacity-0 pointer-events-none" : "max-w-[160px] opacity-100",
+                              )
+                            : undefined
+                        }
+                      >
                         <Link
                           ref={(el) => {
                             itemRefs.current[item.label] = el;
@@ -544,7 +582,7 @@ function SiteNavbar({
                           onPointerEnter={() => pointAtLink(item.label)}
                           onFocus={() => moveHighlightTo(item.label)}
                           onClick={isChangelog ? handleChangelogClick : undefined}
-                          className={cn(ITEM, isActivePath(pathname, item.href) && "text-foreground")}
+                          className={cn(ITEM, isActivePath(pathname, item.href) && "text-foreground", isChangelog && "hide-when-ask-ai-open")}
                         >
                           {isChangelog ? dict.changelog : item.label}
                           {isChangelog && showNewBadge ? <NewPill /> : null}

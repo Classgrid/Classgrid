@@ -3,6 +3,42 @@ import { StructuredContentPage } from "@/components/templates/StructuredContentP
 import { buildPageMetadata } from "@/lib/metadata";
 import { getSolutionPage } from "@/sanity/lib/marketing";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getLocalSolution } from "@/lib/solutions";
+import type { SolutionPageContent } from "@/content/solutions/types";
+
+/**
+ * A solution page that Sanity does not have yet (content-and-social today) is shown from its copy in the code
+ * (content/solutions/<slug>.json), laid out in the same template as the others, instead of "Content temporarily
+ * unavailable". Sanity always wins when it has the page.
+ */
+function fromLocalCopy(local: SolutionPageContent) {
+  const markdownSections = [
+    { heading: local.plainEnglishHeading, content: local.plainEnglish.join("\n\n") },
+    { heading: local.tasksHeading, content: local.exampleTasks.map((task) => `- ${task}`).join("\n") },
+    {
+      heading: local.pluginsHeading,
+      content: local.plugins.map((plugin) => `- **${plugin.name}**: ${plugin.line}`).join("\n"),
+    },
+  ].filter((section) => section.heading && section.content);
+
+  return {
+    label: local.eyebrow,
+    headline: local.headline,
+    subtitle: local.subheadline,
+    markdownSections,
+    capabilities: local.features.map((feature) => ({ feature: feature.title, description: feature.text })),
+    faqs: local.faqs,
+    seo: { metaTitle: local.seo.title, metaDescription: local.seo.description },
+  };
+}
+
+/** The page from Sanity, or else from its copy in the code */
+async function loadSolutionPage(slug: string) {
+  const page = await getSolutionPage(slug);
+  if (page) return page;
+  const local = getLocalSolution(slug);
+  return local ? fromLocalCopy(local) : null;
+}
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +62,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
-  const page = (await getSolutionPage(slug)) as any;
+  const page = (await loadSolutionPage(slug)) as any;
 
   if (!page) {
     return buildPageMetadata({
@@ -60,14 +96,15 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function SolutionPage({ params }: PageProps) {
   const { slug } = await params;
-  const page = (await getSolutionPage(slug)) as any;
+  const page = (await loadSolutionPage(slug)) as any;
 
   if (!page) {
+    // (/solutions itself only redirects, so the way back goes to the use cases)
     return (
       <CmsFallback
         type="solution page"
-        backHref="/solutions"
-        backLabel="Back to Solutions"
+        backHref="/use-cases"
+        backLabel="See all use cases"
       />
     );
   }

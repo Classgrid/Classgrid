@@ -3,6 +3,41 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── The site's one type scale (the same sizes the download and brand pages use). Every page heading uses these,
+      so headings look the same from page to page: weight 500 and tight letter-spacing, never 700/800. ── */
+@utility type-display {
+  font-size: clamp(2.75rem, 2rem + 3.5vw, 4.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+@utility type-h1 {
+  font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-size: clamp(2.25rem, 1.95rem + 1.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-size: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
 /* The colours are Classgrid Studio mode's own, so the website and the app look like one product (owner,
    2026-11-28). Light: page #fbfbf8, side surfaces #f8f8f4, hover #eaeaea, cards white. Dark: page #121212, side
    surfaces #181818, hover #262626, cards #1e1e1e. */
@@ -188,6 +223,31 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* The docs "On this page" list: no scrollbar at all unless the list is longer than its space; then a thin one
+     shows only while the pointer is over the list (components/docs/on-this-page-track.tsx) */
+  .toc-scroll {
+    scrollbar-width: none;
+    scrollbar-gutter: stable;
+  }
+  .toc-scroll:hover {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--foreground) 28%, transparent) transparent;
+  }
+
+  /* The hand pointer on everything clickable (Tailwind v4 no longer gives buttons one by itself) */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
   }
 
   /* NOTE: overflow-x:clip on html/body breaks position:sticky on real mobile devices.

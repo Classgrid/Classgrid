@@ -6,6 +6,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Spinner } from "@/components/ui/spinner";
 import { CODE_RESEND_WAIT_SECONDS, CODE_VALID_SECONDS } from "@/lib/code-expiry";
 
@@ -323,21 +324,26 @@ function LoginContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col relative font-sans">
-      
+    <div className="h-dvh overflow-hidden bg-background text-foreground grid lg:grid-cols-2 font-sans">
+      {/* ── Left half: the sign-in ── */}
+      <div className="relative flex h-dvh flex-col overflow-y-auto [scrollbar-width:none]">
+
       {/* Top Left Logo */}
       <Link href="/" className="absolute top-6 left-8 flex items-center gap-3 hover:opacity-80 transition-opacity">
         <img src="/logo.png" alt="Classgrid Logo" className="w-8 h-8 object-contain" />
       </Link>
 
-      <div className="flex-1 flex flex-col items-center justify-center p-4">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 pb-6 pt-16">
         
-        <div className="w-full max-w-[400px]">
+        <div className="w-full max-w-[440px]">
           
-          <div className="mb-8 text-center space-y-1">
-            <h1 className="text-3xl font-medium tracking-tight text-slate-900 dark:text-[#f1f1f1]">Welcome to Classgrid</h1>
-            <p className="text-[15px] text-slate-500 dark:text-[#888888]">Sign in with your Classgrid AI account</p>
+          {/* A large heading with a small line under it, the way claude.ai/login has it */}
+          <div className="mb-9 text-center">
+            <h1 className="text-[32px] font-medium leading-[1.1] tracking-[-0.03em] text-foreground sm:text-[36px]">Welcome to Classgrid</h1>
+            <p className="mt-3 text-base text-muted-foreground">Sign in with your Classgrid AI account</p>
           </div>
+
+          <div className="rounded-[20px] border border-border bg-secondary p-5">
 
           {/* Show OAuth error from URL (e.g. OAuthCallback) */}
           {friendlyUrlError && (
@@ -353,7 +359,7 @@ function LoginContent() {
             </div>
           )}
 
-          <div className="flex flex-col gap-3 mb-8">
+          <div className="flex flex-col gap-3 mb-5">
             <button
               onClick={handleGoogle}
               className="w-full flex items-center justify-center gap-3 rounded-md border border-border bg-card py-3 text-sm font-medium text-foreground transition-all duration-200 hover:bg-muted active:scale-[0.98]"
@@ -517,21 +523,62 @@ function LoginContent() {
             </form>
           )}
 
+          </div>
+
+          <p className="mt-5 text-center text-[13px] text-muted-foreground">
+            By continuing, you agree to our{" "}
+            <Link href="/terms" className="underline underline-offset-4 decoration-border transition-colors hover:text-foreground">Terms of Service</Link>
+            {" "}and{" "}
+            <Link href="/privacy" className="underline underline-offset-4 decoration-border transition-colors hover:text-foreground">Privacy Policy</Link>
+          </p>
+
         </div>
 
       </div>
 
-      <div className="absolute bottom-6 w-full text-center">
-        <p className="text-[13px] text-slate-400 dark:text-[#666666]">
-          <Link href="/terms" className="underline underline-offset-4 decoration-slate-300 transition-colors hover:text-slate-900 dark:decoration-[#444] dark:hover:text-[#f1f1f1]">Terms of Service</Link>
-          {" "}and{" "}
-          <Link href="/privacy" className="underline underline-offset-4 decoration-slate-300 transition-colors hover:text-slate-900 dark:decoration-[#444] dark:hover:text-[#f1f1f1]">Privacy Policy</Link>
-        </p>
+      {/* The desktop app under the box, the way claude.ai/login ends */}
+      <div className="flex flex-col items-center px-4 pb-8 text-center">
+        <Link
+          href="/download"
+          className="inline-flex h-9 items-center gap-2 rounded-full border border-border bg-card px-4 text-[13px] font-medium text-foreground transition-colors hover:bg-accent"
+        >
+          {/* The official Windows logo (public/download/windows.svg) */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/download/windows.svg" alt="" className="size-4" />
+          Download for Windows
+        </Link>
+      </div>
+
+      </div>
+
+      {/* ── Right half: the Classgrid video, playing on its own, silent and on a loop ── */}
+      <div className="hidden lg:flex h-dvh items-center justify-center p-8 xl:p-12">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          // The video is wide (1920 × 1080), so the card has the same 16:9 shape and shows all of it
+          className="relative w-full max-w-[880px] aspect-video overflow-hidden rounded-[24px] bg-muted"
+        >
+          <video
+            src={LOGIN_VIDEO}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="Classgrid AI at work"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        </motion.div>
       </div>
 
     </div>
   );
 }
+
+/** The video on the right half of the sign-in page (on the Classgrid CDN) */
+const LOGIN_VIDEO = "https://cdn.classgrid.in/WhatsApp_Video_2026-11-29_at_10.35.42_AM_(1).mp4";
 
 export default function LoginPage() {
   return (

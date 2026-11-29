@@ -67,8 +67,9 @@ export default function IntegrationsMarquee({
                 <div
                   className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-foreground/40 group-hover:shadow-[0_0_20px_rgba(0,0,0,0.08)] dark:border-white/15 dark:bg-[#1e1e1e] dark:shadow-none dark:group-hover:border-white/50 dark:group-hover:shadow-[0_0_25px_rgba(255,255,255,0.08)] md:h-28 md:w-28"
                 >
-                  <div className="absolute inset-[6px] rounded-[16px] border border-slate-200/90 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98),rgba(248,250,252,0.96)_55%,rgba(226,232,240,0.92))] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] dark:border-white/10 dark:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98),rgba(248,250,252,0.97)_62%,rgba(226,232,240,0.94))]" />
-                  <div className="relative z-10 flex h-full w-full items-center justify-center p-[7px] md:p-[8px]">
+                  <div className="absolute inset-[6px] rounded-[16px] border border-slate-200/90 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98),rgba(248,250,252,0.96)_55%,rgba(226,232,240,0.92))] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] transition-colors duration-300 dark:border-white/10 dark:bg-none dark:bg-[#1e1e1e] dark:group-hover:bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.98),rgba(248,250,252,0.97)_62%,rgba(226,232,240,0.94))]" />
+                  {/* Logos rest in one plain colour that follows light and dark mode; only the tile pointed at shows its real colours */}
+                  <div className="relative z-10 flex h-full w-full items-center justify-center p-[7px] grayscale contrast-[1.1] transition-[filter] duration-300 ease-out group-hover:grayscale-0 group-hover:contrast-100 dark:invert dark:group-hover:invert-0 md:p-[8px]">
                     {logo.renderIcon ? (
                       logo.renderIcon
                     ) : logo.url ? (

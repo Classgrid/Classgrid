@@ -1,60 +1,52 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
+// The changelog list while it loads, in the same shape as the page (components/changelog/ChangelogPageClient.tsx):
+// the title and line under it, the tabs, then the month list, the entries and the right sidebar.
 export default function ChangelogLoading() {
   return (
     <div className="bg-background text-foreground pb-10">
-      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-
-        {/* Hero skeleton — matches centered badge + accent bar + h1 + subtitle */}
-        <section className="mt-0 flex flex-col items-center space-y-4 pb-10 pt-16 text-center">
-          <Skeleton className="h-7 w-40 rounded-full" />
-          <Skeleton className="h-1 w-14 rounded-full" />
-          <Skeleton className="h-12 w-full max-w-lg" />
-          <Skeleton className="h-5 w-full max-w-sm" />
+      <div className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-8">
+        <section className="flex flex-col items-start gap-5 pb-10 pt-16 md:pt-20">
+          <Skeleton className="h-14 w-full max-w-md" />
+          <Skeleton className="h-5 w-full max-w-xl" />
         </section>
 
-        {/* Filter bar skeleton — matches left dropdowns + right pills */}
-        <section className="flex flex-col items-start justify-between gap-4 py-4 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <Skeleton className="h-11 w-[130px] rounded-xl" />
-            <Skeleton className="h-11 w-[150px] rounded-xl" />
-            <Skeleton className="h-11 w-[160px] rounded-xl" />
-          </div>
-          <div className="flex gap-2">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-10 w-28 rounded-full" />
+        <section className="flex gap-6 border-b border-border pb-3">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Skeleton key={i} className="h-5 w-20" />
+          ))}
+        </section>
+
+        <div className="grid grid-cols-1 gap-10 pb-16 pt-12 lg:grid-cols-[180px_minmax(0,1fr)] lg:gap-12 xl:grid-cols-[180px_minmax(0,1fr)_200px]">
+          <div className="hidden space-y-3 lg:block">
+            <Skeleton className="h-7 w-20" />
+            {Array.from({ length: 6 }).map((_, i) => (
+              <Skeleton key={i} className="ml-5 h-4 w-24" />
             ))}
           </div>
-        </section>
 
-        {/* Timeline entries skeleton — matches date | dot | content layout */}
-        <div className="relative mt-4 pb-12">
-          <div className="absolute left-[7.5rem] top-0 hidden h-full w-px bg-border md:block" />
-          <div className="space-y-0">
-            {Array.from({ length: 5 }).map((_, idx) => (
-              <div key={idx} className="group relative flex gap-0 md:gap-8">
-                {/* Date column */}
-                <div className="hidden w-28 shrink-0 pt-5 text-right md:block">
-                  <Skeleton className="ml-auto h-4 w-16" />
+          <div className="max-w-[760px] space-y-12">
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <div key={idx} className="space-y-4 border-b border-border pb-12">
+                <Skeleton className="h-4 w-32" />
+                <Skeleton className="h-7 w-3/4" />
+                <div className="flex gap-2">
+                  <Skeleton className="h-7 w-16 rounded-full" />
+                  <Skeleton className="h-7 w-24 rounded-full" />
                 </div>
-                {/* Timeline dot */}
-                <div className="relative hidden md:flex flex-col items-center">
-                  <Skeleton className="mt-[1.35rem] h-2.5 w-2.5 rounded-full" />
-                </div>
-                {/* Content */}
-                <div className="flex-1 border-b border-border py-5 pl-0 md:pl-6 space-y-3">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Skeleton className="h-6 w-24 rounded-full" />
-                    <Skeleton className="h-4 w-16" />
-                  </div>
-                  <Skeleton className="h-5 w-72" />
-                  <Skeleton className="h-4 w-full max-w-md" />
-                </div>
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-9 w-40 rounded-full" />
               </div>
             ))}
           </div>
-        </div>
 
+          <div className="hidden space-y-3 pl-6 xl:block">
+            <Skeleton className="h-3 w-12" />
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-4 w-28" />
+          </div>
+        </div>
       </div>
     </div>
   );

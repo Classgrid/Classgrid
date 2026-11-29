@@ -11,9 +11,11 @@ import { AgentSchedulesSection } from "@/components/sections/agent/AgentSchedule
 import { AgentGetStartedSection } from "@/components/sections/agent/AgentGetStartedSection";
 import { AgentModelsSection } from "@/components/sections/agent/AgentModelsSection";
 import { AgentFaqSection } from "@/components/sections/agent/AgentFaqSection";
-import { AgentFinalCtaSection } from "@/components/sections/agent/AgentFinalCtaSection";
+import { AgentFinalCtaGlowSection } from "@/components/sections/agent/AgentFinalCtaGlowSection";
 import { AgentPluginsSection } from "@/components/sections/agent/AgentPluginsSection";
 import { AgentStudioSection } from "@/components/sections/agent/AgentStudioSection";
+import { HomeCapabilitiesSection } from "@/components/sections/home/HomeCapabilitiesSection";
+import { HomeTaskMoviesSection } from "@/components/sections/home/HomeTaskMoviesSection";
 import { Reveal } from "@/components/sections/Reveal";
 import { StatsStrip } from "@/components/sections/StatsStrip";
 import { TimelineSection } from "@/components/sections/TimelineSection";
@@ -366,7 +368,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
           }}
         />
         <div className="absolute left-[-5%] top-[15%] h-[500px] w-[500px] animate-pulse rounded-full bg-foreground/5 blur-[120px]" />
-        <div className="absolute right-[-5%] top-[40%] h-[600px] w-[600px] rounded-full bg-blue-500/5 blur-[150px]" />
+        <div className="absolute right-[-5%] top-[40%] h-[600px] w-[600px] rounded-full bg-foreground/[0.04] blur-[150px]" />
       </div>
 
       <AgentHeroSection />
@@ -380,7 +382,11 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
 
       <AgentRealWorkSection />
 
+      <HomeCapabilitiesSection />
+
       <AgentStudioSection />
+
+      <HomeTaskMoviesSection />
 
       <AgentPluginsSection />
 
@@ -511,7 +517,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
         </>
       ) : null}
 
-      <AgentFinalCtaSection />
+      <AgentFinalCtaGlowSection />
     </div>
   );
 }

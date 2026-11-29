@@ -4,12 +4,28 @@ import { blogCopy } from "@/content/siteContent";
 import { extractLocaleString, type SupportedLang } from "@/lib/locale";
 import { getPageSettings, getPosts } from "@/sanity/lib/marketing";
 
+/**
+ * Headings on the site are in sentence case. The fallback title in the code (content/pageCopy.ts) is in Title Case,
+ * so it is shown in sentence case here; a word written all in capitals (such as "AI") keeps its capitals. A title
+ * that comes from Sanity is shown exactly as it is written there.
+ */
+function toSentenceCase(text: string) {
+  return text
+    .split(" ")
+    .map((word, i) => {
+      if (i === 0 || (word.length > 1 && word === word.toUpperCase())) return word;
+      return word.toLowerCase();
+    })
+    .join(" ");
+}
+
 // The blog's list, in one language. Drawn by app/blog/page.tsx (English) and app/i18n/[lang]/blog/page.tsx (Hindi,
 // Marathi): see lib/locale.ts for why the page does not read ?lang= itself.
 export async function BlogIndexView({ lang }: { lang: SupportedLang }) {
   const [cmsSettings, cmsPosts] = await Promise.all([getPageSettings("blog"), getPosts()]);
 
-  const title = extractLocaleString((cmsSettings as any)?.title, lang, (blogCopy as any).title);
+  const cmsTitle = extractLocaleString((cmsSettings as any)?.title, lang);
+  const title = cmsTitle || toSentenceCase((blogCopy as any).title ?? "");
   const subtitle = extractLocaleString((cmsSettings as any)?.subtitle, lang, (blogCopy as any).subtitle);
   const posts = (cmsPosts as any)?.length ? cmsPosts : [];
 

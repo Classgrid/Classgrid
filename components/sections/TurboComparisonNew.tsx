@@ -454,6 +454,63 @@ function RightColumn({ rightTermCmd, rightTermLine1, rightTermLine2, rightTermLi
 
 
 // ─────────────────────────────────────────────────────────────────────────────
+// PHONE VERSION — the same two sides, stacked, for screens under 768px
+// ─────────────────────────────────────────────────────────────────────────────
+
+function PhoneComparison({
+    box1Lines, box2Lines, leftLabel, leftTime,
+    rightTermCmd, rightTermLine1, rightTermLine2, rightTermLine3, rightLabel, rightTime,
+}: {
+    box1Lines: string[]; box2Lines: string[]; leftLabel: string; leftTime: string;
+    rightTermCmd: string; rightTermLine1: string; rightTermLine2: string; rightTermLine3: string;
+    rightLabel: string; rightTime: string;
+}) {
+    const vp = { once: true, amount: 0.3 as const };
+    return (
+        <div className="flex flex-col gap-12 md:hidden">
+            {/* Without */}
+            <div className="flex flex-col items-center gap-6">
+                <div className="flex flex-col items-center gap-1 text-center">
+                    <span className="text-[13px] font-medium text-muted-foreground">{leftLabel}</span>
+                    <span className="text-[28px] font-medium leading-tight tracking-[-0.02em] text-foreground">{leftTime}</span>
+                </div>
+                <div className="flex w-full max-w-[320px] flex-col items-center gap-6">
+                    <TerminalCard cardIndex={0} lines={box1Lines} />
+                    <TerminalCard cardIndex={1} lines={box2Lines} />
+                </div>
+            </div>
+
+            {/* With Classgrid AI */}
+            <div className="flex flex-col items-center gap-6">
+                <div className="flex flex-col items-center gap-1 text-center">
+                    <span className="text-[13px] font-medium text-muted-foreground">{rightLabel}</span>
+                    <span className="text-[28px] font-medium leading-tight tracking-[-0.02em] text-foreground">{rightTime}</span>
+                </div>
+                <motion.div
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={vp}
+                    transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="w-full max-w-[320px] overflow-hidden rounded-[14px] border border-border bg-card shadow-xl dark:shadow-none"
+                >
+                    <div className="flex items-center gap-1.5 border-b border-border px-4 py-3">
+                        <span className="size-2.5 rounded-full bg-foreground/15" />
+                        <span className="size-2.5 rounded-full bg-foreground/15" />
+                        <span className="size-2.5 rounded-full bg-foreground/15" />
+                    </div>
+                    <div className="space-y-1.5 px-5 pb-6 pt-4 font-mono text-[12.5px] leading-relaxed">
+                        <div className="text-muted-foreground">{rightTermCmd}</div>
+                        <div className="pt-1 font-semibold text-foreground">{rightTermLine1}</div>
+                        <div className="text-muted-foreground">{rightTermLine2}</div>
+                        <div className="font-semibold text-foreground">{rightTermLine3}</div>
+                    </div>
+                </motion.div>
+            </div>
+        </div>
+    );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // MAIN EXPORT
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -527,7 +584,7 @@ export function TurboComparisonNew({
 
     return (
         <section
-            className="hidden md:block relative overflow-x-clip py-10 pb-44 md:py-24 lg:py-32 bg-background"
+            className="relative overflow-x-clip py-16 md:py-24 lg:py-32 bg-background"
         >
             <div className="relative mx-auto max-w-[1400px] px-6">
 
@@ -543,7 +600,20 @@ export function TurboComparisonNew({
 
                 {/* Two Column Layout — only render after client mount to enable animations */}
                 {mounted ? (
-                <div className="cg-turbo-grid grid grid-cols-1 gap-16 lg:grid-cols-[45%_55%]">
+                <>
+                <PhoneComparison
+                    box1Lines={box1Lines}
+                    box2Lines={box2Lines}
+                    leftLabel={leftLabel || "Without Classgrid AI"}
+                    leftTime={leftTime || "48h 12m"}
+                    rightTermCmd={rightTermCmd}
+                    rightTermLine1={rightTermLine1}
+                    rightTermLine2={rightTermLine2}
+                    rightTermLine3={rightTermLine3}
+                    rightLabel={rightLabel || "With Classgrid AI"}
+                    rightTime={rightTime || "116ms instant sync"}
+                />
+                <div className="cg-turbo-grid hidden grid-cols-1 gap-16 md:grid lg:grid-cols-[45%_55%]">
 
                     {/* ── LEFT COLUMN — Without Classgrid ── */}
                     <div className="flex flex-col items-center">
@@ -590,6 +660,7 @@ export function TurboComparisonNew({
                     </div>
 
                 </div>
+                </>
                 ) : (
                     <div className="min-h-[400px]" /> 
                 )}
