@@ -1,57 +1,43 @@
 "use client";
 
+// The site header, built the way Cal.com's is:
+// - A floating frosted bar with round corners, 8px from the top and sides. The whole header stays 64px tall, so
+//   the pages' sticky sidebars (top-16) still line up under it.
+// - One soft highlight that slides between the items as the pointer moves.
+// - One menu panel that opens under the bar, lined up with its left edge. Moving from one menu to the next keeps
+//   the panel open: it changes size smoothly and the content cross-fades with a light blur.
+// - On phones (and narrow screens) a full-screen sheet: components/layout/nav/MobileNav.tsx.
+// What the menus list is in components/layout/nav/nav-data.ts; the small product pictures are in NavPreviews.tsx.
 import * as React from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { getDictionary } from "@/lib/i18n-dictionary";
-import { 
-  Menu, X, ArrowRight, Bot, ChevronDown, Search,
-  School, Building2, GraduationCap, BookOpen, Cpu, User, UserCog,
-  ShieldCheck, Sun, Moon, Laptop,
-  Code2, MessagesSquare, Phone, Mail, FileText, Megaphone, AlarmClock, BarChart3,
-  type LucideIcon
-} from "lucide-react";
-import { DocsUserButton } from "@/components/docs/DocsUserButton";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Search } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+import { getDictionary } from "@/lib/i18n-dictionary";
 import { normalizeAppHref } from "@/lib/route-maps";
 import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
-
-type NavLink = {
-  label?: string;
-  href?: string;
-  description?: string;
-  icon?: any;
-};
-
-type NavSection = {
-  heading?: string;
-  links?: NavLink[];
-};
-
-type NavItem = {
-  label?: string;
-  href?: string;
-  sections?: NavSection[];
-};
+import { DocsUserButton } from "@/components/docs/DocsUserButton";
+import { ClassgridLogo } from "@/components/ui/ClassgridLogo";
+import { MobileNav } from "@/components/layout/nav/MobileNav";
+import { NavPreview } from "@/components/layout/nav/NavPreviews";
+import {
+  DOCS_LINKS,
+  LOGIN_HREF,
+  NAV_MENUS,
+  NAV_PLAIN,
+  isExternalHref,
+  type NavFooterRow,
+  type NavLink,
+  type NavMenu,
+} from "@/components/layout/nav/nav-data";
 
 type NavbarProps = {
   brandName?: string;
   logoUrl?: string;
   logoAlt?: string;
-  menuItems?: NavItem[];
+  /** From Sanity. No longer used: the menus are kept in nav-data.ts, so every link is checked */
+  menuItems?: unknown[];
   secondaryLinkLabel?: string;
   secondaryLinkHref?: string;
   primaryCtaLabel?: string;
@@ -72,18 +58,18 @@ type NavbarProps = {
   sessionStatus?: "loading" | "authenticated" | "unauthenticated";
 };
 
-function isExternalHref(href: string) {
-  return /^https?:\/\//i.test(href);
-}
+// ─── Shared look ─────────────────────────────────────────────────────────────
+const EASE = [0.22, 1, 0.36, 1] as const;
+const ITEM =
+  "relative z-10 inline-flex h-9 cursor-pointer items-center gap-1 whitespace-nowrap rounded-[10px] px-3 text-sm font-medium text-foreground/80 outline-none transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-foreground/20 xl:px-3.5";
+const GHOST_BUTTON =
+  "inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-[10px] px-3 text-sm font-medium text-foreground/80 transition-colors duration-150 hover:bg-foreground/5 hover:text-foreground";
+const PRIMARY_BUTTON =
+  "inline-flex h-9 cursor-pointer items-center whitespace-nowrap rounded-[12px] border border-foreground bg-foreground px-3.5 text-sm font-medium text-background shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(0,0,0,0.05)] transition-[opacity,box-shadow] duration-150 hover:opacity-90";
 
-/** Rewrite known standalone routes to active destination pages */
-function rewriteHref(href?: string | null): string {
-  if (!href) return "/";
-  const map: Record<string, string> = {
-    "/demo": "/#demo",
-    "/faq": "/#faq",
-    "/integrations": "/#integrations",
-  };
+/** Rewrites a few old standalone routes to where they live now */
+function rewriteHref(href: string): string {
+  const map: Record<string, string> = { "/demo": "/#demo", "/faq": "/#faq", "/integrations": "/#integrations" };
   return normalizeAppHref(map[href] ?? href);
 }
 
@@ -91,816 +77,585 @@ function resolveCtaHref(label: string, href: string): string {
   return /book\s+a?\s*demo/i.test(label) ? "/#demo" : rewriteHref(href);
 }
 
-function comparablePath(href?: string | null): string {
-  if (!href) return "";
-  const rewrittenHref = rewriteHref(href);
-  if (isExternalHref(rewrittenHref)) return "";
-  const cleanPath = rewrittenHref.split("#")[0]?.split("?")[0] || "/";
-  return cleanPath.startsWith("/") ? cleanPath : `/${cleanPath}`;
-}
-
-function isHrefActive(pathname: string, href?: string | null): boolean {
-  const path = comparablePath(href);
-  if (!path) return false;
+function isActivePath(pathname: string, href: string): boolean {
+  if (isExternalHref(href)) return false;
+  const path = href.split("#")[0].split("?")[0] || "/";
   if (path === "/") return pathname === "/";
   return pathname === path || pathname.startsWith(`${path}/`);
 }
 
-function isNavItemActive(pathname: string, item: NavItem): boolean {
-  if (isHrefActive(pathname, item.href)) return true;
-  return item.sections?.some((section) =>
-    section.links?.some((link) => isHrefActive(pathname, link.href))
-  ) ?? false;
+function menuLinks(menu: NavMenu): NavLink[] {
+  if (menu.kind === "showcase") return [...menu.large, ...menu.small];
+  if (menu.kind === "split") return menu.links;
+  return [...menu.columns.flatMap((c) => c.links), menu.featured];
 }
 
-const ICON_MAP: Record<string, any> = {
-  "Agent Mode": Bot,
-  "Project in Studio": Cpu,
-  "Connected Apps": Building2,
-  "Docs": BookOpen,
-  "For Individuals": User,
-  "For Developers": UserCog,
-  "For Teams": ShieldCheck,
-  "For Schools": School,
-  "For Colleges": Building2,
-  "For Jr Colleges": GraduationCap,
-  "For Coaching": BookOpen,
-  "For Engineering": Cpu,
-  "For Students": User,
-  "For Teachers": UserCog,
-  "For Admins": ShieldCheck,
-  "For Institutes": ShieldCheck,  // fallback alias
-  "Agent mode": Bot,
-  "Grids": MessagesSquare,
-  "WhatsApp calls": Phone,
-  "Email & calendar": Mail,
-  "Documents & files": FileText,
-  "Content & social": Megaphone,
-  "Reminders & automation": AlarmClock,
-  "Research & data": BarChart3,
-};
-
-/** Runtime label renames - catches stale Sanity / cached placeholder data */
-const LABEL_RENAME: Record<string, { label: string; href: string }> = {
-  "For Institutes": { label: "For Admins", href: "/solutions/email-and-calendar" },
-  "Project Mode": { label: "Project in Studio", href: "/solutions/project-mode" },
-};
-
-function normalizeNavItems(items: NavItem[]): NavItem[] {
-  return items.map((item) => ({
-    ...item,
-    sections: item.sections?.map((section) => ({
-      ...section,
-      links: section.links?.map((link) => {
-        const rename = LABEL_RENAME[link.label as string];
-        if (rename) return { ...link, label: rename.label, href: rename.href };
-        return link;
-      }),
-    })),
-  }));
+// ─── One link inside a menu ──────────────────────────────────────────────────
+function MenuLink({
+  href,
+  className,
+  children,
+  onNavigate,
+  onPointerEnter,
+}: {
+  href: string;
+  className?: string;
+  children: React.ReactNode;
+  onNavigate: () => void;
+  onPointerEnter?: () => void;
+}) {
+  const external = isExternalHref(href);
+  return (
+    <Link
+      href={rewriteHref(href)}
+      prefetch={false}
+      target={external ? "_blank" : undefined}
+      rel={external ? "noopener noreferrer" : undefined}
+      onClick={onNavigate}
+      onPointerEnter={onPointerEnter}
+      onFocus={onPointerEnter}
+      className={cn("cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-foreground/20", className)}
+    >
+      {children}
+    </Link>
+  );
 }
 
+function NewPill() {
+  return (
+    <span className="ml-2 inline-flex h-[18px] items-center rounded-full bg-foreground/5 px-1.5 text-[11px] font-medium text-muted-foreground">
+      New
+    </span>
+  );
+}
+
+function LinkTitle({ link }: { link: NavLink }) {
+  return (
+    <span className="flex items-center text-sm font-medium text-foreground">
+      {link.label}
+      {isExternalHref(link.href) ? <ArrowUpRight className="ml-1 size-3.5 text-muted-foreground" aria-hidden="true" /> : null}
+      {link.isNew ? <NewPill /> : null}
+    </span>
+  );
+}
+
+/** A row of title + one-line description, like Cal's menu items */
+function ListRow({ link, onNavigate, active, onPointerEnter }: { link: NavLink; onNavigate: () => void; active?: boolean; onPointerEnter?: () => void }) {
+  return (
+    <MenuLink
+      href={link.href}
+      onNavigate={onNavigate}
+      onPointerEnter={onPointerEnter}
+      className={cn(
+        "-mx-3 block rounded-[10px] px-3 py-2.5 transition-colors duration-150 hover:bg-foreground/[0.04]",
+        active && "bg-foreground/[0.05]",
+      )}
+    >
+      <LinkTitle link={link} />
+      <span className="mt-0.5 block truncate text-[13px] leading-5 text-muted-foreground">{link.description}</span>
+    </MenuLink>
+  );
+}
+
+/** A card with a product picture on top */
+function PictureCard({ link, size, onNavigate }: { link: NavLink; size: "large" | "small" | "featured"; onNavigate: () => void }) {
+  const box = size === "large" ? "h-[132px] w-[328px]" : size === "small" ? "h-[117px] w-[208px]" : "h-[174px] w-[232px]";
+  return (
+    <MenuLink href={link.href} onNavigate={onNavigate} className="group -m-2 block rounded-[18px] p-2 transition-colors duration-150 hover:bg-foreground/[0.04]">
+      <span className={cn("block overflow-hidden rounded-[10px]", box)}>
+        {link.preview ? <NavPreview name={link.preview} size={size} /> : null}
+      </span>
+      <span className="mt-3 block">
+        <LinkTitle link={link} />
+        <span className={cn("mt-0.5 block text-[13px] leading-5 text-muted-foreground", size === "large" ? "w-[328px]" : size === "small" ? "w-[208px]" : "w-[232px]")}>
+          {link.description}
+        </span>
+      </span>
+    </MenuLink>
+  );
+}
+
+function FooterRow({ row, onNavigate }: { row: NavFooterRow; onNavigate: () => void }) {
+  return (
+    <MenuLink
+      href={row.href}
+      onNavigate={onNavigate}
+      className="group flex items-center gap-3 border-t border-border px-7 py-3.5 text-sm transition-colors duration-150 hover:bg-foreground/[0.03]"
+    >
+      <span className="font-medium text-foreground">{row.tag}</span>
+      <span className="text-muted-foreground">{row.text}</span>
+      <span className="ml-auto inline-flex items-center gap-1 text-muted-foreground transition-colors group-hover:text-foreground">
+        {row.cta}
+        <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+      </span>
+    </MenuLink>
+  );
+}
+
+// ─── The three kinds of menu ─────────────────────────────────────────────────
+function MenuContent({ menu, onNavigate }: { menu: NavMenu; onNavigate: () => void }) {
+  const [activeUseCase, setActiveUseCase] = React.useState(0);
+
+  if (menu.kind === "showcase") {
+    return (
+      <div>
+        <div className="p-7">
+          <div className="grid grid-cols-2 gap-8">
+            {menu.large.map((link) => (
+              <PictureCard key={link.label} link={link} size="large" onNavigate={onNavigate} />
+            ))}
+          </div>
+          <div className="mt-7 grid grid-cols-3 gap-8">
+            {menu.small.map((link) => (
+              <PictureCard key={link.label} link={link} size="small" onNavigate={onNavigate} />
+            ))}
+          </div>
+        </div>
+        <FooterRow row={menu.footer} onNavigate={onNavigate} />
+      </div>
+    );
+  }
+
+  if (menu.kind === "split") {
+    const active = menu.links[activeUseCase] ?? menu.links[0];
+    return (
+      <div className="flex gap-10 p-7">
+        <div className="flex w-[300px] flex-col">
+          <p className="mb-1.5 text-[13px] text-muted-foreground">What you can do</p>
+          {menu.links.map((link, index) => (
+            <ListRow
+              key={link.label}
+              link={link}
+              onNavigate={onNavigate}
+              active={index === activeUseCase}
+              onPointerEnter={() => setActiveUseCase(index)}
+            />
+          ))}
+          <MenuLink
+            href={menu.allHref}
+            onNavigate={onNavigate}
+            className="group -mx-3 mt-auto inline-flex items-center gap-1 rounded-[10px] px-3 pt-4 text-sm font-medium text-foreground"
+          >
+            All use cases
+            <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+          </MenuLink>
+        </div>
+        {/* The picture follows the row pointed at; the pictures are stacked and cross-fade */}
+        <div className="relative h-[400px] w-[260px] overflow-hidden rounded-[10px]">
+          {menu.links.map((link, index) => (
+            <div
+              key={link.label}
+              aria-hidden={index !== activeUseCase}
+              className={cn("absolute inset-0 transition-opacity duration-200", index === activeUseCase ? "opacity-100" : "opacity-0")}
+            >
+              {link.preview ? <NavPreview name={link.preview} size="tall" /> : null}
+            </div>
+          ))}
+          <span className="sr-only">{active?.label}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <div className="flex gap-10 p-7">
+        {menu.columns.map((column) => (
+          <div key={column.heading} className="w-[220px]">
+            <p className="mb-1.5 text-[13px] text-muted-foreground">{column.heading}</p>
+            {column.links.map((link) => (
+              <ListRow key={link.label} link={link} onNavigate={onNavigate} />
+            ))}
+          </div>
+        ))}
+        <div className="hidden w-[232px] @min-[1140px]:block">
+          <p className="mb-1.5 text-[13px] text-muted-foreground">Featured</p>
+          <div className="pt-2">
+            <PictureCard link={menu.featured} size="featured" onNavigate={onNavigate} />
+          </div>
+        </div>
+      </div>
+      {menu.footer ? <FooterRow row={menu.footer} onNavigate={onNavigate} /> : null}
+    </div>
+  );
+}
+
+/** Reports its own size while it is the menu on show; the menu fading out no longer reports */
+function Measured({ onSize, children }: { onSize: (size: { width: number; height: number }) => void; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const isPresent = useIsPresent();
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !isPresent) return;
+    const measure = () => onSize({ width: el.offsetWidth, height: el.offsetHeight });
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isPresent, onSize]);
+  return (
+    <div ref={ref} className="w-max">
+      {children}
+    </div>
+  );
+}
+
+// ─── The header ──────────────────────────────────────────────────────────────
 export function Navbar({
-  brandName,
-  logoUrl,
-  logoAlt,
-  menuItems,
-  secondaryLinkLabel,
-  secondaryLinkHref,
   primaryCtaLabel,
   primaryCtaHref,
   latestReleaseDate,
   onAskAiClick,
-  askAiPrompt,
-  showAskAiPrompt,
   docsMode,
-  docsUserLoggedIn,
   isPlatformUser,
   onDocsSearchClick,
   sessionStatus,
 }: NavbarProps) {
-  const [showNewBadge, setShowNewBadge] = React.useState(false);
-  const [menuValue, setMenuValue] = React.useState("");
-  const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [openSections, setOpenSections] = React.useState<Record<string, boolean>>({});
-  const { theme, setTheme } = useTheme();
-  const [themeMounted, setThemeMounted] = React.useState(false);
-  React.useEffect(() => { setThemeMounted(true); }, []);
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const lang = searchParams.get("lang");
-  const dict = getDictionary(lang);
+  const dict = getDictionary(searchParams.get("lang"));
+  const reduce = useReducedMotion();
 
+  const [openId, setOpenId] = React.useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+  const [showNewBadge, setShowNewBadge] = React.useState(false);
+
+  // The sliding highlight: where it is and how wide, measured from the item pointed at
+  const listRef = React.useRef<HTMLUListElement>(null);
+  const itemRefs = React.useRef<Record<string, HTMLElement | null>>({});
+  const [highlight, setHighlight] = React.useState<{ x: number; width: number; visible: boolean }>({ x: 0, width: 0, visible: false });
+
+  // The panel's size follows its content
+  const [panelSize, setPanelSize] = React.useState<{ width: number; height: number } | null>(null);
+
+  const openTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const clearTimers = () => {
+    if (openTimer.current) clearTimeout(openTimer.current);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+
+  const moveHighlightTo = React.useCallback((key: string | null) => {
+    const list = listRef.current;
+    const el = key ? itemRefs.current[key] : null;
+    if (!list || !el) {
+      setHighlight((h) => ({ ...h, visible: false }));
+      return;
+    }
+    const listBox = list.getBoundingClientRect();
+    const box = el.getBoundingClientRect();
+    setHighlight({ x: box.left - listBox.left, width: box.width, visible: true });
+  }, []);
+
+  const closeMenu = React.useCallback(() => {
+    clearTimers();
+    setOpenId(null);
+    setPanelSize(null);
+    setHighlight((h) => ({ ...h, visible: false }));
+  }, []);
+
+  // Pointing at a trigger: open at once if a menu is already open, after a short pause if not
+  const pointAtMenu = (id: string) => {
+    clearTimers();
+    moveHighlightTo(id);
+    if (openId) setOpenId(id);
+    else openTimer.current = setTimeout(() => setOpenId(id), 80);
+  };
+  const pointAtLink = (key: string) => {
+    clearTimers();
+    moveHighlightTo(key);
+    closeTimer.current = setTimeout(() => setOpenId(null), 120);
+  };
+  const leaveHeader = () => {
+    clearTimers();
+    closeTimer.current = setTimeout(closeMenu, 160);
+  };
+  const onPanelSize = React.useCallback((size: { width: number; height: number }) => setPanelSize(size), []);
+  const stayInHeader = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+
+  // Close everything when the page changes
   React.useEffect(() => {
-    setMenuValue("");
+    closeMenu();
     setMobileOpen(false);
-    setOpenSections({});
-  }, [pathname]);
+  }, [pathname, closeMenu]);
 
+  // Escape closes the menu
+  React.useEffect(() => {
+    if (!openId) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        const id = openId;
+        closeMenu();
+        itemRefs.current[id]?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [openId, closeMenu]);
+
+  React.useEffect(() => () => clearTimers(), []);
+
+  // "New" next to Changelog for 10 days after a release the visitor has not seen
   React.useEffect(() => {
     if (!latestReleaseDate) return;
-
-    const lastSeenStr = localStorage.getItem("changelog_last_seen");
-    const lastSeenDate = lastSeenStr ? new Date(lastSeenStr).getTime() : 0;
+    const lastSeen = localStorage.getItem("changelog_last_seen");
+    const lastSeenTime = lastSeen ? new Date(lastSeen).getTime() : 0;
     const releaseTime = new Date(latestReleaseDate).getTime();
-
-    const tenDaysInMs = 10 * 24 * 60 * 60 * 1000;
-    const isRecent = Date.now() - releaseTime <= tenDaysInMs;
-    const isNew = releaseTime > lastSeenDate;
-
-    if (isRecent && isNew) {
-      setShowNewBadge(true);
-    }
+    const isRecent = Date.now() - releaseTime <= 10 * 24 * 60 * 60 * 1000;
+    if (isRecent && releaseTime > lastSeenTime) setShowNewBadge(true);
   }, [latestReleaseDate]);
 
   const handleChangelogClick = () => {
-    if (latestReleaseDate) {
-      localStorage.setItem("changelog_last_seen", latestReleaseDate);
-    }
+    if (latestReleaseDate) localStorage.setItem("changelog_last_seen", latestReleaseDate);
     setShowNewBadge(false);
   };
-  const closeMobileMenu = () => {
-    setMobileOpen(false);
-    setOpenSections({});
+
+  const primaryCta =
+    !isPlatformUser && primaryCtaLabel?.trim() && primaryCtaHref?.trim()
+      ? { label: primaryCtaLabel, href: resolveCtaHref(primaryCtaLabel, primaryCtaHref) }
+      : null;
+
+  const onPrimaryClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    if (primaryCta && primaryCta.href.startsWith("/#") && window.location.pathname !== "/") {
+      event.preventDefault();
+      window.sessionStorage.setItem("classgrid-scroll-target", primaryCta.href.split("#")[1]);
+      window.location.assign("/");
+    }
   };
-  const megaMenuPanelClass =
-    "grid w-[min(92vw,540px)] grid-cols-2 items-start gap-x-2 gap-y-2 rounded-xl border border-border bg-popover/95 p-2.5 shadow-[0_16px_46px_rgba(0,0,0,0.12)] dark:shadow-[0_16px_46px_rgba(0,0,0,0.42)] backdrop-blur-xl";
-  const desktopNavItemClass =
-    "h-9 rounded-lg px-3 text-sm font-medium tracking-tight text-foreground/75 transition-all duration-200 hover:bg-accent hover:text-foreground focus:bg-accent focus:text-foreground data-open:bg-accent data-open:text-foreground data-popup-open:bg-accent data-popup-open:text-foreground";
-  const desktopNavItemActiveClass =
-    "bg-accent text-foreground shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]";
 
-  const DEFAULT_NAV_ITEMS: NavItem[] = [
-    {
-      label: "Home",
-      href: "/",
-    },
-    {
-      label: "Solutions",
-      sections: [
-        {
-          heading: "Classgrid AI",
-          links: [
-            { label: "Agent mode",      href: "/solutions/agent-mode",     icon: Bot            },
-            { label: "Project in Studio", href: "/solutions/project-mode", icon: Cpu          },
-            { label: "Grids",           href: "/solutions/grids",    icon: MessagesSquare },
-            { label: "WhatsApp calls",  href: "/solutions/whatsapp-calls", icon: Phone          },
-            { label: "Research & data", href: "/solutions/research",    icon: BarChart3      },
-          ],
-        },
-        {
-          heading: "Everyday work",
-          links: [
-            { label: "Documents & files",      href: "/solutions/documents-and-files", icon: FileText   },
-            { label: "Reminders & automation", href: "/solutions/reminders-and-automation", icon: AlarmClock },
-            { label: "Email & calendar",       href: "/solutions/email-and-calendar",   icon: Mail       },
-          ],
-        },
-      ],
-    },
-
-    {
-      label: "Pricing",
-      href: "/pricing",
-    },
-  ];
-
-  const parsedItems = Array.isArray(menuItems)
-    ? menuItems.filter((item) => {
-        const lbl = item?.label?.trim().toLowerCase() ?? "";
-        const isProduct = lbl === "product" || lbl === "products";
-        return item?.label?.trim() && (item?.href?.trim() || item?.sections?.length) && !isProduct;
-      })
-    : [];
-
-  const baseItems = normalizeNavItems(parsedItems.length > 0 ? parsedItems : DEFAULT_NAV_ITEMS);
-
-  // Force "Home" to be the very first item if it's missing from the data
-  const normalNavItems = baseItems.some(item => item.label?.toLowerCase() === "home")
-    ? baseItems
-    : [{ label: "Home", href: "/" }, ...baseItems];
-
-  const docsNavItems: NavItem[] = [
-    { label: "Getting Started", href: "/docs" },
-    { label: "Agent mode", href: "/docs/agent-mode" },
-    { label: "Studio", href: "/docs/studio-mode" },
-    { label: "Grids", href: "/docs/grids" }
-  ];
-
-  const navItems = docsMode ? docsNavItems : normalNavItems;
+  const openMenu = NAV_MENUS.find((m) => m.id === openId) ?? null;
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-border bg-[#f8f8f4]/90 dark:bg-[#181818]/90 shadow-[0_1px_3px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.32)] backdrop-blur-[14px] backdrop-saturate-150 transition-colors duration-300">
-      <div className="container mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-6">
-          {(logoUrl || brandName) && (
-            docsMode ? (
-              /* ── Docs mode: "Classgrid / Docs" (Neon-style) ── */
-              <div className="flex items-center gap-0">
-                <Link href="/" prefetch={false} className="flex items-center gap-1.5 group shrink-0">
-                  {logoUrl ? (
-                    <Image
-                      src={logoUrl}
-                      alt={logoAlt || brandName || ""}
-                      width={32}
-                      height={32}
-                      className="h-8 w-auto object-contain"
-                    />
-                  ) : null}
-                  {brandName ? (
-                    <span className="hidden sm:inline text-[15px] font-bold tracking-tight text-foreground transition-colors group-hover:text-foreground/80 hide-when-ask-ai-open">
-                      {brandName}
-                    </span>
-                  ) : null}
-                </Link>
-                {/* Slash separator */}
-                <span className="mx-2 text-[15px] font-bold text-foreground select-none">/</span>
-                <Link
-                  href="/docs"
-                  prefetch={false}
-                  className="text-[15px] font-bold tracking-tight text-foreground hover:text-foreground/80 transition-colors"
-                >
-                  Docs
-                </Link>
-              </div>
-            ) : (
-              <Link href="/" prefetch={false} className="flex items-center gap-1.5 group">
-                {logoUrl ? (
-                  <Image
-                    src={logoUrl}
-                    alt={logoAlt || brandName || ""}
-                    width={40}
-                    height={40}
-                    className="h-10 w-auto object-contain"
-                  />
-                ) : null}
-                {brandName ? (
-                  <span className="text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-foreground/90">
-                    {brandName}
-                  </span>
-                ) : null}
+    <header className="@container sticky top-0 z-[100] h-16 w-full px-2 pt-2 md:px-6 xl:px-10" onPointerLeave={leaveHeader} onPointerEnter={stayInHeader}>
+      <div className="relative mx-auto h-14 max-w-[1320px]">
+        {/* ── The bar ── */}
+        <div className="flex h-14 items-center gap-4 rounded-[18px] bg-[#f1f1ef]/[0.72] px-3.5 backdrop-blur-[12px] backdrop-saturate-150 dark:bg-[#181818]/[0.72] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)] @min-[920px]:gap-6">
+          {/* Logo */}
+          {docsMode ? (
+            <div className="flex shrink-0 items-center">
+              <Link href="/" prefetch={false} className="flex cursor-pointer items-center gap-2" aria-label="Classgrid home">
+                <ClassgridLogo className="size-8 text-black dark:text-white" />
+                <span className="hide-when-ask-ai-open hidden text-[17px] font-semibold tracking-[-0.02em] text-foreground sm:inline">Classgrid</span>
               </Link>
-            )
+              <span className="mx-2 select-none text-[17px] font-semibold text-muted-foreground">/</span>
+              <Link href="/docs" prefetch={false} className="cursor-pointer text-[17px] font-semibold tracking-[-0.02em] text-foreground">
+                Docs
+              </Link>
+            </div>
+          ) : (
+            <Link href="/" prefetch={false} className="flex shrink-0 cursor-pointer items-center gap-2" aria-label="Classgrid home">
+              <ClassgridLogo className="size-8 text-black dark:text-white" />
+              <span className="text-[19px] font-semibold tracking-[-0.03em] text-foreground">Classgrid</span>
+            </Link>
           )}
 
-          {docsMode ? (
-            /* ── Docs nav: category links ── */
-            <nav className="hidden md:flex items-center gap-0.5">
-              {[
-                { label: 'Getting Started', href: '/docs/introduction' },
-                { label: 'Agent mode',      href: '/docs/agent-mode' },
-                { label: 'Studio',          href: '/docs/studio-mode' },
-                { label: 'Grids',           href: '/docs/grids' },
-                { label: 'Changelog',       href: '/changelog' },
-              ].map((item) => {
-                const isActive = pathname === item.href || (item.href !== '/changelog' && pathname.startsWith('/docs') && pathname.includes(item.href.split('/docs/')[1] || '___'));
-                return (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    prefetch={false}
-                    className={cn(
-                      'h-9 inline-flex items-center rounded-lg px-3 text-sm font-medium tracking-tight transition-all duration-200',
-                      'text-foreground/70 hover:bg-accent hover:text-foreground',
-                      isActive && 'bg-accent text-foreground shadow-[inset_0_0_0_1px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.06)]',
-                      (item.label === 'Getting Started' || item.label === 'Grids' || item.label === 'Changelog') && 'hide-when-ask-ai-open'
-                    )}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          ) : (
-            <div className="hidden md:flex items-center">
-              <NavigationMenu value={menuValue} onValueChange={setMenuValue}>
-                <NavigationMenuList className="gap-1.5">
-                  {navItems.map((item, idx) => {
-                    const active = isNavItemActive(pathname, item);
-                    const sections = Array.isArray(item.sections)
-                      ? item.sections.filter((section) => section?.heading?.trim() || section?.links?.length)
-                      : [];
-                    const firstSectionLinks = Array.isArray(sections[0]?.links)
-                      ? sections[0].links.filter((link) => link?.label?.trim() && link?.href?.trim())
-                      : [];
-                    const shouldSplitSingleSection = sections.length === 1 && firstSectionLinks.length >= 2;
-                    const splitPoint = Math.ceil(firstSectionLinks.length / 2);
-                    const splitColumns = shouldSplitSingleSection
-                      ? [firstSectionLinks.slice(0, splitPoint), firstSectionLinks.slice(splitPoint)]
-                      : [];
+          {/* ── The items, with one highlight sliding between them ── */}
+          <nav aria-label="Main" className="hidden @min-[920px]:block">
+            <ul ref={listRef} className="relative flex items-center gap-1" onPointerLeave={() => !openId && moveHighlightTo(null)}>
+              <motion.li
+                aria-hidden="true"
+                className="pointer-events-none absolute left-0 top-0 h-9 rounded-[10px] bg-foreground/5"
+                initial={false}
+                animate={{ x: highlight.x, width: highlight.width, opacity: highlight.visible ? 1 : 0 }}
+                transition={
+                  reduce
+                    ? { duration: 0 }
+                    : { x: { duration: 0.2, ease: EASE }, width: { duration: 0.2, ease: EASE }, opacity: { duration: 0.15, ease: EASE } }
+                }
+              />
 
-                    if (sections.length > 0) {
-                      return (
-                        <NavigationMenuItem key={`${item.label}-${idx}`}>
-                          <NavigationMenuTrigger
-                            className={cn(
-                              "bg-transparent",
-                              desktopNavItemClass,
-                              active && desktopNavItemActiveClass
-                            )}
-                          >
-                            {item.label}
-                          </NavigationMenuTrigger>
-                          <NavigationMenuContent>
-                            <div className={megaMenuPanelClass}>
-                              {shouldSplitSingleSection ? (
-                                <div className="col-span-2">
-                                  {sections[0]?.heading?.trim() ? (
-                                    <h4 className="text-[13px] font-medium tracking-tight text-muted-foreground">
-                                      {sections[0].heading}
-                                    </h4>
-                                  ) : null}
+              {docsMode
+                ? DOCS_LINKS.map((item) => (
+                    <li key={item.label} className={item.label === "Getting Started" || item.label === "Changelog" ? "hide-when-ask-ai-open" : undefined}>
+                      <Link
+                        ref={(el) => {
+                          itemRefs.current[`docs-${item.label}`] = el;
+                        }}
+                        href={item.href}
+                        prefetch={false}
+                        onPointerEnter={() => moveHighlightTo(`docs-${item.label}`)}
+                        onFocus={() => moveHighlightTo(`docs-${item.label}`)}
+                        className={cn(ITEM, pathname === item.href && "text-foreground")}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))
+                : null}
 
-                                  <div className={cn("grid grid-cols-2 gap-x-2 gap-y-1.5", sections[0]?.heading?.trim() ? "mt-1.5" : "")}>
-                                    {splitColumns.map((columnLinks, c_idx) => (
-                                      <ul key={`${item.label}-split-col-${c_idx}`} className="grid content-start gap-0.5">
-                                        {columnLinks.map((link) => {
-                                          const ResolvedIcon = link.icon || ICON_MAP[link.label as string];
-                                          return (
-                                            <ListItem
-                                              key={`${item.label}-split-${link.label}`}
-                                              href={link.href as string}
-                                              title={link.label as string}
-                                              icon={ResolvedIcon}
-                                            >
-                                              {link.description}
-                                            </ListItem>
-                                          );
-                                        })}
-                                      </ul>
-                                    ))}
-                                  </div>
-                                </div>
-                              ) : sections.map((section, s_idx) => {
-                                const links = Array.isArray(section.links)
-                                  ? section.links.filter((link) => link?.label?.trim() && link?.href?.trim())
-                                  : [];
-
-                                if (!links.length) return null;
-
-                                return (
-                                  <div key={section.heading ? `${section.heading}-${s_idx}` : `${item.label}-${s_idx}`} className="flex flex-col gap-1.5">
-                                    {section.heading?.trim() ? (
-                                      <h4 className="text-[13px] font-medium tracking-tight text-muted-foreground">
-                                        {section.heading}
-                                      </h4>
-                                    ) : null}
-                                    <ul className="grid gap-0.5">
-                                      {links.map((link) => {
-                                        const ResolvedIcon = link.icon || ICON_MAP[link.label as string];
-                                        return (
-                                          <ListItem
-                                            key={`${item.label}-${section.heading}-${link.label}`}
-                                            href={link.href as string}
-                                            title={link.label as string}
-                                            icon={ResolvedIcon}
-                                          >
-                                            {link.description}
-                                          </ListItem>
-                                        );
-                                      })}
-                                    </ul>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          </NavigationMenuContent>
-                        </NavigationMenuItem>
-                      );
-                    }
-
-                    if (!item.href?.trim()) return null;
-
-                    if (item.label === 'API Reference') return null;
-
+              {!docsMode
+                ? NAV_MENUS.map((menu) => {
+                    const open = openId === menu.id;
+                    const active = menuLinks(menu).some((l) => isActivePath(pathname, l.href));
                     return (
-                      <NavigationMenuItem 
-                        key={`${item.label}-${idx}`}
-                        className={item.label === 'Our Institutions' || item.label === 'About Us' ? 'hide-when-ask-ai-open' : undefined}
-                      >
-                        <NavigationMenuLink
-                          className={cn(
-                            navigationMenuTriggerStyle(),
-                            "bg-transparent",
-                            desktopNavItemClass,
-                            active && desktopNavItemActiveClass
-                          )}
-                          render={
-                            <Link
-                              href={rewriteHref(item.href)}
-                              prefetch={false}
-                              target={isExternalHref(item.href) ? "_blank" : undefined}
-                              rel={isExternalHref(item.href) ? "noopener noreferrer" : undefined}
-                            />
-                          }
+                      <li key={menu.id}>
+                        <button
+                          ref={(el) => {
+                            itemRefs.current[menu.id] = el;
+                          }}
+                          type="button"
+                          aria-expanded={open}
+                          aria-controls="site-menu-panel"
+                          onPointerEnter={(e) => e.pointerType === "mouse" && pointAtMenu(menu.id)}
+                          onFocus={() => moveHighlightTo(menu.id)}
+                          onClick={(event) => {
+                            clearTimers();
+                            // A mouse click on a menu the pointer already opened keeps it open; the keyboard toggles it
+                            if (open) {
+                              if (event.detail === 0) closeMenu();
+                            } else {
+                              moveHighlightTo(menu.id);
+                              setOpenId(menu.id);
+                            }
+                          }}
+                          className={cn(ITEM, (open || active) && "text-foreground")}
                         >
-                          {item.label}
-                        </NavigationMenuLink>
-                      </NavigationMenuItem>
+                          {menu.label}
+                          <ChevronDown
+                            className={cn("size-3 text-muted-foreground transition-transform duration-150 ease-out", open && "rotate-180")}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      </li>
                     );
-                  })}
-                </NavigationMenuList>
-              </NavigationMenu>
+                  })
+                : null}
 
-              <Link
-                href="/changelog"
-                prefetch={false}
-                onClick={handleChangelogClick}
-                className={cn(
-                  "group relative hidden h-9 items-center justify-center rounded-lg px-3.5 text-sm font-medium tracking-tight text-foreground/75 transition-all duration-200 hover:bg-accent hover:text-foreground focus:bg-accent focus:text-foreground md:inline-flex",
-                  isHrefActive(pathname, "/changelog") && desktopNavItemActiveClass
-                )}
-                aria-label={dict.changelog}
-              >
-                {dict.changelog}
-                {showNewBadge && (
-                  <span className="ml-2 flex h-[18px] items-center rounded-full bg-foreground/5 px-1.5 text-[10px] font-bold uppercase tracking-wider text-foreground ring-1 ring-inset ring-foreground/20 animate-pulse">
-                    {dict.newBadge}
-                  </span>
-                )}
-              </Link>
-            </div>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2 md:gap-4">
-
-          {/* Hide all right-side buttons while session is loading to prevent flash */}
-          {sessionStatus === "loading" ? (
-            <div className="h-9 w-[120px]" /> /* invisible placeholder to prevent layout shift */
-          ) : (
-            <>
-          {/* Ask AI button */}
-          {typeof onAskAiClick === "function" ? (
-            <div className="relative inline-flex hide-when-ask-ai-open">
-              <Button
-                type="button"
-                variant="outline"
-                className="relative h-9 rounded-lg border-border bg-accent px-2 md:px-3 text-sm font-medium tracking-tight text-foreground/90 transition-all duration-200 hover:bg-slate-200 dark:hover:bg-accent/80 hover:border-border hover:text-foreground cursor-pointer"
-                onClick={onAskAiClick}
-              >
-                {dict.askAi}
-              </Button>
-            </div>
-          ) : null}
-
-          {/* Docs mode: show search button instead of CTAs */}
-          {docsMode ? (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-9 rounded-lg border-border bg-accent px-2 md:px-3 text-[13px] font-medium tracking-tight text-muted-foreground shadow-sm transition-all duration-200 hover:border-border hover:bg-slate-200 dark:hover:bg-accent/80 hover:text-foreground inline-flex items-center gap-1.5 md:gap-2 cursor-pointer"
-              onClick={onDocsSearchClick}
-            >
-              <Search className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="hidden lg:inline">Search Documentation</span>
-              <span className="inline lg:hidden">Search...</span>
-              <kbd className="ml-1 hidden sm:inline-flex items-center gap-0.5 rounded-[5px] border border-border bg-accent px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground cursor-pointer">
-                ⌘K
-              </kbd>
-            </Button>
-          ) : (
-            <>
-              {!isPlatformUser && secondaryLinkLabel?.trim() && secondaryLinkHref?.trim() ? (
-                <Button asChild variant="outline" className="hidden h-9 rounded-lg border-border bg-accent px-4 text-[13px] font-medium tracking-tight text-foreground/90 shadow-sm transition-all duration-200 hover:border-border hover:bg-slate-200 dark:hover:bg-accent/80 hover:text-foreground lg:inline-flex hide-when-ask-ai-open">
-                  <Link
-                    href={secondaryLinkHref}
-                    prefetch={false}
-                    target={isExternalHref(secondaryLinkHref) ? "_blank" : undefined}
-                    rel={isExternalHref(secondaryLinkHref) ? "noopener noreferrer" : undefined}
-                  >
-                    {secondaryLinkLabel}
-                  </Link>
-                </Button>
-              ) : null}
-
-              {!isPlatformUser && primaryCtaLabel?.trim() && primaryCtaHref?.trim() ? (
-                <Button asChild className="hidden h-9 rounded-lg px-4 text-xs font-semibold tracking-tight transition-all duration-200 hover:bg-zinc-700 dark:hover:bg-zinc-300 md:inline-flex">
-                  <Link
-                    href={resolveCtaHref(primaryCtaLabel, primaryCtaHref)}
-                    prefetch={false}
-                    target={isExternalHref(primaryCtaHref) ? "_blank" : undefined}
-                    rel={isExternalHref(primaryCtaHref) ? "noopener noreferrer" : undefined}
-                    onClick={(e) => {
-                      const resolvedHref = resolveCtaHref(primaryCtaLabel, primaryCtaHref);
-                      if (resolvedHref.startsWith("/#") && window.location.pathname !== "/") {
-                        e.preventDefault();
-                        window.sessionStorage.setItem("classgrid-scroll-target", resolvedHref.split("#")[1]);
-                        window.location.assign("/");
-                      }
-                    }}
-                  >
-                    {primaryCtaLabel}
-                  </Link>
-                </Button>
-              ) : null}
-            </>
-          )}
-
-          {/* Always show the user button if they are a platform user (on any page) OR if they are viewing the docs (where it acts as the Sign Up / Login button) */}
-          {(isPlatformUser || docsMode) && <DocsUserButton />}
-            </>
-          )}
-
-
-
-          <div className="md:hidden">
-            {/* Mobile hamburger / close toggle */}
-            <button
-              id="mobile-nav-toggle"
-              type="button"
-              suppressHydrationWarning
-              aria-label={mobileOpen ? "Close menu" : dict.toggleMenu}
-              onClick={() => {
-                setMobileOpen((prev) => {
-                  if (prev) setOpenSections({});
-                  return !prev;
-                });
-              }}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-foreground/90 transition-colors duration-200 hover:bg-accent hover:text-foreground"
-            >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              <span className="sr-only">{mobileOpen ? "Close menu" : dict.toggleMenu}</span>
-            </button>
-
-            {/* Full-screen dropdown overlay — starts below the 64px sticky header */}
-            <AnimatePresence>
-              {mobileOpen ? (
-                <motion.div
-                  key="mobile-nav-overlay"
-                  initial={{ opacity: 0, y: -8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="fixed inset-x-0 top-16 z-40 flex flex-col bg-background text-foreground"
-                  style={{ height: "calc(100dvh - 64px)" }}
-                >
-                <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-6">
-                  {docsMode ? (
-                    /* ── Docs mobile menu ── */
-                    <div className="flex flex-col">
-                      {/* Docs Log In on phones (the desktop Log In button is hidden on small screens) */}
-                      {!isPlatformUser && (
+              {!docsMode
+                ? NAV_PLAIN.map((item) => {
+                    const isChangelog = item.href === "/changelog";
+                    return (
+                      <li key={item.label} className={isChangelog ? "hide-when-ask-ai-open hidden @min-[1100px]:block" : undefined}>
                         <Link
-                          href="https://chat.classgrid.in/login"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={closeMobileMenu}
-                          className="mb-6 flex h-12 w-full items-center justify-center rounded-lg bg-accent border border-border text-[15px] font-medium text-foreground transition-transform active:scale-[0.98] active:bg-accent/80"
-                        >
-                          Log In
-                        </Link>
-                      )}
-                      <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Documentation</p>
-                      {[
-                        { label: 'Getting Started', href: '/docs/introduction' },
-                        { label: 'Agent mode',      href: '/docs/agent-mode' },
-                        { label: 'Studio',          href: '/docs/studio-mode' },
-                        { label: 'Grids',           href: '/docs/grids' },
-                        { label: 'Changelog',       href: '/changelog' },
-                      ].map((item, idx, arr) => (
-                        <Link
-                          key={item.label}
+                          ref={(el) => {
+                            itemRefs.current[item.label] = el;
+                          }}
                           href={item.href}
-                          onClick={closeMobileMenu}
-                          className={cn(
-                            'flex items-center justify-between py-4 text-[17px] font-medium text-foreground/90 transition-colors active:text-foreground',
-                            idx < arr.length - 1 && 'border-b border-border',
-                            pathname === item.href && 'text-foreground'
-                          )}
+                          prefetch={false}
+                          onPointerEnter={() => pointAtLink(item.label)}
+                          onFocus={() => moveHighlightTo(item.label)}
+                          onClick={isChangelog ? handleChangelogClick : undefined}
+                          className={cn(ITEM, isActivePath(pathname, item.href) && "text-foreground")}
                         >
-                          {item.label}
+                          {isChangelog ? dict.changelog : item.label}
+                          {isChangelog && showNewBadge ? <NewPill /> : null}
                         </Link>
-                      ))}
-                    </div>
-                  ) : (
+                      </li>
+                    );
+                  })
+                : null}
+            </ul>
+          </nav>
+
+          {/* ── The right side ── */}
+          <div className="ml-auto flex items-center gap-1">
+            {sessionStatus === "loading" ? (
+              <div className="h-9 w-[120px]" />
+            ) : (
+              <>
+                {typeof onAskAiClick === "function" ? (
+                  <button type="button" onClick={onAskAiClick} className={cn(GHOST_BUTTON, "hide-when-ask-ai-open")}>
+                    {dict.askAi}
+                  </button>
+                ) : null}
+
+                {docsMode ? (
+                  <button
+                    type="button"
+                    onClick={onDocsSearchClick}
+                    className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-[10px] border border-border bg-card px-3 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    <Search className="size-3.5" aria-hidden="true" />
+                    <span className="hidden lg:inline">Search Documentation</span>
+                    <span className="lg:hidden">Search...</span>
+                    <kbd className="ml-1 hidden items-center rounded-[5px] border border-border bg-accent px-1.5 py-0.5 text-[10px] font-medium sm:inline-flex">⌘K</kbd>
+                  </button>
+                ) : (
                   <>
-                  {/* Top Action Buttons (Vercel style) */}
-                  <div className="mb-8 flex flex-col gap-3">
-                    {!isPlatformUser && primaryCtaLabel?.trim() && primaryCtaHref?.trim() && (
-                      <Link
-                        href={resolveCtaHref(primaryCtaLabel, primaryCtaHref)}
-                        onClick={closeMobileMenu}
-                        className="flex h-12 w-full items-center justify-center rounded-lg bg-foreground text-[15px] font-semibold text-background transition-transform active:scale-[0.98]"
-                      >
-                        {primaryCtaLabel}
+                    {!isPlatformUser ? (
+                      <a href={LOGIN_HREF} target="_blank" rel="noopener noreferrer" className={cn(GHOST_BUTTON, "hide-when-ask-ai-open hidden @min-[1100px]:inline-flex")}>
+                        Log in
+                      </a>
+                    ) : null}
+                    {primaryCta ? (
+                      <Link href={primaryCta.href} prefetch={false} onClick={onPrimaryClick} className={cn(PRIMARY_BUTTON, "ml-1 hidden @min-[560px]:inline-flex")}>
+                        {primaryCta.label}
                       </Link>
-                    )}
-                    {!isPlatformUser && secondaryLinkLabel?.trim() && secondaryLinkHref?.trim() && (
-                      <Link
-                        href={secondaryLinkHref}
-                        target={isExternalHref(secondaryLinkHref) ? "_blank" : undefined}
-                        rel={isExternalHref(secondaryLinkHref) ? "noopener noreferrer" : undefined}
-                        onClick={closeMobileMenu}
-                        className="flex h-12 w-full items-center justify-center rounded-lg bg-accent border border-border text-[15px] font-medium text-foreground transition-transform active:scale-[0.98] active:bg-accent/80"
-                      >
-                        {secondaryLinkLabel}
-                      </Link>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col">
-                    {/* Explicitly render Home first if it exists */}
-                    {navItems.length > 0 && navItems[0].label?.toLowerCase() === "home" && (
-                      <Link
-                        href={rewriteHref(navItems[0].href)}
-                        target={isExternalHref(navItems[0].href || "") ? "_blank" : undefined}
-                        rel={isExternalHref(navItems[0].href || "") ? "noopener noreferrer" : undefined}
-                        onClick={closeMobileMenu}
-                        className={cn(
-                          "flex items-center justify-between py-4 text-[17px] font-medium text-foreground/90 transition-colors active:text-foreground border-b border-border",
-                          isNavItemActive(pathname, navItems[0]) && "text-foreground"
-                        )}
-                      >
-                        {navItems[0].label}
-                      </Link>
-                    )}
-
-                    {navItems.map((item, idx) => {
-                      // Skip Home as it's rendered above
-                      if (item.label?.toLowerCase() === "home") return null;
-
-                      const hasSections = (item.sections?.length ?? 0) > 0;
-                      const sectionKey = item.label ?? `item-${idx}`;
-                      const isOpen = openSections[sectionKey] ?? false;
-                      const active = isNavItemActive(pathname, item);
-                      const isLast = idx === navItems.length - 1;
-
-                      if (item.href && !hasSections) {
-                        return (
-                          <Link
-                            key={`mobile-${sectionKey}-${idx}`}
-                            href={rewriteHref(item.href)}
-                            target={isExternalHref(item.href) ? "_blank" : undefined}
-                            rel={isExternalHref(item.href) ? "noopener noreferrer" : undefined}
-                            onClick={closeMobileMenu}
-                            className={cn(
-                              "flex items-center justify-between py-4 text-[17px] font-medium text-foreground/90 transition-colors active:text-foreground",
-                              !isLast && "border-b border-border",
-                              active && "text-foreground"
-                            )}
-                          >
-                            {item.label}
-                          </Link>
-                        );
-                      }
-
-                      if (hasSections) {
-                        return (
-                          <div key={`mobile-${sectionKey}-${idx}`} className={cn("flex flex-col", !isLast && "border-b border-border")}>
-                            <button
-                              type="button"
-                              onClick={() => setOpenSections(prev => ({ ...prev, [sectionKey]: !isOpen }))}
-                              className={cn(
-                                "flex w-full items-center justify-between py-4 text-[17px] font-medium text-foreground/90 transition-colors active:text-foreground",
-                                active && "text-foreground"
-                              )}
-                            >
-                              <span>{item.label}</span>
-                              <ChevronDown
-                                className={cn(
-                                  "h-5 w-5 text-muted-foreground transition-transform duration-300 ease-out",
-                                  isOpen && "rotate-180"
-                                )}
-                              />
-                            </button>
-
-                            <AnimatePresence initial={false}>
-                              {isOpen && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                                  className="overflow-hidden"
-                                >
-                                  <div className="flex flex-col pb-4 pt-1">
-                                    {item.sections?.map(sec =>
-                                      sec.links?.map((link, l_idx) => {
-                                        const ResolvedIcon = link.icon || ICON_MAP[link.label as string];
-                                        return (
-                                          <Link
-                                            key={`mobile-link-${link.label}-${l_idx}`}
-                                            href={rewriteHref(link.href!)}
-                                            target={isExternalHref(link.href ?? "") ? "_blank" : undefined}
-                                            rel={isExternalHref(link.href ?? "") ? "noopener noreferrer" : undefined}
-                                            onClick={closeMobileMenu}
-                                            className={cn(
-                                              "group flex items-center gap-3 rounded-xl py-2 pl-6 pr-2 text-[14px] font-medium text-muted-foreground transition-all duration-200 active:bg-accent active:text-foreground",
-                                              isHrefActive(pathname, link.href) && "text-foreground bg-accent"
-                                            )}
-                                          >
-                                            {ResolvedIcon && (
-                                              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-accent text-muted-foreground transition-colors group-active:bg-accent/80 group-active:text-foreground border border-border">
-                                                <ResolvedIcon className="h-3.5 w-3.5" strokeWidth={2} />
-                                              </div>
-                                            )}
-                                            {link.label}
-                                          </Link>
-                                        );
-                                      })
-                                    )}
-                                  </div>
-                                </motion.div>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        );
-                      }
-
-                        return null;
-                    })}
-
-                    {/* Changelog at the very end to match desktop order */}
-                    <Link
-                      href="/changelog"
-                      onClick={() => {
-                        handleChangelogClick();
-                        closeMobileMenu();
-                      }}
-                      className={cn(
-                        "flex items-center justify-between py-4 text-[17px] font-medium text-foreground/90 transition-colors active:text-foreground",
-                        isHrefActive(pathname, "/changelog") && "text-foreground"
-                      )}
-                    >
-                      <div className="flex items-center gap-2">
-                        {dict.changelog}
-                        {showNewBadge && (
-                          <span className="flex h-[18px] items-center rounded-full bg-foreground/5 px-1.5 text-[10px] font-bold uppercase tracking-wider text-foreground ring-1 ring-inset ring-foreground/20 animate-pulse">
-                            {dict.newBadge}
-                          </span>
-                        )}
-                      </div>
-                    </Link>
-                  </div>
+                    ) : null}
                   </>
-                  )}
-                </div>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+                )}
+
+                {isPlatformUser || docsMode ? <DocsUserButton /> : null}
+              </>
+            )}
+
+            {/* Phones and narrow screens: the menu button */}
+            <button
+              type="button"
+              aria-label={dict.toggleMenu}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(true)}
+              className="ml-1 inline-flex size-9 cursor-pointer items-center justify-center rounded-[10px] text-foreground transition-colors hover:bg-foreground/5 @min-[920px]:hidden"
+            >
+              <Menu className="size-5" aria-hidden="true" />
+            </button>
           </div>
         </div>
+
+        {/* ── The menu panel ── */}
+        <AnimatePresence>
+          {openMenu ? (
+            <motion.div
+              key="site-menu-panel"
+              id="site-menu-panel"
+              className="absolute left-0 top-[calc(100%+8px)] z-50 hidden origin-top-left @min-[920px]:block"
+              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.98, transition: { duration: 0.1, ease: "easeOut" } }}
+              transition={{ duration: 0.2, ease: EASE }}
+              onPointerEnter={stayInHeader}
+            >
+              {/* An invisible bridge, so moving down from the bar never loses the menu */}
+              <div className="absolute -top-[22px] left-0 h-[22px] w-full" aria-hidden="true" />
+              <motion.nav
+                aria-label={openMenu.label}
+                className="overflow-hidden rounded-[18px] border border-border bg-card shadow-[0_20px_25px_-5px_rgba(0,0,0,0.1),0_8px_10px_-6px_rgba(0,0,0,0.1)] dark:shadow-[0_20px_25px_-5px_rgba(0,0,0,0.5),0_8px_10px_-6px_rgba(0,0,0,0.4)]"
+                initial={false}
+                animate={panelSize ? { width: panelSize.width, height: panelSize.height } : undefined}
+                transition={reduce ? { duration: 0 } : { duration: 0.2, ease: EASE }}
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.div
+                    key={openMenu.id}
+                    className="w-max"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, filter: "blur(2px)" }}
+                    animate={{ opacity: 1, filter: "blur(0px)" }}
+                    exit={{ opacity: 0, transition: { duration: 0.1 } }}
+                    transition={{ opacity: { duration: 0.12, ease: "easeOut" }, filter: { duration: 0.18, ease: "easeOut" } }}
+                  >
+                    <Measured onSize={onPanelSize}>
+                      <MenuContent menu={openMenu} onNavigate={closeMenu} />
+                    </Measured>
+                  </motion.div>
+                </AnimatePresence>
+              </motion.nav>
+            </motion.div>
+          ) : null}
+        </AnimatePresence>
       </div>
+
+      <MobileNav
+        open={mobileOpen}
+        onClose={() => setMobileOpen(false)}
+        docsMode={!!docsMode}
+        isPlatformUser={!!isPlatformUser}
+        primaryCta={primaryCta}
+        showChangelogNew={showNewBadge}
+        onChangelogClick={handleChangelogClick}
+        pathname={pathname}
+      />
     </header>
   );
 }
-
-type ListItemProps = Omit<
-  React.ComponentPropsWithoutRef<typeof NavigationMenuLink>,
-  "children" | "href" | "render"
-> & {
-  children?: React.ReactNode;
-  href: React.ComponentProps<typeof Link>["href"];
-  title: string;
-  icon?: LucideIcon;
-};
-
-const ListItem = React.forwardRef<React.ElementRef<"a">, ListItemProps>(
-  ({ className, title, children, href, icon: Icon, ...props }, ref) => {
-    const resolvedHref = typeof href === "string" ? rewriteHref(href) : href;
-    const external = typeof resolvedHref === "string" && isExternalHref(resolvedHref);
-
-    return (
-      <li>
-        <NavigationMenuLink
-          ref={ref}
-          className={cn(
-            "group block select-none rounded-lg p-1.5 leading-none no-underline outline-none transition-colors duration-200 hover:bg-accent hover:text-foreground focus:bg-accent focus:text-foreground",
-            className
-          )}
-          render={
-            <Link
-              href={resolvedHref}
-              prefetch={false}
-              target={external ? "_blank" : undefined}
-              rel={external ? "noopener noreferrer" : undefined}
-              onClick={() => {
-                // If there's an onClick passed down, trigger it
-                if (props.onClick) props.onClick({} as any);
-                // Also dispatch a custom event to force Shadcn menu closure if value state isn't enough
-                document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-              }}
-            />
-          }
-          {...props}
-        >
-          <div className="flex min-h-7 items-center gap-2">
-            {Icon && (
-              <div className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-md border border-border bg-accent text-muted-foreground transition-colors group-hover:border-border group-hover:text-foreground/75">
-                <Icon size={13} strokeWidth={1.6} />
-              </div>
-            )}
-            <div className="flex min-w-0 flex-col">
-              <div className="text-[13px] font-medium leading-none tracking-tight text-foreground/90 transition-colors group-hover:text-foreground">
-                {title}
-              </div>
-            </div>
-          </div>
-        </NavigationMenuLink>
-      </li>
-    );
-  }
-);
-
-ListItem.displayName = "ListItem";
