@@ -110,7 +110,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
       { label: "Classgrid Code", href: "/download" },
       { label: "Web app", href: WEB_APP },
       { label: "Android app", href: "https://play.google.com/store/apps/details?id=com.classgrid.mobile" },
-      { label: "VS Code extension", href: "https://marketplace.visualstudio.com/publishers/classgrid" },
+      { label: "VS Code extension", href: "https://marketplace.visualstudio.com/items?itemName=classgrid.classgrid" },
       { label: "Classgrid for ChatGPT", href: "/docs/classgrid-for-chatgpt" },
       { label: "Classgrid for Claude", href: "/docs/classgrid-for-claude" },
       { label: "What's new", href: "/download/releases" },
@@ -177,7 +177,7 @@ const SOCIALS = [
 const APPS = [
   { name: "Desktop app for Windows", href: "/download", icon: "/download/windows.svg" },
   { name: "Android app on Google Play", href: "https://play.google.com/store/apps/details?id=com.classgrid.mobile", icon: "/download/google-play.svg" },
-  { name: "VS Code extension", href: "https://marketplace.visualstudio.com/publishers/classgrid", icon: "/download/vscode.svg" },
+  { name: "VS Code extension", href: "https://marketplace.visualstudio.com/items?itemName=classgrid.classgrid", icon: "/download/vscode.svg" },
   { name: "Web app in your browser", href: WEB_APP, icon: "/download/chrome.svg" },
 ];
 
