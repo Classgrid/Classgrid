@@ -40,7 +40,8 @@ const ITEMS: Item[] = [
   },
   {
     label: "Claude",
-    href: "https://claude.ai",
+    // The Classgrid plugin's own page in Claude's plugin directory
+    href: "https://claude.ai/customize/plugins/id/f7a4e05b-35dd-41f1-8da2-c31c0a79e1ad%40anthropic-plugin-directory?via=directory",
     icon: "/download/claude.svg",
   },
 ];
