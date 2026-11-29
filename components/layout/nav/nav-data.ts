@@ -67,7 +67,7 @@ export type NavPlainLink = { label: string; href: string };
 export const WEB_APP = "https://chat.classgrid.in";
 export const LOGIN_HREF = "https://chat.classgrid.in/login";
 export const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.classgrid.mobile";
-export const VSCODE_MARKETPLACE = "https://marketplace.visualstudio.com/publishers/classgrid";
+export const VSCODE_MARKETPLACE = "https://marketplace.visualstudio.com/items?itemName=classgrid.classgrid";
 
 export const NAV_MENUS: NavMenu[] = [
   {

@@ -24,7 +24,7 @@ const ITEMS: Item[] = [
   },
   {
     label: "VS Code",
-    href: "https://marketplace.visualstudio.com/publishers/classgrid",
+    href: "https://marketplace.visualstudio.com/items?itemName=classgrid.classgrid",
     icon: "/download/vscode.svg",
   },
   {
