@@ -11,7 +11,7 @@
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
 
 import { normalizeAppHref } from "@/lib/route-maps";
 import { LanguageSelector } from "@/components/ui/language-selector";
@@ -184,6 +184,8 @@ const APPS = [
 const ASK_PROMPT =
   "Tell me about Classgrid (https://classgrid.in): what it is, what Classgrid AI can do, which apps it has and how it is priced.";
 const ASK_AI = [
+  // Our own first: an Ask Classgrid link (chat.classgrid.in/?q=…) opens the chat with the question in the message box
+  { name: "Classgrid", href: `https://chat.classgrid.in/?q=${encodeURIComponent(ASK_PROMPT)}`, icon: "", darkMark: false, ownLogo: true },
   // The ChatGPT mark is drawn in near-black (#0d0d0d), so in dark mode it is turned white
   { name: "ChatGPT", href: `https://chatgpt.com/?q=${encodeURIComponent(ASK_PROMPT)}`, icon: "/download/chatgpt.svg", darkMark: true },
   { name: "Claude", href: `https://claude.ai/new?q=${encodeURIComponent(ASK_PROMPT)}`, icon: "/download/claude.svg", darkMark: false },
@@ -335,17 +337,6 @@ function Wordmark() {
           {word(`url(#${id}-lit)`)}
         </svg>
       </motion.div>
-
-      {/* One button in the middle */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <a
-          href={WEB_APP}
-          className="group pointer-events-auto inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background/90 px-5 text-sm font-medium text-foreground shadow-sm backdrop-blur transition-colors duration-200 hover:bg-foreground hover:text-background md:h-12 md:px-6 md:text-[15px]"
-        >
-          Try Classgrid free
-          <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-        </a>
-      </div>
     </div>
   );
 }
@@ -471,13 +462,18 @@ export function Footer({ brandName, legalLinks, copyrightText, initialStatus, is
                     >
                       {/* The ChatGPT mark is near-black, so dark mode turns it white; both rest in grey and take
                           their colours on hover, with no movement */}
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={ai.icon}
-                        alt=""
-                        draggable={false}
-                        className={`size-4 ${ai.darkMark ? "dark:invert" : ""} ${GREY_MARK}`}
-                      />
+                      {"ownLogo" in ai && ai.ownLogo ? (
+                        // Our own logo (the same one as the header), grey at rest like the others
+                        <ClassgridLogo className={`size-4 scale-[1.45] ${GREY_MARK}`} />
+                      ) : (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={ai.icon}
+                          alt=""
+                          draggable={false}
+                          className={`size-4 ${ai.darkMark ? "dark:invert" : ""} ${GREY_MARK}`}
+                        />
+                      )}
                       Open in {ai.name}
                       <ArrowUpRight
                         className="size-3.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
