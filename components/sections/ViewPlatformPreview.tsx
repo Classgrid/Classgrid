@@ -102,7 +102,7 @@ export function ViewPlatformPreview() {
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </span>
       </div>
-      <div className="group relative z-[1] w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.2] dark:bg-[#0f0f0f] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50 transition-all duration-300">
+      <div className="group relative z-[1] w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.2] dark:bg-[#1e1e1e] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50 transition-all duration-300">
         <textarea
           rows={1}
           value={input}

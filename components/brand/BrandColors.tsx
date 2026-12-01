@@ -38,9 +38,9 @@ const DARK_MODE: Swatch[] = [
 
 const LIGHT_MODE: Swatch[] = [
   { name: "Page", hex: "#fbfbf8", ink: DARK_INK },
-  { name: "Side areas", hex: "#f8f8f4", ink: DARK_INK },
+  { name: "Side areas", hex: "#efefea", ink: DARK_INK },
   { name: "Cards", hex: "#ffffff", ink: DARK_INK },
-  { name: "Hover", hex: "#eaeaea", ink: DARK_INK },
+  { name: "Hover", hex: "#e3e3dd", ink: DARK_INK },
   { name: "Muted text", hex: "#6b7280", ink: LIGHT_INK },
   { name: "Text", hex: "#000000", ink: LIGHT_INK },
 ];
