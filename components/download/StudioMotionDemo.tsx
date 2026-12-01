@@ -990,7 +990,7 @@ export function StudioMotionDemo() {
                     </div>
                     <form
                       onSubmit={sendToStudio}
-                      className="@container relative z-[1] mx-auto w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.2] dark:bg-[#0f0f0f] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
+                      className="@container relative z-[1] mx-auto w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.2] dark:bg-[#1e1e1e] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
                     >
                       {/* A taller box, as in the app: the words start at the top and the buttons sit under them. Enter sends. */}
                       <textarea
@@ -1026,7 +1026,7 @@ export function StudioMotionDemo() {
                           <Mic className="h-4 w-4" />
                         </span>
                         {/* Send; while Classgrid AI works it is Stop */}
-                        <button type="submit" aria-label="Send to Classgrid Studio" className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white shadow-sm dark:bg-white dark:text-black">
+                        <button type="submit" aria-label="Send to Classgrid Studio" className={cn("relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white shadow-sm transition-opacity dark:bg-white dark:text-black", !mine.trim() && "opacity-50")}>
                           <span data-d="send-arrow" className={cn("flex", mine.trim() && "!visible !opacity-100")}>
                             <ArrowUp className="h-4 w-4" />
                           </span>
