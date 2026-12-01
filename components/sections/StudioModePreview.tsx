@@ -14,6 +14,7 @@ import {
   Copy,
   FilePlus2,
   FileText,
+  Folder,
   Globe,
   Mic,
   Minus,
@@ -109,9 +110,9 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
     <section className="bg-background text-foreground">
       <div className={cn("mx-auto max-w-[1400px] px-4 md:px-6", flush ? "pb-10 md:pb-14" : "py-10 md:py-16")}>
         {/* The window follows the site theme: light in light mode, dark in dark mode */}
-        <div className="mx-auto flex h-[620px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-black/10 bg-[#fbfbf8] text-[#0d0d0d] shadow-2xl ring-1 ring-black/5 md:h-[700px] dark:border-white/10 dark:bg-[#121212] dark:text-[#eaeaea]">
+        <div className="mx-auto flex h-[620px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-[#e8e8ea] bg-[#efefea] text-[#0d0d0d] shadow-2xl ring-1 ring-black/5 md:h-[700px] dark:border-white/[0.08] dark:bg-[#181818] dark:text-[#eaeaea]">
           {/* Title bar */}
-          <div className="flex h-10 shrink-0 items-center gap-3 border-b border-black/[0.08] bg-[#f8f8f4] pl-3 dark:border-white/[0.08] dark:bg-[#181818]">
+          <div className="flex h-10 shrink-0 items-center gap-3 bg-[#efefea] pl-3 dark:bg-[#181818]">
             <img src="/logo.png" alt="" className="h-4 w-4 shrink-0 object-contain" />
             <nav className="flex items-center gap-0.5 text-[13px] text-black/65 dark:text-white/65">
               {["File", "Edit", "View", "Help"].map((m) => (
@@ -135,8 +136,9 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
               </div>
             )}
 
-            {/* Chat column */}
-            <div className="relative flex min-w-0 flex-1 flex-col bg-[#fbfbf8] dark:bg-[#121212]">
+            {/* Chat column: the top bar sits on the grey, and the chat is a rounded card on it with a small gap around it
+                (the desktop app since 1.0.74) */}
+            <div className="relative flex min-w-0 flex-1 flex-col">
               {/* Top bar: sidebar button, project / chat, menu, Open, panel toggle */}
               <div className="flex h-12 shrink-0 items-center gap-1 px-2">
                 <button
@@ -172,6 +174,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                 </div>
               </div>
 
+              <div className="mx-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-[#fbfbf8] dark:border-white/[0.06] dark:bg-[#121212]">
               {/* Thread */}
               <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:thin]">
                 <div className="mx-auto w-full max-w-3xl px-4 pb-6 pt-4 md:px-8">
@@ -258,7 +261,15 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
 
               {/* Input box */}
               <form onSubmit={submit} className="mx-auto w-full max-w-3xl shrink-0 px-3 pb-4 md:px-8">
-                <div className="@container relative w-full rounded-2xl border border-black/10 bg-white shadow-sm transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.14] dark:bg-[#1e1e1e] dark:focus-within:border-white/50 dark:focus-within:ring-white/50">
+                {/* The project tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
+                <div className="relative z-0 -mb-[24px] mx-[5px] flex items-center rounded-t-[22px] border border-b-0 border-black/[0.16] bg-black/[0.045] px-4 pb-[32px] pt-2 text-[13.5px] dark:border-white/[0.2] dark:bg-white/[0.06]" aria-hidden>
+                  <span className="flex h-7 items-center gap-1.5 text-[13px] text-black/55 dark:text-white/55">
+                    <Folder className="size-[15px]" />
+                    {PROJECT}
+                    <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                  </span>
+                </div>
+                <div className="@container relative z-[1] w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.2] dark:bg-[#0f0f0f] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50">
                   <textarea
                     rows={1}
                     value={input}
@@ -275,7 +286,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                     <span className="flex h-8 w-8 items-center justify-center rounded-full text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white"><SlidersIcon className="h-4 w-4" /></span>
                   </div>
                   <div className="absolute bottom-3 right-3 flex items-center gap-0.5">
-                    <span className="hidden h-8 w-8 items-center justify-center rounded-full text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white sm:flex" title="Permissions"><ShieldCheck className="h-4 w-4" /></span>
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white" title="Permissions"><ShieldCheck className="h-4 w-4" /></span>
                     <span className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium text-black/55 hover:bg-black/[0.06] hover:text-black dark:text-white/55 dark:hover:bg-white/10 dark:hover:text-white">
                       <img src="/download/deepseek.svg" alt="" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 scale-[1.7] object-contain @max-[28rem]:hidden" />
                       <span className="hidden whitespace-nowrap sm:inline @max-[28rem]:hidden">DeepSeek V4.1 Flash</span>
@@ -288,6 +299,7 @@ export function StudioModePreview({ flush = false }: { flush?: boolean } = {}) {
                   </div>
                 </div>
               </form>
+              </div>
             </div>
 
             {/* Workspace: beside the chat on wide screens, over it on phones */}
