@@ -28,12 +28,12 @@ const TABS: { kind: WorkspaceTab; label: string; Icon: typeof Globe }[] = [
 ];
 
 const iconBtn =
-  "flex h-8 w-8 items-center justify-center rounded-md text-black/55 transition-colors hover:bg-[#eaeaea] hover:text-black dark:text-white/55 dark:hover:bg-[#262626] dark:hover:text-white";
+  "flex h-8 w-8 items-center justify-center rounded-md text-black/55 transition-colors hover:bg-[#e3e3dd] hover:text-black dark:text-white/55 dark:hover:bg-[#262626] dark:hover:text-white";
 
 function FilesView() {
   return (
     <div className="flex min-h-0 flex-1">
-      <div className="hidden w-44 shrink-0 overflow-y-auto border-r border-black/[0.08] py-2 dark:border-white/[0.08] sm:block">
+      <div className="hidden w-44 shrink-0 overflow-y-auto border-r border-[#e8e8ea] py-2 dark:border-white/[0.08] sm:block">
         <div className="px-3 pb-2 text-[11px] font-medium uppercase tracking-wider text-black/40 dark:text-white/40">{PROJECT}</div>
         {TREE.map((r) => (
           <div
@@ -42,7 +42,7 @@ function FilesView() {
             className={cn(
               "flex h-7 items-center gap-1.5 pr-2 text-[12.5px]",
               r.active
-                ? "bg-[#eaeaea] text-black dark:bg-[#262626] dark:text-white"
+                ? "bg-[#e3e3dd] text-black dark:bg-[#262626] dark:text-white"
                 : "text-black/70 hover:bg-black/[0.04] dark:text-white/70 dark:hover:bg-white/[0.04]",
             )}
           >
@@ -60,7 +60,7 @@ function FilesView() {
         ))}
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-black/[0.08] px-3 text-[12px] text-black/55 dark:border-white/[0.08] dark:text-white/55">
+        <div className="flex h-9 shrink-0 items-center gap-2 border-b border-[#e8e8ea] px-3 text-[12px] text-black/55 dark:border-white/[0.08] dark:text-white/55">
           <span>components</span>
           <ChevronRight className="h-3 w-3" />
           <span className="text-black/85 dark:text-white/85">Pricing.tsx</span>
@@ -118,9 +118,9 @@ const PLANS = [
 function BrowserView() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-black/[0.08] px-3 dark:border-white/[0.08]">
+      <div className="flex h-10 shrink-0 items-center gap-2 border-b border-[#e8e8ea] px-3 dark:border-white/[0.08]">
         <RotateCw className="h-3.5 w-3.5 text-black/50 dark:text-white/50" />
-        <div className="flex h-7 flex-1 items-center gap-2 rounded-md bg-[#eaeaea] px-2.5 text-[12px] text-black/70 dark:bg-[#262626] dark:text-white/70">
+        <div className="flex h-7 flex-1 items-center gap-2 rounded-md bg-[#e3e3dd] px-2.5 text-[12px] text-black/70 dark:bg-[#262626] dark:text-white/70">
           <Lock className="h-3 w-3 text-black/40 dark:text-white/40" />
           localhost:3000/#pricing
         </div>
@@ -159,9 +159,9 @@ export function StudioWorkspace({
   className?: string;
 }) {
   return (
-    <div className={cn("flex min-w-0 flex-col border-l border-black/[0.08] bg-[#f8f8f4] dark:border-white/[0.08] dark:bg-[#181818]", className)}>
+    <div className={cn("flex min-w-0 flex-col bg-[#efefea] dark:bg-[#181818]", className)}>
       {/* Tab bar */}
-      <div className="flex h-12 shrink-0 items-center gap-1 border-b border-black/[0.08] pl-2 pr-2 dark:border-white/[0.08]">
+      <div className="flex h-12 shrink-0 items-center gap-1 border-b border-[#e8e8ea] pl-2 pr-2 dark:border-white/[0.08]">
         <div className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none]">
           {TABS.map(({ kind, label, Icon }) => {
             const on = tab === kind;
@@ -172,10 +172,10 @@ export function StudioWorkspace({
                 onClick={() => onTab(kind)}
                 className={cn(
                   "group relative flex h-8 shrink-0 items-center gap-1.5 rounded-md pl-2.5 pr-1 text-sm transition-colors",
-                  on ? "text-black dark:text-white" : "text-black/55 hover:bg-[#eaeaea]/60 hover:text-black dark:text-white/55 dark:hover:bg-[#262626]/60 dark:hover:text-white",
+                  on ? "text-black dark:text-white" : "text-black/55 hover:bg-[#e3e3dd]/60 hover:text-black dark:text-white/55 dark:hover:bg-[#262626]/60 dark:hover:text-white",
                 )}
               >
-                {on && <span className="absolute inset-0 rounded-md bg-[#eaeaea] dark:bg-[#262626]" />}
+                {on && <span className="absolute inset-0 rounded-md bg-[#e3e3dd] dark:bg-[#262626]" />}
                 <Icon className="relative h-4 w-4 shrink-0" />
                 <span className="relative">{label}</span>
                 <span className={cn("relative flex h-5 w-5 items-center justify-center rounded", on ? "opacity-100" : "opacity-0 group-hover:opacity-100")}>

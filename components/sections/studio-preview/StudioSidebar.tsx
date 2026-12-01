@@ -50,7 +50,7 @@ function FolderBlock({ folder }: { folder: SidebarFolder }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           className={cn(
-            "flex h-8 min-w-0 flex-1 items-center gap-2.5 rounded-md pl-2 pr-14 text-[13.5px] transition-colors hover:bg-[#eaeaea] dark:hover:bg-[#262626]",
+            "flex h-8 min-w-0 flex-1 items-center gap-2.5 rounded-md pl-2 pr-14 text-[13.5px] transition-colors hover:bg-[#e3e3dd] dark:hover:bg-[#262626]",
             open ? "text-[#0d0d0d] dark:text-[#eaeaea]" : "text-black/55 dark:text-white/55",
           )}
         >
@@ -74,16 +74,16 @@ function FolderBlock({ folder }: { folder: SidebarFolder }) {
               className={cn(
                 "flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-[13.5px] transition-colors",
                 c.active
-                  ? "bg-[#eaeaea] text-[#0d0d0d] dark:bg-[#262626] dark:text-[#eaeaea]"
-                  : "text-black/70 hover:bg-[#eaeaea] dark:text-white/70 dark:hover:bg-[#262626]",
+                  ? "bg-[#e3e3dd] font-semibold text-[#0d0d0d] dark:bg-[#262626] dark:text-[#eaeaea]"
+                  : "text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white",
               )}
             >
               <span className="min-w-0 flex-1 truncate">{c.title}</span>
-              <span className="shrink-0 text-[11.5px] text-black/40 dark:text-white/40">{c.time}</span>
+              <span className="shrink-0 text-[11.5px] text-[#8a8a84] dark:text-[#8c8c8c]">{c.time}</span>
             </div>
           ))}
           {folder.more ? (
-            <div className="cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium text-black/50 transition-colors hover:bg-[#eaeaea] hover:text-black/80 dark:text-white/50 dark:hover:bg-[#262626] dark:hover:text-white/80">
+            <div className="cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium text-[#8a8a84] transition-colors hover:bg-[#e3e3dd] hover:text-black/80 dark:text-[#8c8c8c] dark:hover:bg-[#262626] dark:hover:text-white/80">
               Show {folder.more} more
             </div>
           ) : null}
@@ -95,36 +95,36 @@ function FolderBlock({ folder }: { folder: SidebarFolder }) {
 
 export function StudioSidebar({ className }: { className?: string }) {
   return (
-    <aside className={cn("flex w-[248px] shrink-0 flex-col border-r border-black/[0.08] bg-[#f8f8f4] text-[#0d0d0d] dark:border-white/[0.08] dark:bg-[#181818] dark:text-[#eaeaea]", className)}>
+    <aside className={cn("flex w-[248px] shrink-0 flex-col bg-[#efefea] text-[#0d0d0d] dark:bg-[#181818] dark:text-[#eaeaea]", className)}>
       {/* Real Studio header: big name, then back, forward, search and the collapse icon (no logo) */}
       <div className="flex h-14 items-center gap-0.5 px-4 pt-1">
         <span className="mr-auto text-[24px] font-semibold tracking-tight">Classgrid</span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#eaeaea] dark:text-white/70 dark:hover:bg-[#262626]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#e3e3dd] dark:text-white/70 dark:hover:bg-[#262626]">
           <ArrowLeft className="h-4 w-4" />
         </span>
         <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/30 dark:text-white/30">
           <ArrowRight className="h-4 w-4" />
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#eaeaea] dark:text-white/70 dark:hover:bg-[#262626]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#e3e3dd] dark:text-white/70 dark:hover:bg-[#262626]">
           <Search className="h-4 w-4" />
         </span>
-        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#eaeaea] dark:text-white/70 dark:hover:bg-[#262626]">
+        <span className="flex h-8 w-8 items-center justify-center rounded-md text-black/70 hover:bg-[#e3e3dd] dark:text-white/70 dark:hover:bg-[#262626]">
           <ChevronsUpDown className="h-4 w-4" />
         </span>
       </div>
 
       {/* Real Studio rows: New Chat, Schedule, Library, Calls, Project (Search is in the header) */}
-      <div className="border-b border-black/[0.08] px-2 pb-2 pt-1 dark:border-white/[0.08]">
+      <div className="border-b border-[#e8e8ea] px-2 pb-2 pt-1 dark:border-white/[0.08]">
         {NAV.map(({ label, Icon }) => (
-          <div key={label} className="flex h-8 cursor-pointer items-center gap-3 rounded-sm p-2 text-sm text-black/80 transition-colors hover:bg-[#eaeaea] dark:text-white/80 dark:hover:bg-[#262626]">
-            <Icon size={20} className="shrink-0 text-black/60 dark:text-white/60" />
+          <div key={label} className="flex h-8 cursor-pointer items-center gap-3 rounded-sm p-2 text-sm text-black/[0.62] transition-colors hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:text-white dark:hover:bg-[#262626]">
+            <Icon size={20} className="shrink-0" />
             <span className="truncate">{label}</span>
           </div>
         ))}
       </div>
 
       <div className="mt-4 min-h-0 flex-1 overflow-y-auto px-2 [scrollbar-width:none]">
-        <div className="flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-black/45 dark:text-white/45">
+        <div className="flex items-center gap-1.5 px-2 py-1.5 text-xs font-medium text-[#8a8a84] dark:text-[#8c8c8c]">
           Projects
         </div>
         <div className="pt-1">
@@ -132,14 +132,14 @@ export function StudioSidebar({ className }: { className?: string }) {
             <FolderBlock key={f.name} folder={f} />
           ))}
         </div>
-        <div className="mt-2 px-2 py-1.5 text-xs font-medium text-black/45 dark:text-white/45">Projects</div>
+        <div className="mt-2 px-2 py-1.5 text-xs font-medium text-[#8a8a84] dark:text-[#8c8c8c]">Projects</div>
         {PROJECT_FOLDERS.map((f) => (
           <FolderBlock key={f.name} folder={f} />
         ))}
       </div>
 
       {/* User row */}
-      <div className="flex items-center gap-2.5 border-t border-black/[0.08] p-3 dark:border-white/[0.08]">
+      <div className="flex items-center gap-2.5 border-t border-[#e8e8ea] p-3 dark:border-white/[0.08]">
         <img src="/logo.png" alt="" className="h-5 w-5 shrink-0 object-contain" />
         <span className="min-w-0 flex-1 truncate text-[13px] font-semibold">Classgrid</span>
         <Bell className="h-4 w-4 text-black/55 dark:text-white/55" />

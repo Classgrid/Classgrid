@@ -21,7 +21,9 @@ import {
   SquarePen,
   PanelLeft,
   Users,
-  Shield
+  Shield,
+  ShieldCheck,
+  FolderX
 } from "lucide-react";
 
 const CustomSlidersIcon = ({ className }: { className?: string }) => (
@@ -91,8 +93,16 @@ export function ViewPlatformPreview() {
   }
 
   const panelInput = (
-    <form onSubmit={handleSubmit} className="space-y-2">
-      <div className="group relative w-full shadow-sm rounded-2xl border border-[#d4d4d8] dark:border-white/[0.14] bg-white dark:bg-[#1e1e1e] focus-within:border-black/80 dark:focus-within:border-white/50 focus-within:ring-1 focus-within:ring-black/80 dark:focus-within:ring-white/50 transition-all duration-300">
+    <form onSubmit={handleSubmit}>
+      {/* The "No project" tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
+      <div className="relative z-0 -mb-[24px] mx-[5px] flex items-center rounded-t-[22px] border border-b-0 border-black/[0.16] bg-black/[0.045] px-4 pb-[32px] pt-2 text-[13.5px] dark:border-white/[0.2] dark:bg-white/[0.06]" aria-hidden>
+        <span className="flex h-7 items-center gap-1.5 text-[13px] text-muted-foreground">
+          <FolderX className="size-[15px]" />
+          No project
+          <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+        </span>
+      </div>
+      <div className="group relative z-[1] w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 dark:border-white/[0.2] dark:bg-[#0f0f0f] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50 transition-all duration-300">
         <textarea
           rows={1}
           value={input}
@@ -120,6 +130,9 @@ export function ViewPlatformPreview() {
 
         {/* Bottom Right actions */}
         <div className="absolute bottom-3 right-3 flex items-center gap-0.5">
+          <button type="button" aria-label="Permissions" title="Permissions" onClick={handleSubmit} className="h-8 w-8 shrink-0 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-all cursor-pointer">
+            <ShieldCheck className="h-4 w-4" />
+          </button>
           <button type="button" aria-label="Choose a model" onClick={handleSubmit} className="h-8 shrink-0 rounded-full flex items-center gap-1.5 px-2.5 text-[13px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted/80 transition-all cursor-pointer">
             <span className="hidden sm:inline">Auto</span>
             <span className="sm:hidden">Auto</span>
@@ -146,12 +159,12 @@ export function ViewPlatformPreview() {
       <section className="relative pt-8 pb-12 md:pb-16">
         <div className="relative z-10 mx-auto max-w-[1400px] px-6">
           <div className="mx-auto w-full max-w-5xl">
-            <div className="flex flex-col overflow-hidden bg-[#fbfbf8] dark:bg-[#121212] rounded-2xl border border-border shadow-2xl h-[480px] md:h-[600px] transition-all relative">
+            <div className="flex flex-col overflow-hidden bg-[#efefea] dark:bg-[#181818] rounded-2xl border border-[#e8e8ea] dark:border-white/[0.08] shadow-2xl h-[480px] md:h-[600px] transition-all relative">
                 {/* Agent App Layout */}
                 <div className="flex flex-1 min-h-0 overflow-hidden relative">
                   
                   {/* Sidebar */}
-                  <aside className={cn("w-[220px] shrink-0 border-r border-border bg-[#f8f8f4] dark:bg-[#181818] hidden flex-col text-foreground min-h-0 overflow-hidden", sidebarOpen && "md:flex")}>
+                  <aside className={cn("w-[220px] shrink-0 bg-[#efefea] dark:bg-[#181818] hidden flex-col text-foreground min-h-0 overflow-hidden", sidebarOpen && "md:flex")}>
                     <div className="flex items-center gap-2 p-3 font-semibold text-[13px]">
                       <img src="/logo.png" alt="" className="w-5 h-5 object-contain" />
                       Classgrid
@@ -164,58 +177,58 @@ export function ViewPlatformPreview() {
                     </div>
 
                     <nav className="px-2 mt-1 space-y-0.5">
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#eaeaea] dark:bg-[#262626] text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[#e3e3dd] dark:bg-[#262626] text-foreground text-[13px] font-semibold transition-colors">
                         <SquarePen className="w-4 h-4" />
                         New Chat
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <Calendar className="w-4 h-4" />
                         Schedule
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <Library className="w-4 h-4" />
                         Library
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <Phone className="w-4 h-4" />
                         Calls
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <GridsIcon className="w-4 h-4" />
                         Grids
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <Users className="w-4 h-4" />
                         Requests
                       </a>
-                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-muted-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
+                      <a href="https://chat.classgrid.in" onClick={handleSubmit} className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-black/[0.62] dark:text-white/60 hover:bg-[#e3e3dd] dark:hover:bg-[#262626] hover:text-foreground text-[13px] font-medium transition-colors">
                         <Shield className="w-4 h-4" />
                         Audit Logs
                       </a>
                     </nav>
 
-                    <div className="mt-3 px-3 flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                    <div className="mt-3 px-3 flex items-center gap-1.5 text-[11px] font-bold text-[#8a8a84] dark:text-[#8c8c8c] uppercase tracking-wider">
                       <CustomPinIcon className="w-3 h-3" /> Pinned
                     </div>
                     <div className="mt-1 px-2 space-y-0.5">
-                      <div className="px-2.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate flex items-center gap-2">
+                      <div className="px-2.5 py-1.5 text-[13px] text-black/[0.62] dark:text-white/60 hover:text-foreground hover:bg-[#e3e3dd] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate flex items-center gap-2">
                         <CustomChatIcon className="w-[15px] h-[15px] opacity-80 shrink-0" />
                         Weekly sales report
                       </div>
-                      <div className="px-2.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate flex items-center gap-2">
+                      <div className="px-2.5 py-1.5 text-[13px] text-black/[0.62] dark:text-white/60 hover:text-foreground hover:bg-[#e3e3dd] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate flex items-center gap-2">
                         <CustomChatIcon className="w-[15px] h-[15px] opacity-80 shrink-0" />
                         Launch email draft
                       </div>
                     </div>
 
-                    <div className="mt-3 px-3 flex items-center gap-1.5 text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                    <div className="mt-3 px-3 flex items-center gap-1.5 text-[11px] font-bold text-[#8a8a84] dark:text-[#8c8c8c] uppercase tracking-wider">
                       <Clock className="w-3 h-3" /> Today
                     </div>
                     <div className="mt-1 px-2 space-y-0.5">
-                      <div className="px-2.5 py-1.5 text-[13px] text-muted-foreground hover:text-foreground hover:bg-[#eaeaea] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate">Competitor research</div>
+                      <div className="px-2.5 py-1.5 text-[13px] text-black/[0.62] dark:text-white/60 hover:text-foreground hover:bg-[#e3e3dd] dark:hover:bg-[#262626] rounded-lg cursor-pointer truncate">Competitor research</div>
                     </div>
 
-                    <div className="mt-auto border-t border-border p-3 flex items-center gap-2">
+                    <div className="mt-auto border-t border-[#e8e8ea] dark:border-white/[0.08] p-3 flex items-center gap-2">
                       <img src="https://cdn.classgrid.in/android-chrome-512x512.png" alt="Classgrid" className="w-7 h-7 rounded-full object-cover" />
                       <div className="text-[13px] font-medium text-foreground truncate flex-1">Classgrid</div>
                       <Bell className="w-4 h-4 text-muted-foreground hover:text-foreground cursor-pointer" />
@@ -223,7 +236,7 @@ export function ViewPlatformPreview() {
                   </aside>
 
                   {/* Main Chat Area */}
-                  <div className="flex-1 flex flex-col relative bg-[#fbfbf8] dark:bg-[#121212]">
+                  <div className="flex-1 min-w-0 flex flex-col relative">
                     {/* Sidebar toggle (same icon, size and place as the app's SidebarTrigger) */}
                     <div className="shrink-0 hidden md:flex items-center px-3 pt-3 h-14">
                       <button
@@ -237,6 +250,8 @@ export function ViewPlatformPreview() {
                       </button>
                     </div>
 
+                    {/* The chat: a rounded card on the grey with a small gap around it (the desktop app since 1.0.74) */}
+                    <div className="relative mx-2 mb-2 mt-2 md:mt-0 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-[#fbfbf8] dark:border-white/[0.06] dark:bg-[#121212]">
                     {!submittedMessage ? (
                       <div className="flex-1 flex flex-col items-center justify-center px-4 md:px-8">
                         <div className="max-w-[68rem] w-full flex flex-col items-center gap-6">
@@ -298,6 +313,7 @@ export function ViewPlatformPreview() {
                         </div>
                       </>
                     )}
+                    </div>
                   </div>
                 </div>
               </div>

@@ -87,11 +87,13 @@ const STUDIO_URL = "https://chat.classgrid.in/c/studio";
 
 // The app's own colours (global.css): muted text, lines, and the font of code
 const MUTED = "text-[#6b7280] dark:text-[#ededed]";
-const LINE = "border-[#d4d4d8] dark:border-white/[0.14]";
+const LINE = "border-[#e8e8ea] dark:border-white/[0.08]";
+// The sidebar's dates and small text, lighter than the rows (the desktop app since 1.0.74)
+const SIDE_SMALL = "text-[#8a8a84] dark:text-[#8c8c8c]";
 const MONO = "font-[ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]";
 const SHIMMER =
   "animate-[shimmer_2.5s_linear_infinite] bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,#404040,35%,#fff,50%,#404040,75%,#404040)]";
-const ICON_BTN = "flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-[#eaeaea] dark:hover:bg-[#262626]";
+const ICON_BTN = "flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-[#e3e3dd] dark:hover:bg-[#262626]";
 const ROUND_BTN = "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10";
 const ACTION_BTN =
   "flex h-7 w-7 items-center justify-center rounded-lg text-[#6b7280]/60 transition-colors hover:bg-[#f1f1ef] hover:text-black dark:text-[#ededed]/60 dark:hover:bg-[#181818] dark:hover:text-white";
@@ -740,9 +742,9 @@ export function StudioMotionDemo() {
         >
           <div ref={rootRef} className="mx-auto w-full max-w-[1200px] lg:motion-safe:h-full lg:motion-safe:max-h-[720px]">
             {/* The window: the app's own colours in light and in dark, and the device's own font as in the app */}
-            <div className="flex w-full flex-col overflow-hidden rounded-xl border border-[#d4d4d8] bg-[#fbfbf8] text-left font-[system-ui,-apple-system,Segoe_UI,Roboto,sans-serif] text-sm text-black shadow-2xl lg:motion-reduce:h-[660px] lg:motion-safe:h-full dark:border-white/[0.14] dark:bg-[#121212] dark:text-white">
+            <div className="flex w-full flex-col overflow-hidden rounded-xl border border-[#e8e8ea] bg-[#efefea] text-left font-[system-ui,-apple-system,Segoe_UI,Roboto,sans-serif] text-sm text-black shadow-2xl lg:motion-reduce:h-[660px] lg:motion-safe:h-full dark:border-white/[0.08] dark:bg-[#181818] dark:text-white">
               {/* Title bar: 40px, the sidebar's colour, the menus, and Windows' own buttons */}
-              <div className={cn("flex h-10 shrink-0 items-center border-b bg-[#f8f8f4] pl-3 dark:bg-[#181818]", LINE)} aria-hidden>
+              <div className="flex h-10 shrink-0 items-center bg-[#efefea] pl-3 dark:bg-[#181818]" aria-hidden>
                 <img src="/logo.png" alt="" className="h-4 w-4 shrink-0 object-contain" />
                 <div className="ml-3 flex items-center gap-2.5 text-[13px]">
                   {["File", "Edit", "View", "Help"].map((m) => (
@@ -771,11 +773,10 @@ export function StudioMotionDemo() {
                   data-d="aside"
                   data-byhand={sideMine ?? undefined}
                   className={cn(
-                    "group/aside hidden shrink-0 overflow-hidden border-r bg-[#f8f8f4] text-[#111827] lg:block lg:motion-reduce:w-[256px] lg:motion-safe:w-[72px] dark:bg-[#181818] dark:text-[#b4b4b4]",
-                    LINE,
+                    "group/aside hidden shrink-0 overflow-hidden bg-[#efefea] text-[#111827] lg:block lg:motion-reduce:w-[256px] lg:motion-safe:w-[72px] dark:bg-[#181818] dark:text-[#b4b4b4]",
                     sideMine && "transition-[width] duration-300",
                     sideMine === "open" && "!w-[256px]",
-                    sideMine === "closed" && "!w-0 !border-r-0",
+                    sideMine === "closed" && "!w-0",
                   )}
                 >
                   <div className="flex h-full w-[256px] flex-col">
@@ -800,9 +801,9 @@ export function StudioMotionDemo() {
                         </span>
                       </span>
                     </div>
-                    <div className="mx-2 mb-3 shrink-0 border-b border-[#d4d4d8]/50 pb-3 dark:border-white/[0.07]">
+                    <div className={cn("mx-2 mb-3 shrink-0 border-b pb-3", LINE)}>
                       {NAV.map(({ label, Icon }) => (
-                        <div key={label} className="flex h-8 cursor-pointer items-center rounded-sm pl-[18px] transition-colors hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
+                        <div key={label} className="flex h-8 cursor-pointer items-center rounded-sm pl-[18px] transition-colors text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white">
                           <Icon className="size-4 shrink-0" />
                           <span data-d="aside-reveal" className={cn("ml-3 truncate text-sm font-medium", SIDE_HID)}>
                             {label}
@@ -812,7 +813,7 @@ export function StudioMotionDemo() {
                     </div>
 
                     <div className="min-h-0 flex-1 overflow-hidden px-2">
-                      <div data-d="aside-reveal" className={cn("flex items-center px-2 py-1.5 text-xs font-medium text-[#6b7280]/70 dark:text-[#ededed]/70", SIDE_HID)}>
+                      <div data-d="aside-reveal" className={cn("flex items-center px-2 py-1.5 text-xs font-medium", SIDE_SMALL, SIDE_HID)}>
                         <span className="flex-1">Projects</span>
                         <ListFilter className="h-3.5 w-3.5" />
                         <FolderPlus className="ml-2 h-3.5 w-3.5" />
@@ -829,7 +830,7 @@ export function StudioMotionDemo() {
                       </div>
                       <div className={cn("pl-4", !folderOpen && "hidden")}>
                         {/* The open chat: small dots while Classgrid AI answers, its time when it is done */}
-                        <div data-d="aside-reveal" className={cn("flex h-8 items-center gap-2 rounded-md bg-[#eaeaea] px-2 text-sm font-medium dark:bg-[#262626]", SIDE_HID)}>
+                        <div data-d="aside-reveal" className={cn("flex h-8 items-center gap-2 rounded-md bg-[#e3e3dd] px-2 text-sm font-semibold text-black dark:bg-[#262626] dark:text-white", SIDE_HID)}>
                           <span className="min-w-0 flex-1 truncate">{CHAT_TITLE}</span>
                           <span className="relative flex h-4 w-6 shrink-0 items-center justify-end">
                             <span data-d="row-dots" className="invisible absolute right-0 flex items-center gap-0.5 opacity-0">
@@ -837,22 +838,22 @@ export function StudioMotionDemo() {
                                 <span key={d} className="h-1 w-1 animate-pulse rounded-full bg-current" style={{ animationDelay: `${d * 0.2}s` }} />
                               ))}
                             </span>
-                            <span data-d="row-time" className={cn("text-xs font-normal", MUTED)}>
+                            <span data-d="row-time" className={cn("text-xs font-normal", SIDE_SMALL)}>
                               1m
                             </span>
                           </span>
                         </div>
                         {OLD_CHATS.map((c) => (
-                          <div key={c.title} data-d="aside-reveal" className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}>
+                          <div key={c.title} data-d="aside-reveal" className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white", SIDE_HID)}>
                             <span className="min-w-0 flex-1 truncate">{c.title}</span>
-                            <span className={cn("shrink-0 text-xs", MUTED)}>{c.time}</span>
+                            <span className={cn("shrink-0 text-xs", SIDE_SMALL)}>{c.time}</span>
                           </div>
                         ))}
-                        <div data-d="aside-reveal" className={cn("cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium hover:bg-[#eaeaea] dark:hover:bg-[#262626]", MUTED, SIDE_HID)}>
+                        <div data-d="aside-reveal" className={cn("cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium hover:bg-[#e3e3dd] dark:hover:bg-[#262626]", SIDE_SMALL, SIDE_HID)}>
                           Show 1 more
                         </div>
                       </div>
-                      <div data-d="aside-reveal" className={cn("mt-1 flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", MUTED, SIDE_HID)}>
+                      <div data-d="aside-reveal" className={cn("mt-1 flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white", SIDE_HID)}>
                         <Folder className="h-4 w-4 shrink-0" />
                         <span className="min-w-0 flex-1 truncate">mobile-app</span>
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -887,7 +888,7 @@ export function StudioMotionDemo() {
                       <span className={ICON_BTN}>
                         <MoreVertical className="h-4 w-4" />
                       </span>
-                      <span title="Open in Project" className="flex h-8 cursor-pointer items-center gap-1.5 rounded-md pl-1.5 pr-2.5 text-[13px] transition-colors hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
+                      <span title="Open in Project" className="flex h-8 cursor-pointer items-center gap-1.5 rounded-md pl-1.5 pr-2.5 text-[13px] transition-colors hover:bg-[#e3e3dd] dark:hover:bg-[#262626]">
                         <CodeMark />
                         Open
                       </span>
@@ -900,6 +901,9 @@ export function StudioMotionDemo() {
                     </div>
                   </div>
 
+                  {/* The chat is a rounded card on the grey with a small gap around it; the top bar above sits on the grey
+                      (the desktop app since 1.0.74) */}
+                  <div className="relative mx-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-[#fbfbf8] dark:border-white/[0.06] dark:bg-[#121212]">
                   {/* One small dot per question at the left edge, the current one darker (only while the chat is wide) */}
                   <div data-d="q-dots" className="absolute left-2 top-1/2 hidden -translate-y-1/2 flex-col gap-2 lg:motion-safe:flex" aria-hidden>
                     <span data-d="q-dot" className="h-[5px] w-[5px] rounded-full bg-black opacity-[0.85] dark:bg-white" />
@@ -974,9 +978,19 @@ export function StudioMotionDemo() {
                   {/* Message box, as in an open chat (no project row). The visitor can write here; sending opens
                       Classgrid Studio and sends the message there. */}
                   <div className="mx-auto w-full max-w-[52rem] shrink-0 px-4 pb-10 sm:px-8">
+                    {/* The project tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
+                    <div className="mx-auto w-full sm:w-[80%]" aria-hidden>
+                      <div className="relative z-0 -mb-[24px] mx-[5px] flex items-center rounded-t-[22px] border border-b-0 border-black/[0.16] bg-black/[0.045] px-4 pb-[32px] pt-2 text-[13.5px] dark:border-white/[0.2] dark:bg-white/[0.06]">
+                        <span className={cn("flex h-7 items-center gap-1.5 text-[13px]", MUTED)}>
+                          <Folder className="size-[15px]" />
+                          {PROJECT}
+                          <ChevronDown className="h-3.5 w-3.5 opacity-60" />
+                        </span>
+                      </div>
+                    </div>
                     <form
                       onSubmit={sendToStudio}
-                      className="@container relative mx-auto w-full rounded-2xl border border-[#d4d4d8] bg-white shadow-sm transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.14] dark:bg-[#1e1e1e] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
+                      className="@container relative z-[1] mx-auto w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.2] dark:bg-[#0f0f0f] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
                     >
                       {/* A taller box, as in the app: the words start at the top and the buttons sit under them. Enter sends. */}
                       <textarea
@@ -999,7 +1013,7 @@ export function StudioMotionDemo() {
                         </span>
                       </div>
                       <div className={cn("absolute bottom-3 right-3 flex items-center gap-0.5", MUTED)}>
-                        <span className={cn(ROUND_BTN, "@max-[40rem]:hidden")}>
+                        <span className={ROUND_BTN}>
                           <ShieldCheck className="h-4 w-4" />
                         </span>
                         <span className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" title="DeepSeek V4.1 Flash">
@@ -1023,6 +1037,7 @@ export function StudioMotionDemo() {
                       </div>
                     </form>
                   </div>
+                  </div>
                 </div>
 
                 {/* Workspace: 40% of the window, slides in only when the chat reaches the third part */}
@@ -1035,7 +1050,7 @@ export function StudioMotionDemo() {
                     paneMine === "closed" && "!w-0",
                   )}
                 >
-                  <div className={cn("flex h-full w-full min-w-[440px] flex-col border-l bg-[#f8f8f4] dark:bg-[#181818]", LINE)}>
+                  <div className="flex h-full w-full min-w-[440px] flex-col bg-[#efefea] dark:bg-[#181818]">
                     {/* Tabs: each as wide as its label; the open one has the pill and the x */}
                     <div className={cn("flex h-12 shrink-0 items-center gap-1 border-b px-2", LINE)}>
                       {TABS.map(({ key, label, Icon, moment }) => (
