@@ -5,6 +5,8 @@
  * Each provider uses the OpenAI-compatible chat completions format.
  * If the primary provider is rate-limited or fails, the next one is tried automatically.
  */
+import { MISTRAL_MODEL } from "@/lib/ai/mistral-model";
+import { GEMINI_MODEL } from "@/lib/ai/gemini-model";
 import google from 'googlethis';
 import * as cheerio from 'cheerio';
 
@@ -100,7 +102,6 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
   const providers: LLMProvider[] = [];
 
   // Tried in this order; a provider that is rate-limited or fails hands the question to the next one.
-  // (No Gemini here: owner, 2026-12-02, its Flash models keep answering "503 high demand".)
   // 1. GPT through Vercel AI Gateway (one key, OpenAI-compatible). GPT-5 mini thinks a little ("low"): its thinking
   // counts against the same answer length, and on "high" a long answer could be left with no text.
   const gatewayKey = process.env.AI_GATEWAY_API_KEY?.trim();
@@ -127,7 +128,7 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
       name: "mistral",
       url: "https://api.mistral.ai/v1/chat/completions",
       apiKey: mistralKey,
-      model: process.env.MISTRAL_MODEL?.trim() || "open-mistral-nemo",
+      model: MISTRAL_MODEL,
     });
   }
 
@@ -137,7 +138,19 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
       name: "mistral-fallback",
       url: "https://api.mistral.ai/v1/chat/completions",
       apiKey: mistralKey2,
-      model: process.env.MISTRAL_MODEL?.trim() || "open-mistral-nemo",
+      model: MISTRAL_MODEL,
+    });
+  }
+
+  // 3. Gemini last (Google AI Studio; its Flash models often answer "503 high demand")
+  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  if (geminiKey) {
+    providers.push({
+      name: "gemini",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      apiKey: geminiKey,
+      model: GEMINI_MODEL,
+      reasoningEffort: "high",
     });
   }
 
