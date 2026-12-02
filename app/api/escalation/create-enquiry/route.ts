@@ -198,13 +198,13 @@ export async function GET(req: NextRequest) {
         name: "gpt",
         url: "https://ai-gateway.vercel.sh/v1/chat/completions",
         apiKey: process.env.AI_GATEWAY_API_KEY?.trim() || "",
-        model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-5-mini",
+        model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-4.1-mini",
       },
       {
         name: "gpt-fallback",
         url: "https://ai-gateway.vercel.sh/v1/chat/completions",
         apiKey: process.env.AI_GATEWAY_API_KEY?.trim() || "",
-        model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-4.1-mini",
+        model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-5-mini",
       },
       {
         name: "mistral",

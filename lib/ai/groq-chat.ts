@@ -102,22 +102,23 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
   const providers: LLMProvider[] = [];
 
   // Tried in this order; a provider that is rate-limited or fails hands the question to the next one.
-  // 1. GPT through Vercel AI Gateway (one key, OpenAI-compatible). GPT-5 mini thinks a little ("low"): its thinking
-  // counts against the same answer length, and on "high" a long answer could be left with no text.
+  // 1. GPT through Vercel AI Gateway (one key, OpenAI-compatible). GPT-4.1 mini first (owner, 2026-12-02): on the
+  // server it answered in 1.7 s, while GPT-5 mini took 7.8 s and then ran past the chat's 10 s limit. GPT-5 mini is
+  // second and thinks a little ("low"): its thinking counts against the same answer length.
   const gatewayKey = process.env.AI_GATEWAY_API_KEY?.trim();
   if (gatewayKey) {
     providers.push({
       name: "gpt",
       url: "https://ai-gateway.vercel.sh/v1/chat/completions",
       apiKey: gatewayKey,
-      model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-5-mini",
-      reasoningEffort: "low",
+      model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-4.1-mini",
     });
     providers.push({
       name: "gpt-fallback",
       url: "https://ai-gateway.vercel.sh/v1/chat/completions",
       apiKey: gatewayKey,
-      model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-4.1-mini",
+      model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-5-mini",
+      reasoningEffort: "low",
     });
   }
 
