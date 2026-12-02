@@ -35,6 +35,8 @@ type LLMProvider = {
   url: string;
   apiKey: string;
   model: string;
+  // How hard the model thinks before it answers (left out for models that don't think)
+  reasoningEffort?: "low" | "medium" | "high";
 };
 
 const TOOLS = [
@@ -97,6 +99,28 @@ const TOOLS = [
 function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvider[] {
   const providers: LLMProvider[] = [];
 
+  // Tried in this order; a provider that is rate-limited or fails hands the question to the next one.
+  // (No Gemini here: owner, 2026-12-02, its Flash models keep answering "503 high demand".)
+  // 1. GPT through Vercel AI Gateway (one key, OpenAI-compatible). GPT-5 mini thinks a little ("low"): its thinking
+  // counts against the same answer length, and on "high" a long answer could be left with no text.
+  const gatewayKey = process.env.AI_GATEWAY_API_KEY?.trim();
+  if (gatewayKey) {
+    providers.push({
+      name: "gpt",
+      url: "https://ai-gateway.vercel.sh/v1/chat/completions",
+      apiKey: gatewayKey,
+      model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-5-mini",
+      reasoningEffort: "low",
+    });
+    providers.push({
+      name: "gpt-fallback",
+      url: "https://ai-gateway.vercel.sh/v1/chat/completions",
+      apiKey: gatewayKey,
+      model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-4.1-mini",
+    });
+  }
+
+  // 2. Mistral (two keys)
   const mistralKey = process.env.MISTRAL_API_KEY?.trim();
   if (mistralKey) {
     providers.push({
@@ -117,22 +141,12 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
     });
   }
 
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  if (geminiKey) {
-    providers.push({
-      name: "gemini",
-      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      apiKey: geminiKey,
-      model: "gemini-3.5-flash",
-    });
-  }
-
   return providers;
 }
 
 export function getGroqModel(channel?: "web" | "whatsapp" | "telegram") {
   const chain = getProviderChain(channel);
-  return chain.length > 0 ? chain[0].model : "gemini-3.5-flash";
+  return chain.length > 0 ? chain[0].model : "openai/gpt-5-mini";
 }
 
 // ── Response Extraction ──────────────────────────────────────────────────────
@@ -279,8 +293,7 @@ async function tryProvider(
         messages,
         temperature,
         ...(provider.name !== "gemini" ? { max_tokens: maxTokens } : {}),
-        // Dynamically turn off reasoning for nemo, keep it high for everything else
-        ...(provider.model !== "open-mistral-nemo" ? { reasoning_effort: "high" } : {}),
+        ...(provider.reasoningEffort ? { reasoning_effort: provider.reasoningEffort } : {}),
         tools: currentTools,
       }),
     });
