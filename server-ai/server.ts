@@ -18,6 +18,9 @@ import { generateClassgridRagAnswer, type ChatHistoryItem } from "../lib/ai/rag-
 import { normalizeText, type PageContext } from "../lib/ai/rag-content";
 import { saveMessageToSession, getSessionHistory } from "../lib/ai/chat-memory";
 
+// Ask AI on the website: messages one person (email, or IP when signed out) may send per hour (owner, 2026-12-02: 18)
+const ASK_AI_MAX_MESSAGES_PER_HOUR = 18;
+
 // @ts-ignore
 import leoProfanity from "leo-profanity";
 import cron from "node-cron";
@@ -228,7 +231,7 @@ const aiChatHandler = async (req: express.Request, res: express.Response) => {
       const identifier = userEmail || ip;
       const rateLimitRecord = await AiRateLimit.findOne({ identifier });
       
-      if (rateLimitRecord && rateLimitRecord.count >= 35) {
+      if (rateLimitRecord && rateLimitRecord.count >= ASK_AI_MAX_MESSAGES_PER_HOUR) {
         const resetAt = new Date(rateLimitRecord.expireAt);
         if (resetAt.getTime() > Date.now()) {
           const minutesLeft = Math.max(1, Math.ceil((resetAt.getTime() - Date.now()) / 60000));
@@ -377,7 +380,7 @@ const aiChatHandler = async (req: express.Request, res: express.Response) => {
 
     // ── 2. RATE LIMITING ──────────────────────────────────────────────────────
     const identifier = userEmail || ip;
-    const MAX_MESSAGES = 35;
+    const MAX_MESSAGES = ASK_AI_MAX_MESSAGES_PER_HOUR;
     const ONE_HOUR_MS = 60 * 60 * 1000;
 
     const rateLimitRecord = await AiRateLimit.findOne({ identifier });
