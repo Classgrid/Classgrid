@@ -1,3 +1,5 @@
+import { MISTRAL_MODEL } from "@/lib/ai/mistral-model";
+import { GEMINI_MODEL } from "@/lib/ai/gemini-model";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "next-sanity";
 import { connectMongo } from "@/lib/mongodb";
@@ -208,13 +210,19 @@ export async function GET(req: NextRequest) {
         name: "mistral",
         url: "https://api.mistral.ai/v1/chat/completions",
         apiKey: process.env.MISTRAL_API_KEY?.trim() || "",
-        model: process.env.MISTRAL_MODEL?.trim() || "open-mistral-nemo",
+        model: MISTRAL_MODEL,
       },
       {
         name: "mistral-fallback",
         url: "https://api.mistral.ai/v1/chat/completions",
         apiKey: process.env.MISTRAL_API_KEY_2?.trim() || "",
-        model: process.env.MISTRAL_MODEL?.trim() || "open-mistral-nemo",
+        model: MISTRAL_MODEL,
+      },
+      {
+        name: "gemini",
+        url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        apiKey: process.env.GEMINI_API_KEY?.trim() || "",
+        model: GEMINI_MODEL,
       },
     ].filter(p => p.apiKey);
 
