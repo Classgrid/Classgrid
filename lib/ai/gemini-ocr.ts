@@ -1,3 +1,4 @@
+import { GEMINI_MODEL } from "@/lib/ai/gemini-model";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
 /**
@@ -13,8 +14,8 @@ export async function extractPdfWithGemini(pdfBuffer: Buffer, mimeType: string =
 
   try {
     const genAI = new GoogleGenerativeAI(apiKey);
-    // CRITICAL: ONLY USE GEMINI 3.5. DO NOT USE 1.5 OR 2.5!
-    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash" });
+    // Google's newest Flash model (lib/ai/gemini-model.ts), never a retired one
+    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
 
     const prompt = `You are a highly advanced Document OCR and Vision Preprocessor.
 Your job is to read this document and convert it into clean, structured Markdown text.
@@ -63,8 +64,8 @@ export async function describeImageWithGemini(imageUrl: string, mimeType: string
     const buffer = Buffer.from(arrayBuffer);
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    // CRITICAL: ONLY USE GEMINI 3.5. DO NOT USE 1.5 OR 2.5!
-    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash" });
+    // Google's newest Flash model (lib/ai/gemini-model.ts), never a retired one
+    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
 
     const prompt = `You are an advanced image analysis assistant. 
 Describe EXACTLY what you see in this image in detail. Be accurate and factual.
@@ -147,8 +148,8 @@ export async function answerChatWithGeminiNatively(
     }
 
     const genAI = new GoogleGenerativeAI(apiKey);
-    // CRITICAL: ONLY USE GEMINI 3.5. DO NOT USE 1.5 OR 2.5!
-    const model = genAI.getGenerativeModel({ model: "gemini-3.5-flash" });
+    // Google's newest Flash model (lib/ai/gemini-model.ts), never a retired one
+    const model = genAI.getGenerativeModel({ model: GEMINI_MODEL });
 
     // Construct native Gemini prompt
     // For simplicity with vision, we pass the system prompt and history as context in the main prompt

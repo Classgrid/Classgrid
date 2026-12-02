@@ -191,11 +191,18 @@ export async function GET(req: NextRequest) {
     `;
 
     const providers = [
+      // GPT through Vercel AI Gateway (same key and models as the Ask AI and email AI, lib/ai/groq-chat.ts)
       {
-        name: "gemini",
-        url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        apiKey: process.env.GEMINI_API_KEY?.trim() || "",
-        model: "gemini-3.5-flash",
+        name: "gpt",
+        url: "https://ai-gateway.vercel.sh/v1/chat/completions",
+        apiKey: process.env.AI_GATEWAY_API_KEY?.trim() || "",
+        model: process.env.AI_GATEWAY_MODEL?.trim() || "openai/gpt-5-mini",
+      },
+      {
+        name: "gpt-fallback",
+        url: "https://ai-gateway.vercel.sh/v1/chat/completions",
+        apiKey: process.env.AI_GATEWAY_API_KEY?.trim() || "",
+        model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-4.1-mini",
       },
       {
         name: "mistral",
