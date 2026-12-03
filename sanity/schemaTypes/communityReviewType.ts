@@ -76,8 +76,8 @@ export const communityReviewType = defineType({
       options: {
         list: [
           { title: 'Overall Experience', value: 'Overall' },
-          { title: 'Agent Mode', value: 'Agent Mode' },
-          { title: 'Project Mode', value: 'Project Mode' },
+          { title: 'AI agent', value: 'Agent Mode' },
+          { title: 'Project', value: 'Project Mode' },
           { title: 'WhatsApp & Calls', value: 'WhatsApp' },
           { title: 'Connected Apps', value: 'Connected Apps' },
           { title: 'Schedules & Background Tasks', value: 'Schedules' },
