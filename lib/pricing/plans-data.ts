@@ -91,7 +91,8 @@ export type PricingView = { plans: ViewPlan[]; compare: CompareGroup[]; faqs: Fa
 const CHAT_APP_URL = "https://chat.classgrid.in";
 const CONTACT_URL = "/contact";
 
-// Used only while the feed has no plans (the server adds them on its next deploy)
+// Used only while the feed has no plans (the server adds them on its next deploy). Kept equal to the live plans:
+// last brought in line on 2026-12-04, when it still showed the old prices and file sizes.
 export const FALLBACK_PLANS: FeedPlan[] = [
   {
     key: "free",
@@ -100,18 +101,17 @@ export const FALLBACK_PLANS: FeedPlan[] = [
     priceInrMonthly: 0,
     priceInrYearly: 0,
     features: [
-      "40 chats every 5 hours",
-      "No message limit inside a chat",
+      "40 new chats every 5 hours, no limit inside a chat",
       "Claude models: a small amount each week",
       "4 images and photo edits a week",
-      "30 minutes of WhatsApp AI calls a month",
-      "3 projects",
-      "600 MB Library",
+      "30 free WhatsApp call minutes a month",
+      "3 cloud projects",
+      "Grids, Schedule, Library, Calls, desktop and Android apps",
     ],
     limits: {
-      chatsPerWindow: 40, windowHours: 5, sessionUsageX: 1, weeklyUsageX: 1, claudeUsageX: 1, fableSharePercent: 10, contextTokens: 32000, helpersPerChat: 1,
-      imagesPerPeriod: 4, imagesPeriod: "week", voiceInputMinutesPerDay: 15, callMinutesPerPeriod: 30, callsPerDay: 3, callMaxMinutes: 5,
-      whatsappPerDay: 10, projectsMax: 3, sandboxHoursPerMonth: 3, sandboxSessions: 1, uploadMaxMb: 10,
+      chatsPerWindow: 40, chatsPerWeek: 150, windowHours: 5, sessionUsageX: 1, weeklyUsageX: 1, claudeUsageX: 1, fableSharePercent: 10, contextTokens: 32000, helpersPerChat: 1,
+      imagesPerPeriod: 4, imagesPeriod: "week", voiceRepliesPerDay: 20, voiceInputMinutesPerDay: 15, callMinutesPerPeriod: 30, callsPerDay: 3, callMaxMinutes: 5,
+      whatsappPerDay: 10, projectsMax: 3, sandboxHoursPerMonth: 3, sandboxSessions: 1, filesPerMessage: 6, uploadsPerWindow: 30, uploadMaxMb: 30,
       libraryStorageMb: 600, devicesMax: 5, support: "Community",
     },
   },
@@ -119,10 +119,10 @@ export const FALLBACK_PLANS: FeedPlan[] = [
     key: "pro",
     name: "Pro",
     tagline: "For people who use AI every day",
-    priceInrMonthly: 499,
-    priceInrYearly: 3999,
-    studentPriceInrMonthly: 299,
-    studentPriceInrYearly: 2499,
+    priceInrMonthly: 599,
+    priceInrYearly: 4799,
+    studentPriceInrMonthly: 399,
+    studentPriceInrYearly: 2999,
     features: [
       "2,000 chats every 5 hours",
       "Claude models: yes (Sonnet, Opus, and a share of Fable)",
@@ -133,9 +133,9 @@ export const FALLBACK_PLANS: FeedPlan[] = [
       "5 GB Library",
     ],
     limits: {
-      chatsPerWindow: 2000, windowHours: 5, sessionUsageX: 2.67, weeklyUsageX: 5.33, claudeUsageX: 6.25, fableSharePercent: 30, contextTokens: 128000, helpersPerChat: 3,
-      imagesPerPeriod: 100, imagesPeriod: "month", voiceInputMinutesPerDay: 120, callMinutesPerPeriod: 150, callsPerDay: 10, callMaxMinutes: 10,
-      whatsappPerDay: 100, projectsMax: 25, sandboxHoursPerMonth: 30, sandboxSessions: 1, uploadMaxMb: 50,
+      chatsPerWindow: 2000, chatsPerWeek: -1, windowHours: 5, sessionUsageX: 4, weeklyUsageX: 5.33, claudeUsageX: 10, fableSharePercent: 30, contextTokens: 128000, helpersPerChat: 3,
+      imagesPerPeriod: 100, imagesPeriod: "month", voiceRepliesPerDay: 150, voiceInputMinutesPerDay: 120, callMinutesPerPeriod: 150, callsPerDay: 10, callMaxMinutes: 10,
+      whatsappPerDay: 100, projectsMax: 25, sandboxHoursPerMonth: 30, sandboxSessions: 1, filesPerMessage: 12, uploadsPerWindow: 150, uploadMaxMb: 150,
       libraryStorageMb: 5120, devicesMax: 15, support: "Email",
     },
   },
@@ -143,10 +143,10 @@ export const FALLBACK_PLANS: FeedPlan[] = [
     key: "max",
     name: "Max",
     tagline: "For heavy daily work, long chats and coding",
-    priceInrMonthly: 1999,
-    priceInrYearly: 14999,
-    studentPriceInrMonthly: 1499,
-    studentPriceInrYearly: 10999,
+    priceInrMonthly: 2399,
+    priceInrYearly: 17699,
+    studentPriceInrMonthly: 1799,
+    studentPriceInrYearly: 12999,
     features: [
       "Unlimited chats",
       "Claude models: 5x the usage of Pro",
@@ -157,9 +157,9 @@ export const FALLBACK_PLANS: FeedPlan[] = [
       "Priority at busy times",
     ],
     limits: {
-      chatsPerWindow: -1, windowHours: 5, sessionUsageX: 4.67, weeklyUsageX: 9.33, claudeUsageX: 31.25, fableSharePercent: 60, contextTokens: 400000, helpersPerChat: 5,
-      imagesPerPeriod: 300, imagesPeriod: "month", voiceInputMinutesPerDay: 300, callMinutesPerPeriod: 400, callsPerDay: 30, callMaxMinutes: 15,
-      whatsappPerDay: 300, projectsMax: -1, sandboxHoursPerMonth: 100, sandboxSessions: 2, uploadMaxMb: 200,
+      chatsPerWindow: -1, chatsPerWeek: -1, windowHours: 5, sessionUsageX: 7, weeklyUsageX: 9.33, claudeUsageX: 50, fableSharePercent: 60, contextTokens: 400000, helpersPerChat: 5,
+      imagesPerPeriod: 300, imagesPeriod: "month", voiceRepliesPerDay: 500, voiceInputMinutesPerDay: 300, callMinutesPerPeriod: 400, callsPerDay: 30, callMaxMinutes: 15,
+      whatsappPerDay: 300, projectsMax: -1, sandboxHoursPerMonth: 100, sandboxSessions: 2, filesPerMessage: 15, uploadsPerWindow: 500, uploadMaxMb: 150,
       libraryStorageMb: 20480, devicesMax: 20, support: "Priority email",
     },
   },
@@ -312,7 +312,11 @@ function buildCompare(plans: FeedPlan[]): CompareGroup[] {
         row("Usage a week", (l) => cell(l.weeklyUsageX ?? undefined, timesLabel)),
         row("Claude models", (l) => cell(l.claudeUsageX ?? undefined, timesLabel)),
         row("Claude Fable", (l) => cell(l.fableSharePercent, (n) => `Up to ${n}% of Claude use`)),
-        row("Memory of a chat", (l) => cell(l.contextTokens, tokensLabel)),
+        // (owner, 2026-12-04: the page must say what a plan really gets. Every plan gives the AI the whole chat: the
+        // latest messages word for word and everything older as a summary it can look up. The plan's number is only
+        // the most text those latest messages may hold, so it is shown as that, not as "the chat's memory")
+        row("Memory of a chat", (l) => (isNum(l.contextTokens) ? "Whole chat, older messages as a summary" : "")),
+        row("Latest messages kept word for word", (l) => cell(l.contextTokens, (n) => `Up to ${tokensLabel(n)}`)),
         row("Helpers working at once", (l) => cell(l.helpersPerChat, num)),
       ],
     },
@@ -335,13 +339,13 @@ function buildCompare(plans: FeedPlan[]): CompareGroup[] {
         row("Tasks one call can start", (l) => cell(l.callTasksPerCall, num)),
         row("Tasks from calls running at once", (l) => cell(l.callTasksAtOnce, num)),
         row("Work time for one task from a call", (l) => cell(l.callTaskMaxMinutes, (n) => `${num(n)} minutes`)),
-        row("Scheduled messages a day", (l) => cell(l.whatsappPerDay, num)),
+        row("WhatsApp messages a day", (l) => cell(l.whatsappPerDay, num)), // (every WhatsApp message the AI sends counts, scheduled or sent at once)
       ],
     },
     {
       label: "Projects and code",
       rows: [
-        row("Projects", (l) => cell(l.projectsMax, num)),
+        row("Cloud projects", (l) => cell(l.projectsMax, num)), // (a project in a folder on the person's own computer is not counted on any plan)
         row("Cloud sandbox hours a month", (l) => cell(l.sandboxHoursPerMonth, num)),
         row("Cloud computers at once", (l) => cell(l.sandboxSessions, num)),
       ],
