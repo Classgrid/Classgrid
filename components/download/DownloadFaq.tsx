@@ -11,7 +11,7 @@ import { Reveal } from "@/components/sections/Reveal";
 const QUESTIONS = [
   {
     q: "Which systems does it run on?",
-    a: "Windows today. The macOS and Linux apps are coming soon. Until then, Classgrid works in your browser at chat.classgrid.in, and there is an Android app on Google Play.",
+    a: "Windows today. The macOS and Linux apps are coming soon. Until then, Classgrid works in your browser at chat.classgrid.in. The Android app is coming to Google Play soon.",
   },
   {
     q: "What do I get in one install?",
@@ -19,11 +19,11 @@ const QUESTIONS = [
   },
   {
     q: "Do I need a second login for Classgrid Code?",
-    a: "No. Classgrid Code signs in with the Classgrid app, so there is one login for both. You can open any project from the Classgrid app in it with one click.",
+    a: "No. Classgrid Code signs in with the Classgrid app, so there is one login for both. A project folder on your computer opens in Classgrid Code straight from the Classgrid app.",
   },
   {
     q: "Where are my chats kept?",
-    a: "Your chats in the desktop app stay on your computer. Mastero keeps a project in sync with GitHub.",
+    a: "Your chats are saved to your Classgrid account, and the desktop app also keeps a copy on your computer so you can read them offline. Mastero keeps a project in sync with GitHub.",
   },
   {
     q: "Does the app update itself?",

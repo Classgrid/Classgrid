@@ -60,7 +60,8 @@ export type FeedPlan = {
   startUrl?: string | null;
 };
 
-export type TopupInfo = { min: number; max: number; creditsPerInr: number | null; validityDays: number | null };
+// packs: the fixed amounts a person can buy (the app sells only these, ai-credits-topup.controller.js)
+export type TopupInfo = { min: number; max: number; packs: number[]; creditsPerInr: number | null; validityDays: number | null };
 
 export type Billing = "monthly" | "yearly";
 export type CompareValue = string | boolean;
@@ -373,7 +374,7 @@ function buildFaqs(plans: FeedPlan[], topup: TopupInfo | null): Faq[] {
   const list = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
   const faqs: Faq[] = [];
   if (free?.features?.length) {
-    faqs.push({ question: "What do I get for free?", answer: `Every account gets: ${list(free.features.map((f) => f.charAt(0).toLowerCase() + f.slice(1)))}. No card is needed.` });
+    faqs.push({ question: "What do I get for free?", answer: `Every account gets: ${list(free.features.map((f) => (/^[A-Z][a-z]/.test(f) && !/^(Claude|Grids|Gemini|WhatsApp|Classgrid|Library|Schedule|Calls)/.test(f) ? f.charAt(0).toLowerCase() + f.slice(1) : f)))}. No card is needed.` });
   }
   faqs.push({
     question: "What happens when I reach a limit?",
@@ -394,10 +395,10 @@ function buildFaqs(plans: FeedPlan[], topup: TopupInfo | null): Faq[] {
   if (topup) {
     faqs.push({
       question: "Can I top up?",
-      answer: `Yes, on the Pro and Max plans (the Free plan has no top-ups). Top up any amount from ${inr(topup.min)} to ${inr(topup.max)} from Settings > Billing on chat.classgrid.in${topup.validityDays ? `; top-ups last ${topup.validityDays} days` : ""}.`,
+      answer: `Yes, on the Pro and Max plans (the Free plan has no top-ups). Choose a pack of ${list(topup.packs.map(inr)).replace(/ and ([^ ]+)$/, " or $1")} from Settings > Billing on chat.classgrid.in${topup.validityDays ? `; top-ups last ${topup.validityDays} days` : ""}.`,
     });
   }
-  faqs.push({ question: "Can I change or cancel my plan?", answer: "Yes. Move up, move down or cancel from your account. A cancelled plan stays active until the end of the period you paid for." });
+  faqs.push({ question: "Can I change or cancel my plan?", answer: "Plans are paid once for a month or a year and don’t renew by themselves, so there is nothing to cancel: your plan ends when the period you paid for ends. To move up, buy the bigger plan and it starts at once." });
   faqs.push({ question: "Do the prices include GST?", answer: "Yes. Every price on this page includes GST." });
   if (enterprise) {
     faqs.push({
@@ -434,11 +435,12 @@ function normalizeLimits(l: unknown): FeedLimits {
 }
 
 export function topupFromFeed(raw: unknown): TopupInfo | null {
-  const r = (raw ?? {}) as { topupMinInr?: unknown; topupMaxInr?: unknown; creditsPerInr?: unknown; creditValidityDays?: unknown };
+  const r = (raw ?? {}) as { topupMinInr?: unknown; topupMaxInr?: unknown; topupPacksInr?: unknown; creditsPerInr?: unknown; creditValidityDays?: unknown };
   if (!isNum(r.topupMinInr) || !isNum(r.topupMaxInr) || r.topupMinInr <= 0 || r.topupMaxInr < r.topupMinInr) return null;
   return {
     min: r.topupMinInr,
     max: r.topupMaxInr,
+    packs: Array.isArray(r.topupPacksInr) && r.topupPacksInr.every(isNum) && r.topupPacksInr.length ? (r.topupPacksInr as number[]) : [r.topupMinInr, r.topupMaxInr].filter((n, i, a) => a.indexOf(n) === i),
     creditsPerInr: isNum(r.creditsPerInr) && r.creditsPerInr > 0 ? r.creditsPerInr : null,
     validityDays: isNum(r.creditValidityDays) && r.creditValidityDays > 0 ? r.creditValidityDays : null,
   };

@@ -11,7 +11,7 @@ const FAQS: { question: string; answer: ReactNode }[] = [
   {
     question: "What is Classgrid AI?",
     answer:
-      "An AI agent at chat.classgrid.in. It can chat, search the web, read your files, run Python, make charts and documents, and send scheduled messages on WhatsApp.",
+      "One AI agent that does the work for you, at chat.classgrid.in, in the Windows desktop app and in your code editor. It can chat, search the web, read your files, run code, make charts, documents and pictures, work in your connected apps, send scheduled WhatsApp messages and answer your WhatsApp calls.",
   },
   {
     question: "Who can use Classgrid AI?",
@@ -21,22 +21,22 @@ const FAQS: { question: string; answer: ReactNode }[] = [
   {
     question: "Why do you ask for my WhatsApp number?",
     answer:
-      "To keep every account real, with one number per account, and so the agent can send you reminders and scheduled messages. It's verified with a one-time code.",
+      "It's optional. A verified number lets the agent send you reminders, scheduled messages and task results on WhatsApp, and lets you call it. It's verified with a one-time code, one number per account.",
   },
   {
     question: "How does pricing work?",
     answer:
-      "There are three plans: Free, Pro and Max. Free costs nothing. Pro and Max have higher limits, Claude models, more images and storage. See classgrid.in/pricing for prices and limits.",
+      "There are three plans: Free, Pro and Max. Free costs nothing. Pro and Max have higher limits, more Claude use, more pictures and storage, and Gemini 3.1 Pro. See classgrid.in/pricing for prices and limits.",
   },
   {
     question: "Which AI models can I use?",
     answer:
-      "Auto picks a model for each message, or you can choose from 19 models, including Claude Haiku, Sonnet, Opus and Fable, DeepSeek V4, and open models like Kimi, GLM, Qwen and Llama. Claude models are on Pro and Max.",
+      "Auto picks a model for each message, or you can choose one yourself: Claude Haiku, Sonnet, Opus and Fable, Gemini, DeepSeek, and open models like GLM, Qwen, Llama, Gemma and GPT-OSS. Claude is on every plan, Free included; Pro and Max give more Claude use and add Gemini 3.1 Pro.",
   },
   {
     question: "Which apps can it connect to?",
     answer:
-      "20+ apps, including Gmail, Google Drive, Google Calendar, Notion, Slack, GitHub, Microsoft Outlook, Teams and Zoom. Connect them from Plugins in the app.",
+      "Gmail, Google Drive, Google Calendar, Notion, Slack, GitHub, Microsoft Outlook, Teams, Zoom and more. Connect them from Plugins in the app.",
   },
   {
     question: "What files can it read?",
