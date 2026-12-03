@@ -5,13 +5,17 @@
 // timer: more scroll is more movement, and scrolling back up plays it backwards.
 //
 // The window is drawn from the app's own code (the platform repo's client/src: AskAiPanel.tsx, the stepper,
-// StudioModePage.tsx, StudioFilesView.tsx, StudioTerminalView.tsx, StudioLocalBrowserView.tsx, global.css), so
-// its rows, words, colours and sizes are the app's. The story it plays:
+// StudioModePage.tsx, StudioFilesView.tsx, StudioTerminalView.tsx, StudioLocalBrowserView.tsx, AgentSidebar.tsx,
+// AppSidebar.tsx, StudioChatCrumb.tsx, global.css and chat-dark.css), so its rows, words, colours and sizes are the
+// app's: the 40px title bar, the icon strip on the far left under it (the desktop app has it since 2026-12-03), the
+// 288px sidebar (the home page's StudioSidebar, with the desktop app's back and forward arrows), the chat and the
+// workspace. The story it plays:
 //
-//   open       the chat is already open with a question and its PDF in it; the sidebar opens from icons
+//   open       the chat is already open with a question and its PDF in it; the sidebar opens beside the icon strip
 //   chat       reply 1: Classgrid AI reads the PDF and explains it (the chat only)
 //   build      a second message; reply 2 makes the files, then shows the change as Before and After code
-//   files      only now the workspace slides in, on the Files tab
+//   files      only now the workspace slides in, on the Files tab (where the chat would be left narrower than 340px,
+//              the sidebar gives way to it, as the app's does: StudioModePage.tsx, CHAT_SMALLEST)
 //   test       a third message; reply 3 runs the tests in the terminal ...
 //   done       ... and opens the page in the browser
 //
@@ -26,27 +30,20 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
-  Bell,
-  Calendar,
   Camera,
   Check,
   ChevronDown,
   ChevronRight,
-  ChevronsUpDown,
   ClipboardList,
-  CodeXml,
   Copy,
   CornerDownRight,
   ExternalLink,
   FileText,
   Folder,
   FolderOpen,
-  FolderPlus,
   GitBranch,
   Globe,
   History,
-  Library,
-  ListFilter,
   ListTree,
   Maximize2,
   Minus,
@@ -55,24 +52,21 @@ import {
   PanelRight,
   PanelRightClose,
   PanelRightOpen,
-  Phone,
   Plus,
   RotateCw,
   Search,
-  Shield,
   Square,
-  SquarePen,
   Terminal,
   ThumbsDown,
   ThumbsUp,
-  Users,
   Video,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FileBadge } from "@/components/sections/studio-preview/FileBadge";
-import { ClassgridLogoIcon } from "@/components/sections/studio-preview/ClassgridLogoIcon";
+import { StudioIconStrip } from "@/components/sections/studio-preview/StudioIconStrip";
 import { StudioMessageBox } from "@/components/sections/studio-preview/StudioMessageBox";
+import { StudioSidebar, type SideFolder } from "@/components/sections/studio-preview/StudioSidebar";
 
 // The navbar stays at the top of the page (h-16); the window is held just under it
 const NAV_HEIGHT = 64;
@@ -80,8 +74,11 @@ const NAV_HEIGHT = 64;
 const PLAYS = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 // Hidden until the timeline shows it. Where no timeline runs, it is simply there.
 const HID = "lg:motion-safe:invisible lg:motion-safe:opacity-0";
-// The sidebar's words: hidden while it is icons, and shown too when the visitor opens the sidebar by hand
-const SIDE_HID = `${HID} group-data-[byhand=open]/aside:!visible group-data-[byhand=open]/aside:!opacity-100`;
+// The sidebar's width, the icon strip's, and the narrowest the chat may get beside the workspace before the sidebar
+// gives way (the app's CHAT_SMALLEST, StudioModePage.tsx)
+const SIDEBAR_W = 288;
+const STRIP_W = 52;
+const CHAT_SMALLEST = 340;
 
 // Classgrid Studio on the web; "?q=...&send=1" sends the message there
 const STUDIO_URL = "https://chat.classgrid.in/c/studio";
@@ -89,8 +86,8 @@ const STUDIO_URL = "https://chat.classgrid.in/c/studio";
 // The app's own colours (global.css): muted text, lines, and the font of code
 const MUTED = "text-[#6b7280] dark:text-[#ededed]";
 const LINE = "border-[#e8e8ea] dark:border-white/[0.08]";
-// The sidebar's dates and small text, lighter than the rows (the desktop app since 1.0.74)
-const SIDE_SMALL = "text-[#8a8a84] dark:text-[#8c8c8c]";
+// The sidebar's times, lighter than the rows (chat-dark.css section 7)
+const SIDE_SMALL = "text-[#8a8a84] dark:text-[#afafaf]";
 const MONO = "font-[ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]";
 const SHIMMER =
   "animate-[shimmer_2.5s_linear_infinite] bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,#404040,35%,#fff,50%,#404040,75%,#404040)]";
@@ -103,22 +100,35 @@ const CHAT_TITLE = "Build a waitlist page";
 const PDF_NAME = "waitlist-brief.pdf";
 const QUESTIONS = ["What does this brief ask for?", "Build it.", "Run the tests and open the page."];
 
-// The desktop app's own rows, in its order (the platform repo's client AgentSidebar.tsx): Grids, Requests and Audit
-// Logs come after Project (owner, 2026-12-03, with a picture of the app's sidebar next to this one: "fix this too")
-const NAV = [
-  { label: "New Chat", Icon: SquarePen },
-  { label: "Schedule", Icon: Calendar },
-  { label: "Library", Icon: Library },
-  { label: "Calls", Icon: Phone },
-  { label: "Project", Icon: CodeXml },
-  { label: "Grids", Icon: ClassgridLogoIcon },
-  { label: "Requests", Icon: Users },
-  { label: "Audit Logs", Icon: Shield },
-];
-
 const OLD_CHATS = [
   { title: "Add dark mode to settings", time: "3h" },
   { title: "Make image uploads faster", time: "1d" },
+];
+
+// The open chat's place in the sidebar, where its time is: small dots while Classgrid AI answers, its time when done
+const RowTrail = () => (
+  <span className="relative -mr-6 flex h-4 w-6 shrink-0 items-center justify-end">
+    <span data-d="row-dots" className="invisible absolute right-0 flex items-center gap-0.5 opacity-0">
+      {[0, 1, 2].map((d) => (
+        <span key={d} className="h-1 w-1 animate-pulse rounded-full bg-current" style={{ animationDelay: `${d * 0.2}s` }} />
+      ))}
+    </span>
+    <span data-d="row-time" className={cn("text-xs font-normal", SIDE_SMALL)}>
+      1m
+    </span>
+  </span>
+);
+
+// The sidebar's projects: the open chat's project, open, and another one
+const PROJECTS: SideFolder[] = [
+  {
+    name: PROJECT,
+    open: true,
+    current: true,
+    chats: [{ title: CHAT_TITLE, active: true, trail: <RowTrail /> }, ...OLD_CHATS],
+    more: 1,
+  },
+  { name: "mobile-app", open: false, chats: [{ title: "Push notifications", time: "2d" }] },
 ];
 
 // The steps, in the app's own words (stepTitles.ts, ProjectToolSteps.tsx, describeStep.ts). `kind` picks the
@@ -503,8 +513,6 @@ export function StudioMotionDemo() {
   // The sidebar and the workspace, when the visitor opened or closed them by hand (it wins over the timeline)
   const [sideMine, setSideMine] = useState<"open" | "closed" | null>(null);
   const [paneMine, setPaneMine] = useState<"open" | "closed" | null>(null);
-  // The project's folder in the sidebar, open or closed
-  const [folderOpen, setFolderOpen] = useState(true);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -606,10 +614,18 @@ export function StudioMotionDemo() {
         tl.to([tabBacks[from], tabCloses[from]], { autoAlpha: 0, duration: 0.3 }, when).to([tabBacks[to], tabCloses[to]], { autoAlpha: 1, duration: 0.3 }, when);
       };
 
-      // The chat is already open, with the first question and its PDF in it. First the sidebar opens.
+      // Is there room for the chat beside the sidebar and the workspace (40% of the window)? If not, the sidebar
+      // gives way when the workspace opens, as in the app (worked out again when the page is resized)
+      const roomForSidebar = () => {
+        const w = root.offsetWidth;
+        return w - STRIP_W - SIDEBAR_W - 0.4 * w >= CHAT_SMALLEST;
+      };
+
+      // The chat is already open, with the first question and its PDF in it. First the sidebar opens beside the
+      // strip, and the top bar's sidebar button goes (it shows only while the sidebar is closed)
       tl.addLabel("open")
-        .to(one("aside"), { width: 256 }, 0.1)
-        .to(all("aside-reveal"), { autoAlpha: 1, duration: 1.5, stagger: 0.05 }, 0.7)
+        .to(one("aside"), { width: SIDEBAR_W }, 0.1)
+        .to(one("bar-side"), { width: 0, autoAlpha: 0, duration: 0.8 }, 0.1)
         .addLabel("chat", 2.4);
 
       // 1. It reads the PDF and explains it
@@ -639,6 +655,8 @@ export function StudioMotionDemo() {
       // 3. Only now the workspace opens, on the Files tab, and the top bar's own buttons go
       tl.addLabel("files", "build+=7.4")
         .to(one("pane"), { width: "40%", duration: 1.8 }, "files")
+        .to(one("aside"), { width: () => (roomForSidebar() ? SIDEBAR_W : 0), duration: 1.8 }, "files")
+        .to(one("bar-side"), { width: () => (roomForSidebar() ? 0 : 36), autoAlpha: () => (roomForSidebar() ? 0 : 1), duration: 0.8 }, "files+=1")
         .to(one("bar-buttons"), { autoAlpha: 0, duration: 0.4 }, "files")
         .to(one("q-dots"), { autoAlpha: 0, duration: 0.4 }, "files")
         .fromTo(all("code-line"), { autoAlpha: 0, x: -6 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "none", stagger: 1.4 / CODE.length }, "files+=0.8")
@@ -725,7 +743,7 @@ export function StudioMotionDemo() {
 
   return (
     <GoTo.Provider value={goTo}>
-    <section className="border-b border-border [&_a]:cursor-pointer [&_button]:cursor-pointer" aria-label="Classgrid Studio at work">
+    <section className="border-b border-border [&_a]:cursor-pointer [&_button]:cursor-pointer" aria-label="Classgrid at work">
       {/* The track: the page scrolls twelve screens through it, so each moment has time to be seen, while the
           window stays held */}
       <div ref={trackRef} className="relative lg:motion-safe:h-[calc(1300svh-4rem)]">
@@ -736,8 +754,9 @@ export function StudioMotionDemo() {
           <div ref={rootRef} className="mx-auto w-full max-w-[1200px] lg:motion-safe:h-full lg:motion-safe:max-h-[720px]">
             {/* The window: the app's own colours in light and in dark, and the device's own font as in the app */}
             <div className="flex w-full flex-col overflow-hidden rounded-xl border border-[#e8e8ea] bg-[#efefea] text-left font-[system-ui,-apple-system,Segoe_UI,Roboto,sans-serif] text-sm text-black shadow-2xl lg:motion-reduce:h-[660px] lg:motion-safe:h-full dark:border-white/[0.08] dark:bg-[#181818] dark:text-white">
-              {/* Title bar: 40px, the sidebar's colour, the menus, and Windows' own buttons */}
-              <div className="flex h-10 shrink-0 items-center bg-[#efefea] pl-3 dark:bg-[#181818]" aria-hidden>
+              {/* Title bar: 40px, the sidebar's colour, the menus, and Windows' own buttons, with a line under it
+                  (client global.css, #cg-titlebar) */}
+              <div className={cn("flex h-10 shrink-0 items-center border-b bg-[#efefea] pl-3 dark:bg-[#181818]", LINE)} aria-hidden>
                 <img src="/logo.png" alt="" className="h-4 w-4 shrink-0 object-contain" />
                 <div className="ml-3 flex items-center gap-2.5 text-[13px]">
                   {["File", "Edit", "View", "Help"].map((m) => (
@@ -760,124 +779,51 @@ export function StudioMotionDemo() {
               </div>
 
               <div className="relative flex min-h-0 flex-1">
-                {/* Sidebar: icons only at first, then open at 256px. Its content is laid out at the full width,
-                    so opening only uncovers it. */}
+                {/* The icon strip on the far left, under the title bar (from 768px up, as in the app) */}
+                <StudioIconStrip className="hidden md:flex" />
+                {/* Sidebar: closed at first (a closed sidebar is fully closed beside the strip), then open at 288px.
+                    Its content is laid out at the full width, so opening only uncovers it. Where no timeline runs it
+                    is open, unless the window is too narrow for it beside the workspace (as the app does) */}
                 <aside
                   data-d="aside"
                   data-byhand={sideMine ?? undefined}
                   className={cn(
-                    "group/aside hidden shrink-0 overflow-hidden bg-[#efefea] text-[#111827] lg:block lg:motion-reduce:w-[256px] lg:motion-safe:w-[72px] dark:bg-[#181818] dark:text-[#b4b4b4]",
+                    "hidden shrink-0 overflow-hidden lg:block lg:motion-reduce:w-0 lg:motion-safe:w-0 xl:motion-reduce:w-[288px]",
                     sideMine && "transition-[width] duration-300",
-                    sideMine === "open" && "!w-[256px]",
+                    sideMine === "open" && "!w-[288px]",
                     sideMine === "closed" && "!w-0",
                   )}
                 >
-                  <div className="flex h-full w-[256px] flex-col">
-                    {/* Only the name, with no logo in front of it */}
-                    <div className="flex h-14 shrink-0 items-center px-4">
-                      <span data-d="aside-reveal" className={cn("min-w-0 flex-1 pl-2 text-2xl font-semibold leading-none tracking-tight text-black dark:text-white", SIDE_HID)}>
-                        Classgrid
-                      </span>
-                      {/* Back, forward (nothing to go forward to yet), search and collapse: the same four as on the home page preview */}
-                      <span data-d="aside-reveal" className={cn("flex shrink-0 items-center gap-0.5", MUTED, SIDE_HID)}>
-                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
-                          <ArrowLeft className="size-4" />
-                        </span>
-                        <span className="flex size-6 items-center justify-center opacity-40">
-                          <ArrowRight className="size-4" />
-                        </span>
-                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
-                          <Search className="size-4" />
-                        </span>
-                        <span className="flex size-6 cursor-pointer items-center justify-center rounded-md hover:bg-[#eaeaea] dark:hover:bg-[#262626]">
-                          <ChevronsUpDown className="size-4" />
-                        </span>
-                      </span>
-                    </div>
-                    <div className={cn("mx-2 mb-3 shrink-0 border-b pb-3", LINE)}>
-                      {NAV.map(({ label, Icon }) => (
-                        <div key={label} className="flex h-8 cursor-pointer items-center rounded-sm pl-[18px] transition-colors text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white">
-                          <Icon className="size-4 shrink-0" />
-                          <span data-d="aside-reveal" className={cn("ml-3 truncate text-sm font-medium", SIDE_HID)}>
-                            {label}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="min-h-0 flex-1 overflow-hidden px-2">
-                      <div data-d="aside-reveal" className={cn("flex items-center px-2 py-1.5 text-xs font-medium", SIDE_SMALL, SIDE_HID)}>
-                        <span className="flex-1">Projects</span>
-                        <ListFilter className="h-3.5 w-3.5" />
-                        <FolderPlus className="ml-2 h-3.5 w-3.5" />
-                      </div>
-                      <div
-                        data-d="aside-reveal"
-                        onClick={() => setFolderOpen((v) => !v)}
-                        className={cn("group/folder flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}
-                      >
-                        <Folder className="h-4 w-4 shrink-0" />
-                        <span className="min-w-0 flex-1 truncate">{PROJECT}</span>
-                        <Plus className={cn("h-3.5 w-3.5 opacity-0 transition-opacity group-hover/folder:opacity-100", MUTED)} />
-                        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform duration-200", MUTED, !folderOpen && "-rotate-90")} />
-                      </div>
-                      <div className={cn("pl-4", !folderOpen && "hidden")}>
-                        {/* The open chat: small dots while Classgrid AI answers, its time when it is done */}
-                        <div data-d="aside-reveal" className={cn("flex h-8 items-center gap-2 rounded-md bg-[#e3e3dd] px-2 text-sm font-semibold text-black dark:bg-[#262626] dark:text-white", SIDE_HID)}>
-                          <span className="min-w-0 flex-1 truncate">{CHAT_TITLE}</span>
-                          <span className="relative flex h-4 w-6 shrink-0 items-center justify-end">
-                            <span data-d="row-dots" className="invisible absolute right-0 flex items-center gap-0.5 opacity-0">
-                              {[0, 1, 2].map((d) => (
-                                <span key={d} className="h-1 w-1 animate-pulse rounded-full bg-current" style={{ animationDelay: `${d * 0.2}s` }} />
-                              ))}
-                            </span>
-                            <span data-d="row-time" className={cn("text-xs font-normal", SIDE_SMALL)}>
-                              1m
-                            </span>
-                          </span>
-                        </div>
-                        {OLD_CHATS.map((c) => (
-                          <div key={c.title} data-d="aside-reveal" className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white", SIDE_HID)}>
-                            <span className="min-w-0 flex-1 truncate">{c.title}</span>
-                            <span className={cn("shrink-0 text-xs", SIDE_SMALL)}>{c.time}</span>
-                          </div>
-                        ))}
-                        <div data-d="aside-reveal" className={cn("cursor-pointer rounded-md px-2 py-1.5 text-xs font-medium hover:bg-[#e3e3dd] dark:hover:bg-[#262626]", SIDE_SMALL, SIDE_HID)}>
-                          Show 1 more
-                        </div>
-                      </div>
-                      <div data-d="aside-reveal" className={cn("mt-1 flex h-8 cursor-pointer items-center gap-2.5 rounded-md px-2 text-sm text-black/[0.62] hover:bg-[#e3e3dd] hover:text-black dark:text-white/60 dark:hover:bg-[#262626] dark:hover:text-white", SIDE_HID)}>
-                        <Folder className="h-4 w-4 shrink-0" />
-                        <span className="min-w-0 flex-1 truncate">mobile-app</span>
-                        <ChevronRight className="h-3.5 w-3.5" />
-                      </div>
-                    </div>
-
-                    {/* The account: the Classgrid logo, the name "Classgrid", and the bell */}
-                    <div className={cn("flex shrink-0 items-center gap-2.5 border-t p-3 pl-5", LINE)}>
-                      <img src="/logo.png" alt="" className="h-8 w-8 shrink-0 object-contain" />
-                      <span data-d="aside-reveal" className={cn("min-w-0 flex-1 truncate text-sm font-medium", SIDE_HID)}>
-                        Classgrid
-                      </span>
-                      <span data-d="aside-reveal" className={cn("flex h-8 w-8 items-center justify-center rounded-full hover:bg-[#eaeaea] dark:hover:bg-[#262626]", SIDE_HID)}>
-                        <Bell className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </div>
+                  <StudioSidebar look="desktop" pinned={[]} mastero={[]} projects={PROJECTS} onHide={() => setSideMine("closed")} className="h-full" />
                 </aside>
 
                 {/* Chat column */}
                 <div data-d="column" className="relative flex min-w-0 flex-1 flex-col">
                   <div className="relative flex h-12 shrink-0 items-center gap-1 px-3">
-                    <button type="button" onClick={toggleSide} aria-label="Show or hide the sidebar" className={cn(ICON_BTN, MUTED)}>
-                      <PanelLeft className="h-4 w-4" />
-                    </button>
-                    <span className={cn("shrink-0 text-sm", MUTED)}>{PROJECT}</span>
-                    <span className="shrink-0 text-[#6b7280]/60 dark:text-[#ededed]/60">/</span>
-                    <span className="min-w-0 truncate text-sm">{CHAT_TITLE}</span>
-                    <ChevronDown className={cn("size-3.5 shrink-0", MUTED)} />
+                    {/* The sidebar button: only while the sidebar is closed (a 36px square, 8px corners, 18px icon) */}
+                    <span
+                      data-d="bar-side"
+                      className={cn(
+                        "flex w-9 shrink-0 overflow-hidden xl:motion-reduce:hidden",
+                        sideMine === "closed" && "!visible !flex !w-9 !opacity-100",
+                        sideMine === "open" && "!invisible !w-0 !opacity-0",
+                      )}
+                    >
+                      <button type="button" onClick={() => setSideMine("open")} aria-label="Show the sidebar" title="Show sidebar" className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors hover:bg-[#e3e3dd] dark:hover:bg-[#262626]", MUTED)}>
+                        <PanelLeft className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                      </button>
+                    </span>
+                    {/* "project / chat" (client StudioChatCrumb.tsx) */}
+                    <div className="flex min-w-0 items-center gap-0.5">
+                      <span className={cn("max-w-[12rem] shrink-0 cursor-pointer truncate rounded-md px-1.5 py-0.5 text-[13.5px] transition-colors hover:bg-black/[0.05] hover:text-black dark:hover:bg-white/[0.06] dark:hover:text-white", MUTED)}>{PROJECT}</span>
+                      <span className="shrink-0 text-[#6b7280]/60 dark:text-[#ededed]/60">/</span>
+                      <span className="inline-flex min-w-0 cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-[13.5px] transition-colors hover:bg-black/[0.05] dark:hover:bg-white/[0.06]">
+                        <span className="truncate">{CHAT_TITLE}</span>
+                        <ChevronDown className={cn("size-3.5 shrink-0", MUTED)} />
+                      </span>
+                    </div>
                     {/* The menu, Open and Overview show only while the workspace is hidden */}
-                    <div data-d="bar-buttons" className={cn("ml-auto flex shrink-0 items-center gap-0.5 lg:motion-reduce:hidden", MUTED, paneMine === "open" && "!invisible")}>
+                    <div data-d="bar-buttons" className={cn("ml-auto flex shrink-0 items-center gap-1 lg:motion-reduce:hidden", MUTED, paneMine === "open" && "!invisible")}>
                       <span className={ICON_BTN}>
                         <MoreVertical className="h-4 w-4" />
                       </span>
@@ -896,7 +842,7 @@ export function StudioMotionDemo() {
 
                   {/* The chat is a rounded card on the grey with a small gap around it; the top bar above sits on the grey
                       (the desktop app since 1.0.74) */}
-                  <div className="relative mx-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-[#fbfbf8] dark:border-white/[0.06] dark:bg-[#121212]">
+                  <div className="relative mb-2 mr-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-black/[0.07] bg-[#fbfbf8] dark:border-white/[0.06] dark:bg-[#121212]">
                   {/* One small dot per question at the left edge, the current one darker (only while the chat is wide) */}
                   <div data-d="q-dots" className="absolute left-2 top-1/2 hidden -translate-y-1/2 flex-col gap-2 lg:motion-safe:flex" aria-hidden>
                     <span data-d="q-dot" className="h-[5px] w-[5px] rounded-full bg-black opacity-[0.85] dark:bg-white" />
@@ -905,7 +851,7 @@ export function StudioMotionDemo() {
 
                   {/* Thread: the timeline scrolls it, not the visitor */}
                   <div data-d="thread" className="min-h-0 flex-1 [scrollbar-width:none] lg:motion-reduce:overflow-y-auto lg:motion-safe:overflow-hidden">
-                    <div className="mx-auto flex w-full max-w-[52rem] flex-col px-4 py-4 text-[16px] leading-[24px] sm:px-8">
+                    <div className="mx-auto flex w-full max-w-[48rem] flex-col px-4 py-4 text-[16px] leading-[24px]">
                       <p className={cn("my-6 text-center text-[11px] font-semibold", MUTED)}>Sat, Nov 28, 4:10 PM</p>
 
                       {/* 1. The PDF is read and explained */}
@@ -968,19 +914,22 @@ export function StudioMotionDemo() {
                     </div>
                   </div>
 
-                  {/* Message box, as in an open chat: the app's box since 2026-12-03 (StudioMessageBox.tsx, shared with the
-                      home page preview), with no strip under it and the AI Hub button in its row. The visitor can write
-                      here; sending opens Classgrid Studio and sends the message there. */}
-                  <div className="mx-auto w-full max-w-[52rem] shrink-0 px-4 pb-10 sm:px-8">
+                  {/* Message box, as in an open chat (StudioMessageBox.tsx, shared with the home page preview), with no
+                      strip under it and the AI Hub button in its row. Its place is the app's (AskAiPanel.tsx, the
+                      wrapper of panelInput): 52rem at most around it, the box 768px at most and 24px above the card's
+                      foot. The visitor can write here; sending opens the chat at chat.classgrid.in and sends it there. */}
+                  <div className="mx-auto w-full max-w-4xl shrink-0 px-3 pb-3 pt-2 sm:px-4 sm:pb-6 sm:pt-0 md:px-8">
+                    <div className="mx-auto w-full max-w-[52rem]">
                     <StudioMessageBox
+                      className="mx-auto max-w-[768px]"
                       look="desktop"
                       value={mine}
                       onChange={setMine}
                       onSubmit={sendToStudio}
-                      ariaLabel="Message Classgrid Studio"
+                      ariaLabel="Message Classgrid"
                       placeholder="Ask a question..."
-                      sendLabel="Send to Classgrid Studio"
-                      model={{ name: "DeepSeek V4.1 Flash", logo: "/download/deepseek.svg", logoClassName: "h-3.5 w-3.5 scale-[1.7]", level: "Normal" }}
+                      sendLabel="Send to Classgrid"
+                      model={{ name: "DeepSeek V4.1 Flash", logo: "/download/deepseek.svg", logoClassName: "scale-[1.7]", level: "Medium" }}
                       plusHook="clip"
                       sendContent={
                         <>
@@ -994,6 +943,7 @@ export function StudioMotionDemo() {
                         </>
                       }
                     />
+                    </div>
                   </div>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 ---
 title: Web Research
 slug: web-research
-category: agent-mode
+category: agent-guide
 order: 2
 description: Search the web for current information, get answers with numbered [n] citations, and have the agent read any link.
 ---
@@ -10,7 +10,7 @@ Classgrid AI can search the web for current news and facts and read any page you
 
 ## How web search works
 
-Web search is always available in Studio. You do not need to switch anything on: if your question needs fresh information, the agent searches by itself.
+Web search is always available in every chat. You do not need to switch anything on: if your question needs fresh information, the agent searches by itself.
 
 1. You ask a question, for example "What changed in India's income tax rules this year?"
 2. The agent searches the web and opens the most useful pages.

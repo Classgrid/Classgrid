@@ -1,12 +1,12 @@
 ---
-title: Studio Tabs
+title: Side Pane Tabs
 slug: studio-tabs
-category: studio-mode
+category: studio-guide
 order: 2
-description: The six tabs in the Studio pane: Browser, Review, Files, Terminal, Project and Screenshots, and how to drag a file into the chat.
+description: The six tabs in the side pane beside the chat: Browser, Review, Files, Terminal, Project and Screenshots, and how to drag a file into the chat.
 ---
 
-The pane on the right of Studio Mode has six tabs. Each one shows a different part of the agent's work.
+The side pane on the right of a chat has six tabs. Each one shows a different part of the agent's work.
 
 | Tab | What it shows |
 |---|---|
@@ -26,7 +26,7 @@ The pane on the right of Studio Mode has six tabs. Each one shows a different pa
 
 ## Browser
 
-A real browser running for you in the cloud. You can watch the agent use it, and click, scroll and type in it yourself. Full details: [The live browser](/docs/studio-live-browser).
+A real browser: the built-in browser on your computer in the desktop app, or a browser running for you in the cloud at chat.classgrid.in. You can watch the agent use it, and click, scroll and type in it yourself. Full details: [The live browser](/docs/studio-live-browser).
 
 ## Review
 
@@ -84,7 +84,7 @@ The terminal is read-only: you can't type commands. Ask the agent instead. When 
 
 ## Project
 
-A summary of the open project. Projects are shared with Project, which is inside Studio.
+A summary of the open project. Projects are shared with Project, the code editor you open from the icon strip on the far left.
 
 | Card | What it shows |
 |---|---|
@@ -122,6 +122,6 @@ The Terminal tab shows the agent's commands only. Ask the agent to run a command
 <details>
 <summary>The Files tab says "No project picked".</summary>
 
-Start a new chat and pick a project above the chat box. See [Studio Mode](/docs/studio-mode).
+Start a new chat and pick a project above the chat box. See [The side pane](/docs/studio-guide).
 
 </details>

@@ -1,16 +1,18 @@
 ---
 title: How do I connect GitHub and install the Classgrid app?
 slug: connect-github-and-install-the-app
-category: project-mode
+category: project-guide
 order: 2
 summary: Connect your GitHub account, install the Classgrid GitHub app on your repos, and link a repo to a project.
 ---
 
-Project, inside Studio, works on top of GitHub. You connect your GitHub account once, then install the Classgrid GitHub app on the repos you want to work on.
+Project works on top of GitHub. You connect your GitHub account once, then install the Classgrid GitHub app on the repos you want to work on.
+
+![Installing the Classgrid app on GitHub for Project](https://cdn.sanity.io/images/a4wk6kp5/production/6db6b10664348be8f8cdeaf00a698e1268d8e0ac-1600x1000.png)
 
 ## Step 1: Connect GitHub
 
-1. Go to Studio and click **Project** in the left sidebar.
+1. Click **Project** in the icon strip on the far left.
 2. You're asked to connect GitHub. Click **Connect GitHub**.
 3. Sign in to GitHub and allow access.
 4. You come back to the **Projects** page, which shows your GitHub picture, name and email.

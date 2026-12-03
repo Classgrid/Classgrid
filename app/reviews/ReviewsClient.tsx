@@ -14,7 +14,19 @@ const MotionDiv = motion.div as any;
 // Classgrid AI features a review can be about (old reviews with other values show no tag)
 const FEATURE_NAMES = ["Overall", "Agent Mode", "Project Mode", "WhatsApp", "Connected Apps", "Schedules", "Files & Reports", "Research", "AI Models"];
 // Labels shown for stored values that use old names (the stored value stays the same so old reviews keep their tag)
-const FEATURE_LABELS: Record<string, string> = { "Agent Mode": "AI Agent", "Project Mode": "Studio & Project" };
+const FEATURE_LABELS: Record<string, string> = { "Agent Mode": "AI Agent", "Project Mode": "Project & Code" };
+// The choices of the review form: the stored value and the words shown (also in the box after a choice)
+const FEATURE_SELECT_ITEMS = [
+  { value: "Overall", label: "Overall Experience" },
+  { value: "Agent Mode", label: "AI Agent" },
+  { value: "Project Mode", label: "Project & Code" },
+  { value: "WhatsApp", label: "WhatsApp & Calls" },
+  { value: "Connected Apps", label: "Connected Apps" },
+  { value: "Schedules", label: "Schedules & Background Tasks" },
+  { value: "Files & Reports", label: "Files & Reports" },
+  { value: "Research", label: "Web Research" },
+  { value: "AI Models", label: "AI Models" },
+];
 
 // Define the Review Type
 type Review = {
@@ -237,6 +249,7 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: Revi
                   <Select
                     value={formData.moduleName}
                     onValueChange={(val) => setFormData({ ...formData, moduleName: val })}
+                    items={FEATURE_SELECT_ITEMS}
                   >
                     <SelectTrigger
                       className={`!h-12 w-full rounded-md border border-border bg-background px-4 text-[15px] font-normal shadow-none ${!formData.moduleName ? "text-muted-foreground" : "text-foreground"}`}
@@ -244,15 +257,9 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: Revi
                       <SelectValue placeholder="Choose a feature" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Overall">Overall Experience</SelectItem>
-                      <SelectItem value="Agent Mode">AI Agent</SelectItem>
-                      <SelectItem value="Project Mode">Studio &amp; Project</SelectItem>
-                      <SelectItem value="WhatsApp">WhatsApp & Calls</SelectItem>
-                      <SelectItem value="Connected Apps">Connected Apps</SelectItem>
-                      <SelectItem value="Schedules">Schedules & Background Tasks</SelectItem>
-                      <SelectItem value="Files & Reports">Files & Reports</SelectItem>
-                      <SelectItem value="Research">Web Research</SelectItem>
-                      <SelectItem value="AI Models">AI Models</SelectItem>
+                      {FEATURE_SELECT_ITEMS.map((item) => (
+                        <SelectItem key={item.value} value={item.value}>{item.label}</SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>

@@ -115,8 +115,8 @@ export function capabilityDemos(): DemoEntry[] {
 // Six demos from six different pages for the "app movies" grid. They are the pages' other tabs, so the movies do
 // not repeat the pictures of the list section above them, and none of them carries a person's name.
 const MOVIE_TABS: [slug: string, tab: number][] = [
-  ["agent-mode", 2], // Set a reminder
-  ["project-mode", 2], // New landing page
+  ["agent-guide", 2], // Set a reminder
+  ["project-guide", 2], // New landing page
   ["grids", 1], // Make a poll
   ["email-and-calendar", 2], // Hand it off
   ["documents-and-files", 1], // Sheet to chart

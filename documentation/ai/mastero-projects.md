@@ -1,7 +1,7 @@
 ---
 title: Mastero Projects
 slug: mastero
-category: project-mode
+category: project-guide
 order: 2.7
 description: Put a folder project from your computer on GitHub in one step, so the same project works on your computer and in the Classgrid cloud.
 ---
@@ -19,8 +19,8 @@ Mastero puts a project from your computer on GitHub in one step. Classgrid makes
 
 ## Make a Mastero project
 
-1. Open your folder project in **Studio**.
-2. Open the **Project** tab and click **Mastero**.
+1. In the desktop app, open a chat with your folder project (pick it above the chat box).
+2. In the side pane beside the chat, open the **Project** tab and click **Mastero**.
 3. Check the GitHub account at the top. It shows your name and **Connected**. If it says "GitHub isn't connected", click **Connect GitHub**, finish signing in, then come back to the app.
 4. Check the **Repo name**. It starts as your folder's name, shown the way GitHub shows it: `your-login / name`. Change it if you like.
 5. Pick **Private** (only you can see it) or **Public** (anyone can see it). Private is picked by default.
@@ -125,7 +125,7 @@ To use a Mastero project in the cloud (on chat.classgrid.in or your phone), inst
 
 The cloud keeps your code only while you use it:
 
-- It leaves the server **5 minutes** after the code editor closes, or after **30 minutes** without use in Studio.
+- It leaves the server **5 minutes** after the code editor closes, or after **30 minutes** without use in your chats.
 - Anything not pushed yet is saved to a `classgrid-backup-…` branch on GitHub first.
 - The next time you open the project in the cloud, the newest code downloads fresh from GitHub.
 

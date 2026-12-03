@@ -10,7 +10,7 @@ The Classgrid AI agent can work with your Grids groups. You ask from your own AI
 
 ## Steps
 
-1. Open a chat in **Studio** at [chat.classgrid.in](https://chat.classgrid.in).
+1. Open a chat at [chat.classgrid.in](https://chat.classgrid.in).
 2. Ask about your group in plain words. For example:
    - "Catch me up on the project team group."
    - "Summarise what the project group agreed tonight."

@@ -1,7 +1,7 @@
 ---
 title: How do I deploy my project to Vercel?
 slug: deploy-to-vercel
-category: project-mode
+category: project-guide
 order: 5
 summary: Connect the Vercel plugin and ask the agent to deploy your branch as a preview or to production.
 ---
@@ -52,7 +52,7 @@ Use your Vercel dashboard for both.
 ## If it doesn't work
 
 - **Agent says Vercel isn't connected?** Connect it in AI Hub first.
-- **Want a `sites.classgrid.in` address?** That works only from a Studio chat. See [Publish a website](/help-center/article/publish-a-website).
+- **Want a `sites.classgrid.in` address?** That works only from a chat, not from Project. See [Publish a website](/help-center/article/publish-a-website).
 - **Deploy failed?** Open the build logs in your Vercel dashboard, copy the error, and paste it to the agent so it can fix it.
 
 Full details: [Deploy with Vercel](/docs/deploy-with-vercel).

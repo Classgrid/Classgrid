@@ -1,5 +1,5 @@
-import agentMode from "./agent-mode.json";
-import projectMode from "./project-mode.json";
+import agentGuide from "./agent-guide.json";
+import projectGuide from "./project-guide.json";
 import grids from "./grids.json";
 import whatsappCalls from "./whatsapp-calls.json";
 import emailAndCalendar from "./email-and-calendar.json";
@@ -12,8 +12,8 @@ import type { SolutionPageContent } from "./types";
 // Local copy of every Solutions page; used until (or wherever) Sanity has no content
 export const LOCAL_SOLUTIONS: SolutionPageContent[] = (
   [
-    agentMode,
-    projectMode,
+    agentGuide,
+    projectGuide,
     grids,
     whatsappCalls,
     emailAndCalendar,

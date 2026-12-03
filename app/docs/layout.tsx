@@ -19,9 +19,10 @@ async function getSidebarSections() {
   // Define the desired order of categories and their display names
   const categoryOrder = [
     { id: 'getting-started', label: 'Getting Started' },
-    { id: 'agent-mode', label: 'AI agent' },
-    { id: 'studio-mode', label: 'Studio Mode' },
-    { id: 'project-mode', label: 'Project in Studio' },
+    // Classgrid has no modes (2026-12-03): the category keys say guide (they match the docs' category in Sanity)
+    { id: 'agent-guide', label: 'AI agent' },
+    { id: 'studio-guide', label: 'Side Pane' },
+    { id: 'project-guide', label: 'Project' },
     { id: 'grids', label: 'Grids' },
     { id: 'whatsapp', label: 'WhatsApp' },
     { id: 'plugins', label: 'Plugins' },

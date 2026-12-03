@@ -1,9 +1,9 @@
 ---
 title: Deploy with Vercel
 slug: deploy-with-vercel
-category: project-mode
+category: project-guide
 order: 6
-description: Put your project live on your own Vercel account by asking the agent in Project, inside Studio.
+description: Put your project live on your own Vercel account by asking the agent in Project.
 ---
 
 Project has no deploy button of its own. To put your project live, you connect your **Vercel** account and ask the agent to deploy it. The agent can create the Vercel project, add settings, and deploy a branch as a preview or to production.
@@ -12,7 +12,7 @@ Project has no deploy button of its own. To put your project live, you connect y
 
 You need:
 
-1. A project in Project (inside Studio) linked to a GitHub repo. See [Connect GitHub](/docs/connect-github).
+1. A project in Project linked to a GitHub repo. See [Connect GitHub](/docs/connect-github).
 2. Your work pushed to GitHub. See [Pull requests and backups](/docs/pull-requests-and-backups).
 3. The **Vercel** plugin connected to your Classgrid AI account. See [Connect and disconnect apps](/docs/connect-and-disconnect-apps).
 
@@ -59,12 +59,12 @@ Keep secret keys out of your website's code. Ask the agent to store them as envi
 |---|---|
 | A **Deploy** button in Project | Ask the agent to deploy with the Vercel plugin |
 | A **live preview** of a dev server running in the editor | Deploy a Vercel preview |
-| **Classgrid Cloud** hosting (`yourname.sites.classgrid.in`) | Available only in Studio chats. See [Publish a website](/docs/publish-a-website) |
+| **Classgrid Cloud** hosting (`yourname.sites.classgrid.in`) | Available only in chats, not in Project. See [Publish a website](/docs/publish-a-website) |
 | Rolling back a Vercel deploy or reading build logs through the agent | Use your Vercel dashboard |
 
 <callout type="warning">
 
-Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from a **Studio** chat. In Project, deploy with Vercel.
+Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from a chat, not from Project. In Project, deploy with Vercel.
 
 </callout>
 
@@ -72,8 +72,8 @@ Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from a **St
 
 | You want… | Use |
 |---|---|
-| A quick one-page site from a chat, no GitHub needed | A Studio chat with [Publish a website](/docs/publish-a-website) |
-| A real repo on GitHub with pull requests and your own hosting | Project in Studio with Vercel |
+| A quick one-page site from a chat, no GitHub needed | A chat with [Publish a website](/docs/publish-a-website) |
+| A real repo on GitHub with pull requests and your own hosting | Project with Vercel |
 
 ## FAQ
 
@@ -94,7 +94,7 @@ No. There is no live preview link for dev servers. Deploy a Vercel preview to se
 <details>
 <summary>Can I publish to sites.classgrid.in from Project?</summary>
 
-No. Classgrid Cloud sites are for Studio chats only.
+No. Classgrid Cloud sites can be published from chats only, not from Project.
 
 </details>
 

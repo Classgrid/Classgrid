@@ -6,22 +6,22 @@ order: 1
 description: What Classgrid AI is, its four main parts, what you can use it for and where to start.
 ---
 
-Classgrid AI is an AI agent that does real work, not just chat. You ask in plain words at [chat.classgrid.in](https://chat.classgrid.in), and it searches the web with sources, reads your files, writes and runs code, makes PDFs and images, publishes websites, sends email and keeps working on long tasks in the background. It is built in India and works in India.
+Classgrid AI is an AI agent that does real work, not just chat. You ask in plain words at [chat.classgrid.in](https://chat.classgrid.in), and it searches the web with sources, reads your files, writes and runs code, makes PDFs and images, publishes websites, sends email and keeps working on long tasks in the background. The same agent is also in the desktop app (with a built-in browser), the Classgrid extension, Classgrid Code and the phone app. It is built in India and works in India.
 
 ## What makes Classgrid AI different
 
 Three things set Classgrid AI apart from a normal chatbot:
 
 - **You can call it on WhatsApp.** Say what you need, hang up, and the finished work comes back to your WhatsApp.
-- **It has Project, inside Studio.** A real code editor in your browser, linked to GitHub, where every change the AI makes arrives as a pull request you review.
+- **It has Project.** A real code editor in your browser, linked to GitHub, where every change the AI makes arrives as a pull request you review.
 - **It has Grids.** Built-in messaging and groups, plus one AI chat shared by up to 4 people (you included).
 
 ## The four parts
 
 | Part | What it is | Start here |
 |---|---|---|
-| **AI agent** | The main AI chat, in Studio: web search with sources, files, code, images, PDFs, websites, email, plugins and background tasks of up to 48 hours. | [AI agent](/docs/agent-mode) |
-| **Studio** | A full agentic workspace: the agent uses a live browser, your files and a terminal while you watch. **Project** sits in Studio's left sidebar: a full code editor in the browser, linked to your GitHub, where the AI sends every change as a pull request. | [Studio](/docs/studio-mode) and [Project](/docs/project-mode) |
+| **AI agent** | The main AI chat: web search with sources, files, code, images, PDFs, websites, email, plugins and background tasks of up to 48 hours. | [AI agent](/docs/agent-guide) |
+| **Side pane and Project** | Beside every chat, a side pane shows the agent working in a live browser, your files and a terminal while you watch. **Project** sits in the icon strip on the far left: a full code editor in the browser, linked to your GitHub, where the AI sends every change as a pull request. | [The side pane](/docs/studio-guide) and [Project](/docs/project-guide) |
 | **Grids** | 1:1 chats and groups with other Classgrid AI users, plus a shared AI chat for up to 4 people. | [Grids](/docs/grids) |
 | **WhatsApp** | Call Classgrid AI on WhatsApp, talk in English, and get results back on WhatsApp. | [WhatsApp calls](/docs/whatsapp-calls) |
 
@@ -38,11 +38,11 @@ This is the home screen of chat.classgrid.in. The message box says "Ask anything
 - Use [plugins](/docs/plugins) such as Gmail, Google Calendar, Notion, GitHub and Slack.
 - Set [reminders](/docs/schedules-and-reminders) and run [long tasks](/docs/long-tasks).
 
-### Studio and Project
+### The side pane and Project
 
-Classgrid AI has one mode: **Studio**. In Studio, the agent works in a live browser, your files and a terminal while you watch. See [Studio](/docs/studio-mode).
+Beside every chat there is a side pane where the agent works in a live browser, your files and a terminal while you watch. In the desktop app, that browser is the app's built-in browser. See [The side pane](/docs/studio-guide).
 
-To work on your code, go to Studio and click **Project** in the left sidebar. You need a GitHub account. The agent reads, edits and runs your code, and saves your work as pull requests. See [Project](/docs/project-mode).
+To work on your code, click **Project** in the icon strip on the far left. You need a GitHub account. The agent reads, edits and runs your code, and saves your work as pull requests. See [Project](/docs/project-guide).
 
 ### Grids
 
@@ -59,7 +59,7 @@ Verify your WhatsApp number, then WhatsApp-call Classgrid AI on **+91 81492 7703
 | **Research** | "Research a topic with real sources." or "Compare the top 3 project management apps, with a score for each." |
 | **Work with documents** | "Turn this PDF into clear notes." or "Draft a project proposal and make it a PDF." |
 | **Work with data** | "Clean up messy spreadsheet data." or "Show total sales by month as a chart." |
-| **Write and run code** | "Debug an error in your code." or open a repo in Project in Studio and ask it to fix a failing build. |
+| **Write and run code** | "Debug an error in your code." or open a repo in Project and ask it to fix a failing build. |
 | **Build a website** | "Build a landing page for your idea." |
 | **Work as a team** | Chat in a Grids group, run a quick poll, or share one AI chat (up to 4 people in total). |
 | **Stay on top of things** | "Read my unread emails from today." or set a reminder for a meeting. |
@@ -70,7 +70,7 @@ Verify your WhatsApp number, then WhatsApp-call Classgrid AI on **+91 81492 7703
 1. Follow the [Quickstart](/docs/quickstart) to sign up and run your first task.
 2. [Verify your WhatsApp](/docs/verify-whatsapp) to unlock calls and WhatsApp delivery.
 3. Learn how to [choose a model](/docs/choose-a-model), or just leave it on **Auto**.
-4. Read the [AI agent](/docs/agent-mode) overview to see everything the agent can do.
+4. Read the [AI agent](/docs/agent-guide) overview to see everything the agent can do.
 
 <callout type="info">
 
@@ -83,7 +83,7 @@ Classgrid AI has three plans: **Free**, **Pro** and **Max**. Free costs nothing.
 <details>
 <summary>Do I need to install anything?</summary>
 
-No. Classgrid AI runs in your browser at chat.classgrid.in. Studio and Project also run in the browser, with nothing to install.
+No. Classgrid AI runs in your browser at chat.classgrid.in, and Project runs in the browser too, with nothing to install. You can also use the desktop app (with a built-in browser), the Classgrid extension or the phone app if you prefer.
 
 </details>
 

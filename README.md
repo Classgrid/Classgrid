@@ -40,12 +40,12 @@
 
 ## What is Classgrid?
 
-Classgrid builds **Classgrid AI** at **[chat.classgrid.in](https://chat.classgrid.in)**: one place to talk to an AI agent that can actually do the work, build inside your own code, and work with the apps you already use.
+Classgrid builds **Classgrid AI**: one AI agent that can actually do the work, build inside your own code, and work with the apps you already use. Classgrid has no modes: the same agent is available at **[chat.classgrid.in](https://chat.classgrid.in)**, in the desktop app (with a built-in browser), in the Classgrid extension for VS Code and other editors, in Classgrid Code and in the phone app.
 
 | | What it is |
 |---|---|
-| **Agent Mode** | An AI agent that thinks, uses tools, runs code and shows every step live |
-| **Project Mode** | The agent working inside your GitHub repository, with a private browser code editor; every change comes as a pull request |
+| **AI agent** | An AI agent that thinks, uses tools, runs code and shows every step live |
+| **Project** | The agent working inside your GitHub repository, with a private browser code editor; every change comes as a pull request |
 | **WhatsApp** | Message or call the agent on WhatsApp; it takes the task and works on it in the background |
 | **Connected apps** | Gmail, Google Drive, Calendar, Classroom, Notion, Slack, GitHub, Vercel and more |
 

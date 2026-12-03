@@ -1,7 +1,7 @@
 ---
 title: How do I find files in my Library?
 slug: find-files-in-library
-category: agent-mode
+category: agent-guide
 order: 5
 summary: Search, filter and sort the files you uploaded or the AI made, and reuse them in a new chat.
 ---
@@ -22,7 +22,7 @@ Images you create are **not** here. Find them in the **AI Hub** under **Images**
 3. Use the date filter to show only files from a certain time.
 4. Change the sort order if you like.
 
-![The Library page with search, date filter, sort and the storage meter](SCREENSHOT:library)
+![The Library page with search, file type tabs, date filter and sort](https://cdn.sanity.io/images/a4wk6kp5/production/fc13123a8d08c009a602b9fac739054270587ded-1600x1000.png)
 
 ## Use a Library file in a new chat
 

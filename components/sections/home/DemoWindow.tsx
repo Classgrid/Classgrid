@@ -1,6 +1,6 @@
 "use client";
 
-// One Solutions demo (a chat in Agent mode and the card it made) drawn as a small neutral app window on a soft
+// One Solutions demo (a chat with the agent and the card it made) drawn as a small neutral app window on a soft
 // dotted plate, the way maritime.sh draws its use-case pictures. It is drawn at a fixed design size (600 x 375,
 // 16:10) and scaled to the box it sits in. Purely presentational: the text is the demo data, the window is
 // decoration (aria-hidden); the sections around it carry the words for screen readers.

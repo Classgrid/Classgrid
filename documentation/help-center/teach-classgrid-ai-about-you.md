@@ -1,7 +1,7 @@
 ---
 title: How do I teach Classgrid AI about me?
 slug: teach-classgrid-ai-about-you
-category: agent-mode
+category: agent-guide
 order: 7
 summary: Set your answer style, tell the AI about yourself and save your own skills in AI Hub, Skills.
 ---
@@ -13,7 +13,7 @@ You can shape how Classgrid AI answers you. What you set here is used in every c
 1. In the message box, click the sliders icon (**AI Hub**).
 2. Open **Skills**.
 
-![AI Hub, Skills, with Behavior Defaults, Custom Instructions and custom skills](SCREENSHOT:ai-hub-skills)
+![AI Hub, AI Skills & Personalization, with Behavior Defaults](https://cdn.sanity.io/images/a4wk6kp5/production/7ce7d9976f7a1412a06aaa72da2f472eefe1dcce-1600x1000.png)
 
 ## Set your answer style
 

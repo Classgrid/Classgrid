@@ -30,8 +30,9 @@ export const apiDocType = defineType({
       options: {
         list: [
           { title: 'Getting Started', value: 'getting-started' },
-          { title: 'Agent mode', value: 'agent-mode' },
-          { title: 'Project Mode', value: 'project-mode' },
+          { title: 'AI Agent', value: 'agent-guide' },
+          { title: 'The Side Pane', value: 'studio-guide' },
+          { title: 'Project', value: 'project-guide' },
           { title: 'Grids', value: 'grids' },
           { title: 'WhatsApp', value: 'whatsapp' },
           { title: 'Plugins', value: 'plugins' },

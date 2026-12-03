@@ -22,7 +22,7 @@ const PLATFORMS: { key: Platform; name: string; Icon: typeof WindowsIcon }[] = [
   { key: "linux", name: "Linux", Icon: LinuxIcon },
 ];
 
-// "Open in browser" goes to Studio mode on the web, the same mode the page shows
+// "Open in browser" goes to Classgrid AI on the web (the address has /c/studio in it), the same chat the page shows
 const WEB_APP = "https://chat.classgrid.in/c/studio";
 const PLAY_STORE = "https://play.google.com/store/apps/details?id=com.classgrid.mobile";
 

@@ -66,6 +66,12 @@ const USE_CASE_OPTIONS = [
   "Something else",
 ] as const;
 
+// The words shown for a use case whose stored value keeps an old name (Classgrid has no modes and no "Studio", 2026-12-03;
+// the value sent with the booking stays the same so bookings keep one value)
+const USE_CASE_LABELS: Record<string, string> = {
+  "Project in Studio for code": "Project for code on GitHub",
+};
+
 function createDemoSchema(copy?: DemoRequestFormCopy) {
   return z.object({
     name: z.string().trim().min(2, copy?.validationFullNameRequired || "Full name is required."),
@@ -254,6 +260,7 @@ export function DemoRequestForm({
     placeholder: string,
     Icon: any,
     options: readonly string[],
+    optionLabels: Record<string, string> = {},
   ) => (
     <div className="space-y-2">
       <Label className="text-sm font-medium text-foreground">
@@ -264,7 +271,11 @@ export function DemoRequestForm({
         control={control}
         render={({ field }) => (
           <div className="relative">
-            <Select value={field.value} onValueChange={field.onChange}>
+            <Select
+              value={field.value}
+              onValueChange={field.onChange}
+              items={options.map((option) => ({ value: option, label: optionLabels[option] ?? option }))}
+            >
               <div className="overflow-hidden rounded-md border border-border bg-background transition-colors focus-within:border-foreground">
                 <SelectTrigger className="flex !h-12 w-full items-center justify-between rounded-none border-0 !bg-transparent px-4 text-[15px] text-foreground shadow-none ring-0 focus-visible:ring-0">
                   <SelectValue placeholder={placeholder} />
@@ -273,7 +284,7 @@ export function DemoRequestForm({
               <SelectContent>
                 {options.map((option) => (
                   <SelectItem key={option} value={option}>
-                    {option}
+                    {optionLabels[option] ?? option}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -287,7 +298,7 @@ export function DemoRequestForm({
             >
               <option value="" disabled>{placeholder}</option>
               {options.map((option) => (
-                <option key={option} value={option}>{option}</option>
+                <option key={option} value={option}>{optionLabels[option] ?? option}</option>
               ))}
             </select>
           </div>
@@ -410,6 +421,7 @@ export function DemoRequestForm({
                   "Select an option",
                   Search,
                   USE_CASE_OPTIONS,
+                  USE_CASE_LABELS,
                 )}
               </div>
 

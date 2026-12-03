@@ -16,9 +16,9 @@ type SearchResult = {
 
 const CATEGORY_LABELS: Record<string, string> = {
   "getting-started": "Getting Started",
-  "agent-mode": "AI agent",
-  "studio-mode": "Studio Mode",
-  "project-mode": "Project in Studio",
+  "agent-guide": "AI agent",
+  "studio-guide": "Side Pane",
+  "project-guide": "Project",
   "grids": "Grids",
   "whatsapp": "WhatsApp",
   "plugins": "Plugins",

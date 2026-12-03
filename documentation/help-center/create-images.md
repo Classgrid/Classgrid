@@ -1,7 +1,7 @@
 ---
 title: How do I create images?
 slug: create-images
-category: agent-mode
+category: agent-guide
 order: 2
 summary: Describe a picture in words and the agent makes it; find all your images later in AI Hub, Images.
 ---
@@ -26,7 +26,7 @@ Images you create are **not** in the Library. They are kept in the **AI Hub**:
 2. Open **Images** ("My Generated Images").
 3. View or download any image you made in any chat.
 
-![AI Hub, Images, showing a grid of generated images](SCREENSHOT:ai-hub-images)
+![AI Hub, My Generated Images](https://cdn.sanity.io/images/a4wk6kp5/production/6afeb63b40473160d6d633ce8d4ff85901f0a756-1600x1000.png)
 
 ## Tips for better images
 

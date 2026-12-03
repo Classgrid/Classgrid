@@ -1,12 +1,14 @@
 ---
 title: How do I save my work to GitHub?
 slug: save-work-to-github
-category: project-mode
+category: project-guide
 order: 4
 summary: Use Push to GitHub to send your changes to a classgrid/ branch with a pull request you merge yourself.
 ---
 
 Project saves your work to GitHub as a **pull request**. It never pushes straight to your main branch, so the repo owner always decides what gets merged.
+
+![The pull request from Classgrid AI on GitHub](https://cdn.sanity.io/images/a4wk6kp5/production/a83668a53c73c658d7a4fdf5e7c05bfb86c9f845-1600x1000.png)
 
 ## Steps
 

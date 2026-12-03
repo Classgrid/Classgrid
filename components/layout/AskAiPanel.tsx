@@ -109,7 +109,7 @@ type StructuredBlock =
 const SUGGESTED_QUESTIONS = [
   "What is Classgrid?",
   "What can the Classgrid AI agent do?",
-  "How does Project in Studio work?",
+  "How does Project work?",
   "How do I get started?",
 ];
 

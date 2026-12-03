@@ -1,7 +1,7 @@
 ---
 title: Projects in the Cloud and on Your Computer
 slug: projects-cloud-and-computer
-category: project-mode
+category: project-guide
 order: 2.5
 description: How cloud projects and folder projects on your computer work, and how one project works in both places through its GitHub repo.
 ---

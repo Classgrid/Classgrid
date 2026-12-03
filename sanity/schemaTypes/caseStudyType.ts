@@ -70,8 +70,8 @@ export const caseStudyType = defineType({
       of: [{ type: 'string' }],
       options: {
         list: [
-          { title: 'Agent Mode', value: 'agent-mode' },
-          { title: 'Project Mode', value: 'project-mode' },
+          { title: 'AI agent', value: 'agent-guide' },
+          { title: 'Project', value: 'project-guide' },
           { title: 'WhatsApp', value: 'whatsapp' },
           { title: 'Connected Apps', value: 'connected-apps' },
           { title: 'Schedules', value: 'schedules' },

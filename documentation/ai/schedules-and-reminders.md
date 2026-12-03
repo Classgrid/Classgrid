@@ -1,7 +1,7 @@
 ---
 title: Schedules and Reminders
 slug: schedules-and-reminders
-category: agent-mode
+category: agent-guide
 order: 8
 description: Ask Classgrid AI to send you a reminder once or on repeat, by email and on WhatsApp.
 ---
@@ -24,7 +24,7 @@ So a schedule is perfect for "Remind me to send the weekly sales report at 6 pm 
 
 You create schedules by asking in chat. There is no form to fill in.
 
-1. Open a chat in Studio at chat.classgrid.in.
+1. Open a chat at chat.classgrid.in.
 2. Say what you want and when. For example: *"Remind me every Monday, Wednesday and Friday at 7 am to go for a walk, until the end of next month."*
 3. The AI writes the reminder text and creates the schedule.
 4. Your schedule appears on the **Scheduled** page, with its **Repeat** label.

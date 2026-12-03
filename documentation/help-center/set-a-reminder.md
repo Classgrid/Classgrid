@@ -1,7 +1,7 @@
 ---
 title: How do I set a reminder?
 slug: set-a-reminder
-category: agent-mode
+category: agent-guide
 order: 3
 summary: Ask in chat for a one-time or repeating reminder by email, and on WhatsApp too.
 ---
@@ -16,12 +16,12 @@ So "Remind me to send the weekly sales report every Friday at 6 pm" works well. 
 
 ## Steps
 
-1. Open a chat in Studio.
+1. Open a chat at [chat.classgrid.in](https://chat.classgrid.in).
 2. Say what you want and when. For example: "Remind me every Monday, Wednesday and Friday at 7 am to go for a walk."
 3. The AI writes the reminder text and creates the schedule.
 4. Your reminder shows on the **Scheduled** page with its **Repeat** label.
 
-![The Scheduled page listing reminders with their Repeat labels](SCREENSHOT:schedule)
+![The Scheduled page with Schedule a task, and the All, Pending and Completed tabs](https://cdn.sanity.io/images/a4wk6kp5/production/d8a77240b07a0eb753e7a29ce346b51ee798d90e-1600x1000.png)
 
 ## Repeat options
 

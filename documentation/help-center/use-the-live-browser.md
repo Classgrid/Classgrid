@@ -1,12 +1,12 @@
 ---
 title: How do I use the live browser?
 slug: use-the-live-browser
-category: studio-mode
+category: studio-guide
 order: 2
 summary: Let the agent open sites, click and type for you, and use the same browser yourself to sign in.
 ---
 
-The **Browser** tab in Studio Mode is a real browser in the cloud that you and the agent share.
+The **Browser** tab in the side pane beside the chat is a real browser that you and the agent share. At chat.classgrid.in it runs in the cloud; in the desktop app it is the app's built-in browser.
 
 ## Let the agent use it
 
@@ -34,7 +34,7 @@ The agent never types passwords or one-time codes. When a site needs you to sign
 2. Type your email and password yourself.
 3. Tell the agent to carry on.
 
-Your sign-ins are remembered for your next Studio chats.
+Your sign-ins are remembered for your next chats.
 
 ## Save a screenshot
 
@@ -47,6 +47,6 @@ Your sign-ins are remembered for your next Studio chats.
 - Each chat remembers its own last page.
 - After about 30 minutes with nobody using it, the browser shuts down. It opens where you left off next time.
 
-If it doesn't start, see [The Studio browser isn't working](/help-center/article/studio-browser-not-working).
+If it doesn't start, see [The live browser isn't working](/help-center/article/studio-browser-not-working).
 
 Full details: [The live browser](/docs/studio-live-browser).

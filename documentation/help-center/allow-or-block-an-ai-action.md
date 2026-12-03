@@ -1,14 +1,14 @@
 ---
 title: How do I allow or block an AI action?
 slug: allow-or-block-an-ai-action
-category: studio-mode
+category: studio-guide
 order: 3
 summary: Choose how often the agent asks before it acts, and answer the permission card.
 ---
 
-In Studio, including Project, the agent asks before risky steps, like installing packages, deleting files, pushing to GitHub or opening a website.
+In your chats, and in Project, the agent asks before risky steps, like installing packages, deleting files, pushing to GitHub or opening a website.
 
-## Choose a mode
+## Choose a permission mode
 
 Click the **shield** in the chat box (next to the model picker) and pick:
 
@@ -36,6 +36,6 @@ Keys: **1** to **4** to pick, **Enter** to send, **Esc** to skip.
 
 - With **No**, the agent won't try another way. It asks you what to do, or follows your note.
 - If you don't answer within 30 minutes, the step doesn't run.
-- Editing files never asks. Check the changes in the **Review** tab. See [Review what the AI changed in Studio](/help-center/article/review-what-the-ai-changed-in-studio).
+- Editing files never asks. Check the changes in the **Review** tab. See [Review what the AI changed in a chat](/help-center/article/review-what-the-ai-changed-in-studio).
 
-Full details, including which commands ask in each mode: [Permissions](/docs/studio-permissions).
+Full details, including which commands ask in each permission mode: [Permissions](/docs/studio-permissions).

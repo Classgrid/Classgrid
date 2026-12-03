@@ -51,7 +51,7 @@ export default async function DownloadPage() {
         }}
       />
 
-      {/* Classgrid Studio at work, moved by the scroll: one task from the question to the finished page */}
+      {/* Classgrid AI at work in the app, moved by the scroll: one task from the question to the finished page */}
       <StudioMotionDemo />
 
       {/* Everywhere Classgrid runs */}
@@ -73,8 +73,8 @@ export default async function DownloadPage() {
             <img src="/download/classgrid-app.png" alt="" className="h-12 w-12" />
             <h2 className="mt-6 text-2xl font-medium tracking-[-0.02em]">Classgrid</h2>
             <p className="mt-3 text-[15px] leading-7 text-muted-foreground">
-              Studio mode on your computer. Chats, projects and helpers in one window, working on your own folders with
-              a terminal and a browser. Your chats stay on your computer, and Mastero keeps a project in sync with
+              Classgrid AI on your computer, with a built-in browser. Chats, projects and helpers in one window, working
+              on your own folders with a terminal and the browser. Your chats stay on your computer, and Mastero keeps a project in sync with
               GitHub.
             </p>
           </div>

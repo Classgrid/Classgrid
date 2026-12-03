@@ -120,6 +120,7 @@ function isNavItemActive(pathname: string, item: NavItem): boolean {
 const ICON_MAP: Record<string, any> = {
   "Agent Mode": Bot,
   "Project in Studio": Cpu,
+  "Project": Cpu,
   "Connected Apps": Building2,
   "Docs": BookOpen,
   "For Individuals": User,
@@ -148,7 +149,11 @@ const ICON_MAP: Record<string, any> = {
 /** Runtime label renames - catches stale Sanity / cached placeholder data */
 const LABEL_RENAME: Record<string, { label: string; href: string }> = {
   "For Institutes": { label: "For Admins", href: "/solutions/email-and-calendar" },
-  "Project Mode": { label: "Project in Studio", href: "/solutions/project-mode" },
+  // Classgrid has no modes (2026-12-03): old labels from Sanity or a cache show the current names
+  "Project Mode": { label: "Project", href: "/solutions/project-guide" },
+  "Project in Studio": { label: "Project", href: "/solutions/project-guide" },
+  "Agent Mode": { label: "AI agent", href: "/solutions/agent-guide" },
+  "Agent mode": { label: "AI agent", href: "/solutions/agent-guide" },
 };
 
 function normalizeNavItems(items: NavItem[]): NavItem[] {
@@ -246,8 +251,8 @@ export function DocsNavbar({
         {
           heading: "Classgrid AI",
           links: [
-            { label: "AI agent",        href: "/solutions/agent-mode",     icon: Bot            },
-            { label: "Project in Studio", href: "/solutions/project-mode", icon: Cpu          },
+            { label: "AI agent",        href: "/solutions/agent-guide",     icon: Bot            },
+            { label: "Project",         href: "/solutions/project-guide", icon: Cpu          },
             { label: "Grids",           href: "/solutions/grids",    icon: MessagesSquare },
             { label: "WhatsApp calls",  href: "/solutions/whatsapp-calls", icon: Phone          },
             { label: "Research & data", href: "/solutions/research",    icon: BarChart3      },
@@ -287,8 +292,8 @@ export function DocsNavbar({
 
   const docsNavItems: NavItem[] = [
     { label: "Getting Started", href: "/docs" },
-    { label: "AI agent", href: "/docs/agent-mode" },
-    { label: "Studio", href: "/docs/studio-mode" },
+    { label: "AI agent", href: "/docs/agent-guide" },
+    { label: "Side pane", href: "/docs/studio-guide" },
     { label: "Grids", href: "/docs/grids" }
   ];
 
@@ -353,8 +358,8 @@ export function DocsNavbar({
             <nav className="hidden md:flex items-center gap-0.5">
               {[
                 { label: 'Getting Started', href: '/docs/introduction' },
-                { label: 'AI agent',        href: '/docs/agent-mode' },
-                { label: 'Studio',          href: '/docs/studio-mode' },
+                { label: 'AI agent',        href: '/docs/agent-guide' },
+                { label: 'Side pane',       href: '/docs/studio-guide' },
                 { label: 'Grids',           href: '/docs/grids' },
                 { label: 'Changelog',       href: '/changelog' },
               ].map((item) => {
@@ -659,8 +664,8 @@ export function DocsNavbar({
                       <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Documentation</p>
                       {[
                         { label: 'Getting Started', href: '/docs/introduction' },
-                        { label: 'AI agent',        href: '/docs/agent-mode' },
-                        { label: 'Studio',          href: '/docs/studio-mode' },
+                        { label: 'AI agent',        href: '/docs/agent-guide' },
+                        { label: 'Side pane',       href: '/docs/studio-guide' },
                         { label: 'Grids',           href: '/docs/grids' },
                         { label: 'Changelog',       href: '/changelog' },
                       ].map((item, idx, arr) => (

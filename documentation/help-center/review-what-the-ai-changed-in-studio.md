@@ -1,7 +1,7 @@
 ---
-title: How do I review what the AI changed in Studio?
+title: How do I review what the AI changed in a chat?
 slug: review-what-the-ai-changed-in-studio
-category: studio-mode
+category: studio-guide
 order: 5
 summary: Open the Review tab to see every file the agent changed, and keep or reject the changes.
 ---
@@ -10,7 +10,7 @@ Classgrid takes a snapshot of your project before each answer, so you can see wh
 
 ## Look at the changes
 
-1. Open the **Review** tab in the pane.
+1. Open the **Review** tab in the side pane.
 2. Use the answer picker to choose **Newest answer** or another answer.
 3. Read each file's changes. Turn on **View split diff** in the **⋮** menu to see **Before** and **After** side by side.
 
@@ -35,6 +35,6 @@ When you're happy, click **Push** in the pane's tab bar to save to GitHub.
 
 ## If it doesn't work
 
-**"This answer's changes can't be reviewed anymore"?** After you leave Studio for about 30 minutes, the project's working copy is removed and the old changes can't be reviewed. Push your work before you leave.
+**"This answer's changes can't be reviewed anymore"?** After you leave the project for about 30 minutes, the project's working copy is removed and the old changes can't be reviewed. Push your work before you leave.
 
 Full details: [Review changes](/docs/studio-review-changes).

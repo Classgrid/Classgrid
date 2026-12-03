@@ -1,6 +1,7 @@
 // Classgrid's own icons of the message box, shared by the app previews.
 // FilesIcon is copied as-is from the Classgrid app (client/src/components/ai/components/ComposerIcons.tsx, drawing A):
-// two sheets, the front one with two lines of text. AiHubIcon is the app's AI Hub / Plugins sliders (AskAiPanel.tsx).
+// two sheets, the front one with two lines of text. AiHubIcon is the app's AI Hub / Plugins sliders, copied as-is
+// from AskAiPanel.tsx (CustomSlidersIcon, lines 76-93).
 import type { SVGProps } from "react";
 
 export type ComposerIconProps = SVGProps<SVGSVGElement>;
@@ -47,9 +48,9 @@ export function AiHubIcon({ strokeWidth = 2, ...props }: ComposerIconProps) {
       <path d="M3 8h11" />
       <circle cx="16" cy="8" r="2" />
       <path d="M18 8h3" />
-      <path d="M3 16h4" />
-      <circle cx="9" cy="16" r="2" />
-      <path d="M11 16h10" />
+      <path d="M3 16h3" />
+      <circle cx="8" cy="16" r="2" />
+      <path d="M10 16h11" />
     </svg>
   );
 }

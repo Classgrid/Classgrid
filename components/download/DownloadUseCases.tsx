@@ -95,7 +95,7 @@ const APP_PARTS: Part[] = [
         Picture: ScreenPicture,
       },
       {
-        title: "The Studio browser",
+        title: "The built-in browser",
         text: "It opens websites, clicks through them and reads the pages, in a browser you can watch beside the chat.",
         Picture: BrowserPicture,
       },

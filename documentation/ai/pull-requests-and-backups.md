@@ -1,7 +1,7 @@
 ---
 title: Pull Requests and Backups
 slug: pull-requests-and-backups
-category: project-mode
+category: project-guide
 order: 5
 description: How Project saves your work to GitHub as a pull request, and how unpushed work is backed up.
 ---

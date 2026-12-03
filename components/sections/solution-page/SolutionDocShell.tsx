@@ -23,8 +23,8 @@ export type SolutionNavItem = { slug: string; label: string; group: "product" | 
 export type TocItem = { id: string; label: string };
 
 const ICONS: Record<string, LucideIcon> = {
-  "agent-mode": Bot,
-  "project-mode": Code2,
+  "agent-guide": Bot,
+  "project-guide": Code2,
   grids: MessagesSquare,
   "whatsapp-calls": Phone,
   "email-and-calendar": Mail,

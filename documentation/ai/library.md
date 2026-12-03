@@ -1,7 +1,7 @@
 ---
 title: Library
 slug: library
-category: agent-mode
+category: agent-guide
 order: 11
 description: Find, search and reuse every file you uploaded or Classgrid AI made for you, all in one place.
 ---
@@ -49,7 +49,7 @@ The Library shows a **storage meter** so you can see how much space your files a
 
 ## Use a Library file in a new chat
 
-You don't need to upload the same file twice. From the message box in Studio:
+You don't need to upload the same file twice. From the message box:
 
 1. Type **@** in the message box to open the menu.
 2. Choose **Add from library** (*"Browse and search your files"*).

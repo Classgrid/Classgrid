@@ -15,7 +15,7 @@ summary: Message anyone on Classgrid AI one to one, or create a group and choose
 
 If you're in the Agent view, the sidebar shows your AI chat history. Tap **Back** once to see the main menu.
 
-![The Grids screen with the chat list and an open chat](SCREENSHOT:grids)
+![Grids, with the chat list and the filters All, Unread, Mentions and Groups](https://cdn.sanity.io/images/a4wk6kp5/production/da3536f49074e068cc6e7734ccee67b71a7e4a41-1600x1000.png)
 
 ## Start a one to one chat
 

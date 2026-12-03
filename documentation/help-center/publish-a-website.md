@@ -1,7 +1,7 @@
 ---
 title: How do I publish a website?
 slug: publish-a-website
-category: agent-mode
+category: agent-guide
 order: 4
 summary: Ask the agent to build a site and put it live at yourname.sites.classgrid.in in one chat.
 ---
@@ -10,7 +10,7 @@ Classgrid AI can build a website and put it live in one chat. Your site goes liv
 
 ## Steps
 
-1. Open a chat in **Studio**.
+1. Open a chat at [chat.classgrid.in](https://chat.classgrid.in) (not in Project).
 2. Describe the site. For example: "Build me a simple, modern one-page personal portfolio website."
 3. The agent writes the pages and styles.
 4. Tell it the name you want: "Publish it as priya-designs."
@@ -43,7 +43,7 @@ Then ask the agent to publish again to the same name.
 
 ## If it doesn't work
 
-- **Publishing isn't offered?** Publishing to `sites.classgrid.in` works only in Studio chats at chat.classgrid.in. It doesn't work in Project chats, or in tasks started from a WhatsApp call or an email.
+- **Publishing isn't offered?** Publishing to `sites.classgrid.in` works only in chats at chat.classgrid.in, outside Project. It doesn't work in Project chats, or in tasks started from a WhatsApp call or an email.
 - **Working in Project?** Use the Vercel plugin instead. See [Deploy to Vercel](/help-center/article/deploy-to-vercel).
 - **Name already taken?** Pick another name.
 

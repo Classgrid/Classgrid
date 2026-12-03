@@ -22,7 +22,7 @@ The agent understands requests about groups in English, Hindi and Hinglish.
 
 ## How to ask
 
-Open a chat in Studio at [chat.classgrid.in](https://chat.classgrid.in) and just ask. For example:
+Open a chat at [chat.classgrid.in](https://chat.classgrid.in) and just ask. For example:
 
 - "Catch me up on the project team group."
 - "Summarise what the project group agreed tonight."
@@ -82,4 +82,4 @@ If you want several people to talk to the same AI at once, use **Share Grid** in
 - [Grids overview](/docs/grids)
 - [Polls and message options](/docs/polls-and-message-options)
 - [Schedules and reminders](/docs/schedules-and-reminders)
-- [AI agent](/docs/agent-mode)
+- [AI agent](/docs/agent-guide)

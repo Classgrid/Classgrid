@@ -41,7 +41,7 @@ After that, the agent can no longer use the app. See [Connect and disconnect app
 
 ## Project: your code stays on GitHub
 
-[Project](/docs/project-mode), inside Studio, is linked to your GitHub account.
+[Project](/docs/project-guide) is linked to your GitHub account.
 
 - Your code is kept on **GitHub**. When you open a project, the latest code is downloaded fresh from GitHub.
 - While you work, a **temporary copy** sits in your editor so you and the agent can change it. This copy is removed after you close the editor.
@@ -89,4 +89,4 @@ See [Call Classgrid AI on WhatsApp](/docs/whatsapp-calls).
 - [Incognito](/docs/incognito)
 - [Connect and disconnect apps](/docs/connect-and-disconnect-apps)
 - [Share links](/docs/share-links)
-- [Project in Studio](/docs/project-mode)
+- [Project](/docs/project-guide)

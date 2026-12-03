@@ -38,7 +38,7 @@ If an answer needs more than about 90 seconds, the AI sends it to you on WhatsAp
 
 ### Bigger jobs become tasks
 
-For work that takes longer, like writing a report or fixing a website, the AI saves it as a task to do after you hang up. Coding work goes into [Project in Studio](/docs/project-mode).
+For work that takes longer, like writing a report or fixing a website, the AI saves it as a task to do after you hang up. Coding work goes into [Project](/docs/project-guide).
 
 ## After you hang up
 
@@ -79,7 +79,7 @@ If you have used your plan's limit, the call is not taken and you get: "You've u
 - "What's on my calendar today?"
 - "Make a one page report on electric scooters in India." Hang up and get the PDF on WhatsApp.
 - "Find last week's invoice in my Drive."
-- "Fix the contact form on my website." It runs in Project in Studio and the result comes on WhatsApp.
+- "Fix the contact form on my website." It runs in Project and the result comes on WhatsApp.
 - "Plan a 3-day trip to Jaipur and send me the plan on WhatsApp."
 
 ## Common questions

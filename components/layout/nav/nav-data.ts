@@ -76,22 +76,22 @@ export const NAV_MENUS: NavMenu[] = [
     kind: "showcase",
     large: [
       {
-        label: "Studio mode",
-        href: "/docs/studio-mode",
-        description: "A workspace with tabs, a live browser and your files, where the agent shows every step.",
+        label: "The side pane",
+        href: "/docs/studio-guide",
+        description: "Beside the chat: a live browser, your files and a terminal, where the agent shows every step.",
         preview: "studio",
       },
       {
         label: "AI agent",
-        href: "/solutions/agent-mode",
+        href: "/solutions/agent-guide",
         description: "One agent for everyday work.",
         preview: "agent",
       },
     ],
     small: [
       {
-        label: "Project in Studio",
-        href: "/solutions/project-mode",
+        label: "Project",
+        href: "/solutions/project-guide",
         description: "AI code editor with GitHub PRs.",
         preview: "project",
       },
@@ -131,7 +131,7 @@ export const NAV_MENUS: NavMenu[] = [
       {
         heading: "Classgrid apps",
         links: [
-          { label: "Desktop app", href: "/download", description: "Classgrid for Windows, with Studio built in." },
+          { label: "Desktop app", href: "/download", description: "Classgrid for Windows, with a built-in browser." },
           { label: "Classgrid Code", href: "/download", description: "A code editor with the agent built in." },
           { label: "Android app", href: PLAY_STORE, description: "Classgrid on your phone, on Google Play." },
           { label: "Web app", href: WEB_APP, description: "Open Classgrid in any browser." },
@@ -208,8 +208,8 @@ export const NAV_PLAIN: NavPlainLink[] = [
 /** The links of the docs header (on /docs pages) */
 export const DOCS_LINKS: NavPlainLink[] = [
   { label: "Getting Started", href: "/docs/introduction" },
-  { label: "AI agent", href: "/docs/agent-mode" },
-  { label: "Studio", href: "/docs/studio-mode" },
+  { label: "AI agent", href: "/docs/agent-guide" },
+  { label: "Side pane", href: "/docs/studio-guide" },
   { label: "Grids", href: "/docs/grids" },
   { label: "Changelog", href: "/changelog" },
 ];

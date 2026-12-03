@@ -271,7 +271,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
   const demoSectionLabel = 'Book a Demo';
   const demoSectionHeading = 'Talk to our team';
   const demoSectionSubtext =
-    'See how Classgrid AI can work for your team.\nAgent for everyday work, Studio with Project for code, WhatsApp and your connected apps, all in one place at chat.classgrid.in.';
+    'See how Classgrid AI can work for your team.\nOne AI agent for everyday work and for code, with WhatsApp and your connected apps, at chat.classgrid.in, in the desktop app and in Classgrid Code.';
   const demoSectionCtaLine = 'Tell us about your team and we will get in touch.';
 
   const ctaFormTitle = withFallbackString(
@@ -374,7 +374,7 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
 
       {showShowcase ? (
         <div className="relative z-10 w-full dark:[&>main]:bg-background">
-          {/* Studio, the one mode of the app: the Studio preview with its heading (it was lower on the page) */}
+          {/* The agent at work: the preview of the chat with its browser, files and terminal, with its heading (it was lower on the page) */}
           <AgentStudioSection />
         </div>
       ) : null}

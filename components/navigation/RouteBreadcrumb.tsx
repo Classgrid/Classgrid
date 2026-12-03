@@ -20,8 +20,8 @@ const segmentLabelMap: Record<string, string> = {
 };
 
 const solutionLabels: Record<string, string> = {
-  "agent-mode": "AI agent",
-  "project-mode": "Project in Studio",
+  "agent-guide": "AI agent",
+  "project-guide": "Project",
   grids: "Grids",
   "whatsapp-calls": "WhatsApp calls",
   research: "Research & data",
@@ -135,7 +135,7 @@ export function RouteBreadcrumb() {
   }, [pathname, articleCategory]);
 
   // Hide breadcrumb on top-level pages where it's redundant (just shows the page name)
-  // Keep it for nested routes like /solutions/agent-mode, /changelog/slug, /case-studies/slug
+  // Keep it for nested routes like /solutions/agent-guide, /changelog/slug, /case-studies/slug
   const topLevelHidden = ["/team", "/acknowledgement", "/community", "/about", "/pricing", "/blog", "/changelog", "/contact", "/case-studies"];
   const isHidden = topLevelHidden.includes(pathname) || pathname.startsWith("/compare") || (pathname.startsWith("/download") && pathname !== "/download/releases") || pathname.startsWith("/docs") || pathname.startsWith("/use-cases");
 

@@ -1,7 +1,7 @@
 ---
-title: The Studio browser isn't working
+title: The live browser isn't working
 slug: studio-browser-not-working
-category: studio-mode
+category: studio-guide
 order: 6
 summary: What to do when the live browser won't start, stays locked, or can't open your app.
 ---
@@ -12,7 +12,7 @@ Click **Try again**. If it still fails, wait a moment and try again.
 
 ## "The sandbox server is busy right now"
 
-Many people are using Studio. Wait a few minutes and try again.
+Many people are using the live browser right now. Wait a few minutes and try again.
 
 ## "Not connected. Refresh the page."
 

@@ -1,5 +1,5 @@
 {
-  "slug": "agent-mode",
+  "slug": "agent-guide",
   "order": 1,
   "menuGroup": "product",
   "menuLabel": "AI agent",
@@ -230,7 +230,7 @@
   ],
   "plainEnglishHeading": "What the agent can do, in plain English",
   "plainEnglish": [
-    "Studio is the main chat in Classgrid AI at chat.classgrid.in. You open it, type what you want in normal words, and the agent does the work for you. It is not only a chatbot that answers questions. It can search, read, write, make files, build small websites, send emails and keep working on a job in the background, and it comes back to you when the job is done.",
+    "Classgrid AI is one AI agent. You use it at chat.classgrid.in, in the desktop app, in the Classgrid extension, in Classgrid Code or in the phone app: type what you want in normal words, and the agent does the work for you. It is not only a chatbot that answers questions. It can search, read, write, make files, build small websites, send emails and keep working on a job in the background, and it comes back to you when the job is done.",
     "It can look things up on the internet for you. When it answers from the web, it puts small numbers next to its sentences, and each number links to the page it read, so you can check where every fact came from. If you give it a link, it can open that page and read the whole thing, even a long one, and then explain it, summarise it or pull out what you need.",
     "It can read your files. You can drop in a PDF, a Word file, a PowerPoint (it also reads the speaker notes), an Excel sheet, a CSV, a plain text file, a photo or a voice recording, up to six files in one message. It understands what is inside, so you can ask it to turn a long document into notes, find the important numbers in a report, explain a chart in a photo, or turn a voice note into written text.",
     "It can make things for you, not just talk about them. It can draw an image from your idea, like a poster or a thumbnail. It can write and run real Python or JavaScript code on its own safe computer, so it can clean a messy spreadsheet, do the maths, draw charts and build files. It can hand you back finished files you can download: a PDF report, a Word document, a PowerPoint deck, an Excel sheet, or even a trimmed video or an audio clip.",

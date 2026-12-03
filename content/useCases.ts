@@ -64,7 +64,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You open ten tabs, skim each page and still aren't sure which facts are current or where they came from. Copying notes from every site takes longer than the reading.",
     solution:
-      "Ask Classgrid AI in Studio. It searches the web by itself, opens the most useful pages and writes one answer with numbered citations. Paste a link and it reads that page too, even a long one.",
+      "Ask Classgrid AI in a chat. It searches the web by itself, opens the most useful pages and writes one answer with numbered citations. Paste a link and it reads that page too, even a long one.",
     result: "One answer where every claim links back to the page it came from, so you can check it in a click.",
     steps: [
       "Open chat.classgrid.in and ask your question in plain words.",
@@ -148,15 +148,15 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "A build is failing or a bug report is waiting, and the code is unfamiliar. Tracking down the cause means reading many files and running the project again and again.",
     solution:
-      "Open your GitHub repo in Project in Studio, a code editor in your browser with the agent beside you. It reads the code, edits files and runs commands and builds. You review every change, and pushing opens a pull request on its own classgrid/ branch, never on main.",
+      "Open your GitHub repo in Project, a code editor in your browser with the agent beside you. It reads the code, edits files and runs commands and builds. You review every change, and pushing opens a pull request on its own classgrid/ branch, never on main.",
     result: "A pull request with the fix that you review and merge on GitHub. Your code stays on GitHub.",
     steps: [
-      "Open Project in Studio and connect GitHub.",
+      "Open Project and connect GitHub.",
       "Open the repo and describe the bug or paste the error.",
       "Review the changes, then ask the agent to push to GitHub.",
     ],
     tryPrompt: "The build fails with this error. Find the cause and fix it.",
-    relatedSolution: { label: "Project in Studio", href: "/solutions/project-mode" },
+    relatedSolution: { label: "Project", href: "/solutions/project-guide" },
     order: 5,
   },
   {
@@ -169,15 +169,15 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "Setting up a new project, writing the first version and getting it online takes many tools and many steps before anyone can see it.",
     solution:
-      "Open Project in Studio and ask the agent to build what you have in mind. Push your work to GitHub, connect the Vercel plugin, and ask the agent to create the Vercel project and deploy it.",
+      "Open Project and ask the agent to build what you have in mind. Push your work to GitHub, connect the Vercel plugin, and ask the agent to create the Vercel project and deploy it.",
     result: "A live preview on your own Vercel account that you can open and share.",
     steps: [
-      "Describe the app in Project in Studio and let the agent build it.",
+      "Describe the app in Project and let the agent build it.",
       "Push your work to GitHub.",
       "Connect Vercel in the AI Hub and ask the agent to deploy.",
     ],
     tryPrompt: "Build a simple booking page for my salon with a contact form.",
-    relatedSolution: { label: "Project in Studio", href: "/solutions/project-mode" },
+    relatedSolution: { label: "Project", href: "/solutions/project-guide" },
     order: 6,
   },
   {
@@ -190,7 +190,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You need a simple site for a portfolio, an event or a small shop, but hosting, domains and code feel like too much for something small.",
     solution:
-      "Describe the site in Studio. Classgrid AI writes the pages, styles and images, then publishes it at a name you choose on sites.classgrid.in.",
+      "Describe the site in a chat. Classgrid AI writes the pages, styles and images, then publishes it at a name you choose on sites.classgrid.in.",
     result: "A live website at yourname.sites.classgrid.in that you can share with anyone.",
     steps: [
       "Describe the site and what it should show.",
@@ -198,7 +198,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Open the link it sends back and share it.",
     ],
     tryPrompt: "Build me a one-page portfolio site and publish it as priya-designs.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 7,
   },
   {
@@ -211,7 +211,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You need a picture for a post, a thumbnail or a flyer today, and searching stock sites or waiting on a designer takes too long.",
     solution:
-      "Describe the image in Studio, or type @ and pick Create image. Classgrid AI makes it and shows it in the chat.",
+      "Describe the image in a chat, or type @ and pick Create image. Classgrid AI makes it and shows it in the chat.",
     result: "A new image right in the chat. Every image you create is kept in the AI Hub under Images.",
     steps: [
       "Describe what you want to see, the style and the colours.",
@@ -219,7 +219,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Download it or find it later in the AI Hub.",
     ],
     tryPrompt: "Make a YouTube thumbnail background for a video about budget travel in Goa.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 8,
   },
   {
@@ -319,7 +319,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Tell Classgrid AI what to remind you about and when, once or on repeat. It writes the reminder and creates a schedule, and you can see it on the Scheduled page.",
     result: "The reminder arrives by email at the right time, and on WhatsApp too if your number is verified.",
     steps: [
-      "Ask in Studio, like \"Remind me every Friday at 6 pm\".",
+      "Ask in a chat, like \"Remind me every Friday at 6 pm\".",
       "Check the schedule on the Scheduled page.",
       "Get the reminder by email and WhatsApp.",
     ],
@@ -358,15 +358,15 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "Setting up a code editor, tools and packages on every computer takes time, and a shared lab PC or a borrowed laptop rarely has what you need. Your code ends up stuck on one machine.",
     solution:
-      "Open Project in Studio on chat.classgrid.in. It's VS Code running in your browser, with a built-in terminal and the Classgrid agent in its own panel. Packages install by themselves, and Python and Node are ready. Your code is kept on GitHub, not on the computer you're using.",
+      "Open Project on chat.classgrid.in. It's VS Code running in your browser, with a built-in terminal and the Classgrid agent in its own panel. Packages install by themselves, and Python and Node are ready. Your code is kept on GitHub, not on the computer you're using.",
     result: "Code from any computer with a browser, with an AI that writes, explains and fixes code beside you, and no setup or local storage needed.",
     steps: [
-      "Sign in at chat.classgrid.in, open Studio and pick Project in its left sidebar.",
+      "Sign in at chat.classgrid.in and pick Project in the left sidebar.",
       "Connect GitHub and open a repo, or start a new one.",
       "Open the Agent panel and ask it to build, explain or fix code.",
     ],
     tryPrompt: "Explain how this project works and add a contact form to the home page.",
-    relatedSolution: { label: "Project in Studio", href: "/solutions/project-mode" },
+    relatedSolution: { label: "Project", href: "/solutions/project-guide" },
     order: 15,
   },
   {
@@ -379,7 +379,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "When you're learning to code, one error message can block you for hours, and online answers often don't match your exact code.",
     solution:
-      "Paste your code and the error into Studio. Classgrid AI explains what went wrong in plain words, then writes and runs Python or JavaScript in its own safe sandbox to show the fix working.",
+      "Paste your code and the error into a chat. Classgrid AI explains what went wrong in plain words, then writes and runs Python or JavaScript in its own safe sandbox to show the fix working.",
     result: "You understand the mistake, see working code and learn the idea behind it, not just the answer.",
     steps: [
       "Paste your code and the error message.",
@@ -387,7 +387,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask it to run the fixed code and show you the output.",
     ],
     tryPrompt: "My Python loop prints the wrong total. Explain why and run the fixed version.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 16,
   },
   {
@@ -429,7 +429,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Practise, check your score and ask about the ones you got wrong.",
     ],
     tryPrompt: "Make 10 flashcards from this chapter, then quiz me on it.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 18,
   },
   {
@@ -471,7 +471,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask about any step you don't follow.",
     ],
     tryPrompt: "Solve this integral step by step and check the answer.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 20,
   },
   {
@@ -534,7 +534,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask it to post an announcement or a new assignment.",
     ],
     tryPrompt: "List my Google Classroom courses and show which assignments are due this week.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 23,
   },
   {
@@ -568,7 +568,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "A useful talk or tutorial is an hour long, and you only need the main ideas or one part of it.",
     solution:
-      "Paste the YouTube link into Studio and ask for a summary. You can also upload a video file and Classgrid AI will turn what's said into text.",
+      "Paste the YouTube link into a chat and ask for a summary. You can also upload a video file and Classgrid AI will turn what's said into text.",
     result: "The key points of the video, and answers to your questions about it.",
     steps: [
       "Paste the YouTube link.",
@@ -597,7 +597,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask for a day-by-day plan and set reminders for bookings.",
     ],
     tryPrompt: "Plan a 3-day trip from Pune to Lonavala this weekend. Show the weather and the route.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 26,
   },
   {
@@ -639,7 +639,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Copy it with one click and send.",
     ],
     tryPrompt: "Write a polite email asking my professor for a 2-day extension on my assignment.",
-    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-guide" },
     order: 28,
   },
 ];

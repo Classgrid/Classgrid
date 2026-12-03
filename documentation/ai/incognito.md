@@ -1,7 +1,7 @@
 ---
 title: Incognito
 slug: incognito
-category: agent-mode
+category: agent-guide
 order: 13
 description: Use an Incognito chat when you don't want a conversation saved to your history.
 ---
@@ -10,7 +10,7 @@ Sometimes you want to ask something without it staying in your chat list. An **I
 
 ## Start an Incognito chat
 
-1. In Studio, choose **Incognito chat**.
+1. On a new chat, click the ghost icon (**Incognito chat**) at the top right.
 2. The screen shows **"You're incognito"**.
 3. Type your message as usual.
 
