@@ -64,7 +64,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You open ten tabs, skim each page and still aren't sure which facts are current or where they came from. Copying notes from every site takes longer than the reading.",
     solution:
-      "Ask Classgrid AI in Agent mode. It searches the web by itself, opens the most useful pages and writes one answer with numbered citations. Paste a link and it reads that page too, even a long one.",
+      "Ask Classgrid AI in Studio. It searches the web by itself, opens the most useful pages and writes one answer with numbered citations. Paste a link and it reads that page too, even a long one.",
     result: "One answer where every claim links back to the page it came from, so you can check it in a click.",
     steps: [
       "Open chat.classgrid.in and ask your question in plain words.",
@@ -190,7 +190,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You need a simple site for a portfolio, an event or a small shop, but hosting, domains and code feel like too much for something small.",
     solution:
-      "Describe the site in Agent mode. Classgrid AI writes the pages, styles and images, then publishes it at a name you choose on sites.classgrid.in.",
+      "Describe the site in Studio. Classgrid AI writes the pages, styles and images, then publishes it at a name you choose on sites.classgrid.in.",
     result: "A live website at yourname.sites.classgrid.in that you can share with anyone.",
     steps: [
       "Describe the site and what it should show.",
@@ -198,7 +198,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Open the link it sends back and share it.",
     ],
     tryPrompt: "Build me a one-page portfolio site and publish it as priya-designs.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 7,
   },
   {
@@ -211,7 +211,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "You need a picture for a post, a thumbnail or a flyer today, and searching stock sites or waiting on a designer takes too long.",
     solution:
-      "Describe the image in Agent mode, or type @ and pick Create image. Classgrid AI makes it and shows it in the chat.",
+      "Describe the image in Studio, or type @ and pick Create image. Classgrid AI makes it and shows it in the chat.",
     result: "A new image right in the chat. Every image you create is kept in the AI Hub under Images.",
     steps: [
       "Describe what you want to see, the style and the colours.",
@@ -219,7 +219,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Download it or find it later in the AI Hub.",
     ],
     tryPrompt: "Make a YouTube thumbnail background for a video about budget travel in Goa.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 8,
   },
   {
@@ -319,7 +319,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Tell Classgrid AI what to remind you about and when, once or on repeat. It writes the reminder and creates a schedule, and you can see it on the Scheduled page.",
     result: "The reminder arrives by email at the right time, and on WhatsApp too if your number is verified.",
     steps: [
-      "Ask in Agent mode, like \"Remind me every Friday at 6 pm\".",
+      "Ask in Studio, like \"Remind me every Friday at 6 pm\".",
       "Check the schedule on the Scheduled page.",
       "Get the reminder by email and WhatsApp.",
     ],
@@ -379,7 +379,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "When you're learning to code, one error message can block you for hours, and online answers often don't match your exact code.",
     solution:
-      "Paste your code and the error into Agent mode. Classgrid AI explains what went wrong in plain words, then writes and runs Python or JavaScript in its own safe sandbox to show the fix working.",
+      "Paste your code and the error into Studio. Classgrid AI explains what went wrong in plain words, then writes and runs Python or JavaScript in its own safe sandbox to show the fix working.",
     result: "You understand the mistake, see working code and learn the idea behind it, not just the answer.",
     steps: [
       "Paste your code and the error message.",
@@ -387,7 +387,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask it to run the fixed code and show you the output.",
     ],
     tryPrompt: "My Python loop prints the wrong total. Explain why and run the fixed version.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 16,
   },
   {
@@ -429,7 +429,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Practise, check your score and ask about the ones you got wrong.",
     ],
     tryPrompt: "Make 10 flashcards from this chapter, then quiz me on it.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 18,
   },
   {
@@ -471,7 +471,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask about any step you don't follow.",
     ],
     tryPrompt: "Solve this integral step by step and check the answer.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 20,
   },
   {
@@ -534,7 +534,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask it to post an announcement or a new assignment.",
     ],
     tryPrompt: "List my Google Classroom courses and show which assignments are due this week.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 23,
   },
   {
@@ -568,7 +568,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
     challenge:
       "A useful talk or tutorial is an hour long, and you only need the main ideas or one part of it.",
     solution:
-      "Paste the YouTube link into Agent mode and ask for a summary. You can also upload a video file and Classgrid AI will turn what's said into text.",
+      "Paste the YouTube link into Studio and ask for a summary. You can also upload a video file and Classgrid AI will turn what's said into text.",
     result: "The key points of the video, and answers to your questions about it.",
     steps: [
       "Paste the YouTube link.",
@@ -597,7 +597,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Ask for a day-by-day plan and set reminders for bookings.",
     ],
     tryPrompt: "Plan a 3-day trip from Pune to Lonavala this weekend. Show the weather and the route.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 26,
   },
   {
@@ -639,7 +639,7 @@ export const LOCAL_USE_CASES: UseCase[] = [
       "Copy it with one click and send.",
     ],
     tryPrompt: "Write a polite email asking my professor for a 2-day extension on my assignment.",
-    relatedSolution: { label: "Agent mode", href: "/solutions/agent-mode" },
+    relatedSolution: { label: "the AI agent", href: "/solutions/agent-mode" },
     order: 28,
   },
 ];

@@ -4,7 +4,6 @@ import dynamic from "next/dynamic";
 import { DemoRequestForm } from "@/components/sections/DemoRequestForm";
 import { HomeDevScrollReset } from "@/components/layout/HomeDevScrollReset";
 import { AgentHeroSection } from "@/components/sections/agent/AgentHeroSection";
-import { ViewPlatformPreview } from "@/components/sections/ViewPlatformPreview";
 import { AgentWorkflowsSection } from "@/components/sections/agent/AgentWorkflowsSection";
 import { AgentRealWorkSection } from "@/components/sections/agent/AgentRealWorkSection";
 import { AgentSchedulesSection } from "@/components/sections/agent/AgentSchedulesSection";
@@ -375,7 +374,8 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
 
       {showShowcase ? (
         <div className="relative z-10 w-full dark:[&>main]:bg-background">
-          <ViewPlatformPreview />
+          {/* Studio, the one mode of the app: the Studio preview with its heading (it was lower on the page) */}
+          <AgentStudioSection />
         </div>
       ) : null}
 
@@ -383,8 +383,6 @@ async function LocalizedHomePage({ lang }: LocalizedPageProps) {
       <AgentRealWorkSection />
 
       <HomeCapabilitiesSection />
-
-      <AgentStudioSection />
 
       <HomeTaskMoviesSection />
 

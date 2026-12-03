@@ -202,7 +202,7 @@
     },
     {
       "question": "Can it host a simple site for me?",
-      "answer": "In Agent mode (not Project in Studio) the agent can publish a site to yourname.sites.classgrid.in. In Project, use Vercel."
+      "answer": "In a Studio chat (not in Project) the agent can publish a site to yourname.sites.classgrid.in. In Project, use Vercel."
     }
   ],
   "plainEnglishHeading": "What Project in Studio can do, in plain English",

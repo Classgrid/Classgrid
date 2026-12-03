@@ -25,6 +25,7 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  ChevronsUpDown,
   CodeXml,
   Copy,
   Download,
@@ -35,9 +36,11 @@ import {
   Files,
   Folder,
   FolderOpen,
+  FolderPlus,
   GitBranch,
   GitPullRequest,
   Globe,
+  House,
   Library,
   ListFilter,
   Mic,
@@ -48,16 +51,20 @@ import {
   PhoneOff,
   Plus,
   Search,
+  Shield,
+  ShieldCheck,
   Square,
   SquarePen,
   SquareTerminal,
   Terminal,
   ThumbsDown,
   ThumbsUp,
+  Users,
   Volume2,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { AiHubIcon } from "@/components/sections/studio-preview/ComposerIcons";
 import type { PreviewKey } from "@/components/layout/nav/nav-data";
 
 type Size = "large" | "small" | "tall" | "featured";
@@ -330,6 +337,7 @@ const FileRow = ({ name, meta }: { name: string; meta?: string }) => (
 /** A chat in Agent mode with one question and its finished reply (the solution pages' demo chats) */
 function AgentChat({
   title,
+  crumb,
   ask,
   file,
   worked,
@@ -338,6 +346,8 @@ function AgentChat({
   className,
 }: {
   title: string;
+  /** What the chat belongs to, before its name in the top bar: "Conversations" for a chat with no project */
+  crumb?: string;
   ask: string;
   file?: { name: string; kind: string };
   worked: string;
@@ -348,6 +358,12 @@ function AgentChat({
   return (
     <div className={cn("flex min-h-0 flex-col", className)}>
       <div className="flex h-9 shrink-0 items-center gap-1.5 px-1 text-[12px]">
+        {crumb ? (
+          <>
+            <span className={cn("shrink-0", MUTED)}>{crumb}</span>
+            <span className={cn("shrink-0", FAINT)}>/</span>
+          </>
+        ) : null}
         <span className="truncate">{title}</span>
         <ChevronDown className={cn("size-3 shrink-0", MUTED)} />
       </div>
@@ -465,32 +481,104 @@ const Studio: Scene = ({ w, h }) => {
   );
 };
 
-/** The Agent mode sidebar (ViewPlatformPreview.tsx) */
-function AgentSide() {
-  const rows = [
-    { label: "New Chat", icon: <SquarePen className="size-3.5" />, active: true },
-    { label: "Schedule", icon: <Calendar className="size-3.5" /> },
-    { label: "Library", icon: <Library className="size-3.5" /> },
-    { label: "Calls", icon: <Phone className="size-3.5" /> },
-    { label: "Grids", icon: <Mark className="size-3.5 opacity-70 grayscale" /> },
-  ];
+/** The web app's icon strip on the far left (StudioIconStrip.tsx, smaller): Home, Library, Calls, Project, a short
+ *  line, Grids, Requests, Audit Logs, and the bell and the account at its foot. Black in dark, the sidebar's colour
+ *  with a hairline in light */
+function WebStrip() {
+  const btn = "flex size-[22px] shrink-0 items-center justify-center rounded-[6px]";
+  const rest = cn(MUTED, "dark:text-[#afafaf]");
   return (
-    <div className={cn("flex w-[150px] shrink-0 flex-col border-r", LINE, SIDE)}>
-      <div className="flex items-center gap-1.5 p-2.5 text-[11.5px] font-semibold">
-        <Mark className="size-4" />
-        Classgrid
+    <div className={cn(LINE, SIDE, "flex w-[30px] shrink-0 flex-col items-center gap-2 border-r py-1.5 dark:border-r-0 dark:bg-black")}>
+      <span className={cn(btn, HOVER, "dark:bg-[#2a2a2a]")}>
+        <House className="size-3" />
+      </span>
+      {[Library, Phone, CodeXml].map((Icon, i) => (
+        <span key={i} className={cn(btn, rest)}>
+          <Icon className="size-3" />
+        </span>
+      ))}
+      <span className="h-px w-3.5 shrink-0 bg-black/10 dark:bg-white/15" />
+      <span className={btn}>
+        <Mark className="size-3 opacity-70 grayscale" />
+      </span>
+      {[Users, Shield].map((Icon, i) => (
+        <span key={i} className={cn(btn, rest)}>
+          <Icon className="size-3" />
+        </span>
+      ))}
+      <span className="flex-1" />
+      <Bell className={cn("size-3 shrink-0", rest)} />
+      <img src="/android-chrome-512x512.png" alt="" className="mb-1 size-[18px] shrink-0 rounded-full object-cover" />
+    </div>
+  );
+}
+
+/** The web app's sidebar beside the strip: the name with search and switch, the two rows (New Chat, Schedule), then
+ *  Conversations (the open chat is one of them) and Projects. No account row: it is at the strip's foot */
+function AgentSide() {
+  const head = cn(FAINT, "flex items-center px-1.5 py-1 text-[10px] font-medium dark:text-[#afafaf]");
+  return (
+    <div className={cn(LINE, SIDE, "flex w-[128px] shrink-0 flex-col border-r dark:border-white/[0.08] dark:bg-[#141414] dark:text-[#ededed]/80")}>
+      <div className="flex h-9 shrink-0 items-center gap-1.5 px-2.5">
+        <span className="mr-auto text-[14px] font-semibold tracking-tight text-black dark:text-[#ededed]">Classgrid</span>
+        <Search className={cn("size-3", MUTED)} />
+        <ChevronsUpDown className={cn("size-3", MUTED)} />
       </div>
-      <div className={cn("mx-2.5 mb-2 flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10.5px]", LINE, CARD, MUTED)}>
-        <Search className="size-3" />
-        Search chat
-      </div>
-      <div className="space-y-0.5 px-1.5">
-        {rows.map((r) => (
-          <div key={r.label} className={cn("flex h-6 items-center gap-2 rounded-md px-2 text-[11.5px] font-medium", r.active ? HOVER : MUTED)}>
-            {r.icon}
-            {r.label}
+      <div className="mx-1.5 border-b border-[#d4d4d8]/50 pb-1.5 dark:border-white/[0.08]">
+        {[
+          { label: "New Chat", Icon: SquarePen },
+          { label: "Schedule", Icon: Calendar },
+        ].map(({ label, Icon }) => (
+          <div key={label} className="flex h-6 items-center gap-2 rounded-md px-1.5 text-[11.5px] font-medium">
+            <Icon className="size-3.5 shrink-0" />
+            {label}
           </div>
         ))}
+      </div>
+      <div className="min-h-0 flex-1 overflow-hidden px-1.5 pt-1.5">
+        <div className={head}>
+          <span>Conversations</span>
+          <ChevronDown className="ml-0.5 size-2.5" />
+          <ListFilter className="ml-auto size-3" />
+          <FolderPlus className="ml-1.5 size-3" />
+        </div>
+        <div className={cn(HOVER, "flex h-6 items-center rounded-md px-1.5 text-[11.5px] font-medium text-black dark:bg-[#2a2a2a] dark:text-[#ededed]")}>
+          <span className="min-w-0 flex-1 truncate">Weekly sales report</span>
+        </div>
+        <div className="flex h-6 items-center gap-1.5 px-1.5 text-[11.5px]">
+          <span className="min-w-0 flex-1 truncate">Launch email draft</span>
+          <span className={cn("text-[10px]", MUTED)}>1d</span>
+        </div>
+        <div className={cn(head, "mt-1")}>Projects</div>
+        <div className="flex h-6 items-center gap-2 rounded-md px-1.5 text-[11.5px]">
+          <Folder className="size-3.5 shrink-0" />
+          <span className="min-w-0 flex-1 truncate">classgrid-hero</span>
+          <ChevronRight className={cn("size-3", MUTED)} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Studio's message box in an open chat, as the app draws it since 2026-12-03 (StudioMessageBox.tsx, smaller): the
+ *  text on top, and one row under it: "+", the shield and the AI Hub sliders; the model with its thinking level, the
+ *  mic and the round send button (greyed: the box is empty) */
+function StudioBox({ className }: { className?: string }) {
+  return (
+    <div className={cn(LINE, "rounded-[18px] border bg-white shadow-sm dark:border-transparent dark:bg-[#212121] dark:shadow-[inset_0_0_1px_0_rgba(255,255,255,0.2)]", className)}>
+      <div className={cn(MUTED, "px-3.5 pt-2.5 text-[12px] dark:text-[#afafaf]")}>Ask a question...</div>
+      <div className={cn("flex items-center gap-2.5 px-3 pb-2 pt-2.5", MUTED)}>
+        <Plus className="size-3.5" />
+        <ShieldCheck className="size-3.5" />
+        <AiHubIcon className="size-3.5" />
+        <span className="ml-auto flex items-center gap-1 text-[11px]">
+          Auto
+          <span className={FAINT}>Normal</span>
+        </span>
+        <Mic className="size-3.5" />
+        <span className="flex size-5 items-center justify-center rounded-full bg-black text-white opacity-50 dark:bg-[#ededed] dark:text-black">
+          <ArrowUp className="size-3" />
+        </span>
       </div>
     </div>
   );
@@ -498,7 +586,8 @@ function AgentSide() {
 
 const AGENT_FILES = <ResultCard title="Created 3 files" rows={[<FileRow key="1" name="report.pdf" />, <FileRow key="2" name="charts/by_month.png" />, <FileRow key="3" name="data/clean.csv" />]} />;
 
-/** Agent mode: a file, the question, the steps, and the files it made (agent-mode.json, "Analyse a file") */
+/** The web app (chat.classgrid.in), a chat with no project: a file, the question, the steps, and the files it made
+ *  (agent-mode.json, "Analyse a file"), with the icon strip and the sidebar beside it when the card is wide */
 const Agent: Scene = ({ w, h }) => {
   const side = w >= 600;
   const card = w >= 400;
@@ -506,10 +595,16 @@ const Agent: Scene = ({ w, h }) => {
     <>
       <Win style={bleed(22, 20)}>
         <div className="flex min-h-0 flex-1">
-          {side ? <AgentSide /> : null}
+          {side ? (
+            <>
+              <WebStrip />
+              <AgentSide />
+            </>
+          ) : null}
           <AgentChat
             className={cn("min-w-0 flex-1 px-3", side && "pr-[250px]")}
-            title="Agent"
+            crumb="Conversations"
+            title="Weekly sales report"
             file={{ name: "sales-q3.xlsx", kind: "XLSX" }}
             ask="Analyse this and send me a PDF report with charts"
             worked="2m 14s"
@@ -517,7 +612,7 @@ const Agent: Scene = ({ w, h }) => {
             answer={h > 400 ? "Sales grew every month this quarter. September was the best month." : undefined}
           />
         </div>
-        {h > 400 ? <MessageBox className="mx-3 mb-8" /> : null}
+        {h > 400 ? <StudioBox className="mx-3 mb-8" /> : null}
       </Win>
       {card ? (
         <div className="absolute" style={{ right: 18, top: h > 400 ? h * 0.56 : side ? 52 : h * 0.6, width: side ? 210 : 190 }}>

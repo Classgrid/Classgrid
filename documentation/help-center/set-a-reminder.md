@@ -16,7 +16,7 @@ So "Remind me to send the weekly sales report every Friday at 6 pm" works well. 
 
 ## Steps
 
-1. Open a chat in Agent mode.
+1. Open a chat in Studio.
 2. Say what you want and when. For example: "Remind me every Monday, Wednesday and Friday at 7 am to go for a walk."
 3. The AI writes the reminder text and creates the schedule.
 4. Your reminder shows on the **Scheduled** page with its **Repeat** label.

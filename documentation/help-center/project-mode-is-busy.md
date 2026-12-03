@@ -22,7 +22,7 @@ Your code is safe. It's kept on GitHub, and nothing is lost.
 
 ## While you wait
 
-- Use **Agent mode** for questions, research or files. Click your name at the top of the sidebar and, under **Switch Mode**, choose **Agent**.
+- Use a **Studio** chat for questions, research or files. Go back to the Studio chat and click **New Chat**.
 - Read your code or pull requests on GitHub.
 
 ## Other loading messages

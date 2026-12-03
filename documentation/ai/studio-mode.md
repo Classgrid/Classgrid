@@ -19,11 +19,9 @@ You chat with the agent on the left. On the right, a pane with tabs shows everyt
 - Building or fixing a project by chatting, while you watch every file and command.
 - Reviewing a website's design and UI, not just its text.
 
-## Switch to Studio Mode
+## Open Studio Mode
 
-1. Open chat.classgrid.in and sign in.
-2. Click your name at the top of the sidebar. A menu opens under **Switch Mode**.
-3. Choose **Studio**. (Choose **Agent** to switch back.)
+Open chat.classgrid.in and sign in. Studio is the one mode of Classgrid AI, so it opens straight away.
 
 To open Project, click **Project** in Studio's left sidebar. Its page is [chat.classgrid.in/c/studio/project](https://chat.classgrid.in/c/studio/project).
 
@@ -38,7 +36,7 @@ To open Project, click **Project** in Studio's left sidebar. Its page is [chat.c
 | Part | Where | What it does |
 |---|---|---|
 | **Sidebar** | Left | New Chat, Search, Pinned Chats and Recent Chats, plus **Project** (the code editor). Drag its edge to make it wider; double-click the edge to reset it |
-| **Chat** | Middle | Talk to the agent, as in Agent mode |
+| **Chat** | Middle | Talk to the agent |
 | **Pane** | Right | Tabs that show the browser, files, terminal and more |
 
 The pane starts hidden. Click **Show pane** at the top right of the chat to open it. It also opens by itself:
@@ -58,12 +56,12 @@ See [Studio tabs](/docs/studio-tabs) for every tab.
 
 ## Pick a project
 
-A project gives the agent your code to work on. Above the chat box on a new chat, click the project button (it shows the project name, or **No project**) and choose one:
+A project gives the agent your code to work on. Above the chat box on a new chat, click the project button (it shows the project name, or **Conversations**) and choose one:
 
 - **Search projects** to find one, under **Recent**.
 - **New project** to make one: give it a **Name**, then choose **Start without a repo** or **Link a GitHub repo**.
 - Hover over a project to **Rename** it, **Link a repo** or **Change repo**, or **Delete** it.
-- **No project** to chat without one.
+- **Conversations** to chat without one.
 
 Projects are shared between the Studio chat and Project, which is inside Studio. The project you pick is also the open project in Project.
 

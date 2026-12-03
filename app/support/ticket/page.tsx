@@ -61,7 +61,7 @@ function normalizeSupportEmail(value?: string | null) {
 const CATEGORY_LABELS: Record<string, string> = {
   general: "General Question",
   login: "Login & Account",
-  ai: "Agent Mode",
+  ai: "AI Agent",
   "project-mode": "Studio, Project & GitHub",
   billing: "Billing & Credits",
   whatsapp: "WhatsApp & Calls",
@@ -569,7 +569,7 @@ export default function RaiseTicketPage() {
                     <SelectContent side="bottom" className="max-h-[280px] overflow-y-auto">
                       <SelectItem value="general">General Question</SelectItem>
                       <SelectItem value="login">Login &amp; Account</SelectItem>
-                      <SelectItem value="ai">Agent Mode</SelectItem>
+                      <SelectItem value="ai">AI Agent</SelectItem>
                       <SelectItem value="project-mode">Studio, Project &amp; GitHub</SelectItem>
                       <SelectItem value="billing">Billing &amp; Credits</SelectItem>
                       <SelectItem value="whatsapp">WhatsApp &amp; Calls</SelectItem>
@@ -594,7 +594,7 @@ export default function RaiseTicketPage() {
                     <option value="" disabled>Select category</option>
                     <option value="general">General Question</option>
                     <option value="login">Login &amp; Account</option>
-                    <option value="ai">Agent Mode</option>
+                    <option value="ai">AI Agent</option>
                     <option value="project-mode">Studio, Project &amp; GitHub</option>
                     <option value="billing">Billing &amp; Credits</option>
                     <option value="whatsapp">WhatsApp &amp; Calls</option>

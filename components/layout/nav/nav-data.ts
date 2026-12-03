@@ -82,7 +82,7 @@ export const NAV_MENUS: NavMenu[] = [
         preview: "studio",
       },
       {
-        label: "Agent mode",
+        label: "AI agent",
         href: "/solutions/agent-mode",
         description: "One agent for everyday work.",
         preview: "agent",
@@ -208,7 +208,7 @@ export const NAV_PLAIN: NavPlainLink[] = [
 /** The links of the docs header (on /docs pages) */
 export const DOCS_LINKS: NavPlainLink[] = [
   { label: "Getting Started", href: "/docs/introduction" },
-  { label: "Agent mode", href: "/docs/agent-mode" },
+  { label: "AI agent", href: "/docs/agent-mode" },
   { label: "Studio", href: "/docs/studio-mode" },
   { label: "Grids", href: "/docs/grids" },
   { label: "Changelog", href: "/changelog" },

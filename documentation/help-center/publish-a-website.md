@@ -10,7 +10,7 @@ Classgrid AI can build a website and put it live in one chat. Your site goes liv
 
 ## Steps
 
-1. Open a chat in **Agent mode**.
+1. Open a chat in **Studio**.
 2. Describe the site. For example: "Build me a simple, modern one-page personal portfolio website."
 3. The agent writes the pages and styles.
 4. Tell it the name you want: "Publish it as priya-designs."
@@ -43,7 +43,7 @@ Then ask the agent to publish again to the same name.
 
 ## If it doesn't work
 
-- **Publishing isn't offered?** Publishing to `sites.classgrid.in` works only in Agent mode chats at chat.classgrid.in. It doesn't work in Project chats, or in tasks started from a WhatsApp call or an email.
+- **Publishing isn't offered?** Publishing to `sites.classgrid.in` works only in Studio chats at chat.classgrid.in. It doesn't work in Project chats, or in tasks started from a WhatsApp call or an email.
 - **Working in Project?** Use the Vercel plugin instead. See [Deploy to Vercel](/help-center/article/deploy-to-vercel).
 - **Name already taken?** Pick another name.
 

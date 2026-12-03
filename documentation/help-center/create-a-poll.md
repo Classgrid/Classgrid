@@ -21,7 +21,7 @@ Members tap an option to vote. Open **Poll Results** to see the votes for each o
 
 ## Ask the AI to make a poll
 
-You can also ask from your own AI chat in Agent mode:
+You can also ask from your own AI chat in Studio:
 
 1. Ask: "Make a poll in the Friends Trip group: which weekend works, 8th, 15th or 22nd? Allow multiple answers."
 2. Check the poll the agent suggests and confirm.

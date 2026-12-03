@@ -33,7 +33,7 @@ Send another email from your account email. It adds to the task that is already 
 
 ## Let the agent send emails for you
 
-In any Agent mode chat, ask the agent to send an email. It sends from **agent@classgrid.in** and can attach files:
+In any Studio chat, ask the agent to send an email. It sends from **agent@classgrid.in** and can attach files:
 
 - "Make this report a PDF and email it to priya@example.com."
 - "Email me the meeting notes with the slides attached."

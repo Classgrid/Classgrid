@@ -6,12 +6,19 @@ export const CHAT_TITLE = "Add a pricing section";
 export type SidebarChat = { title: string; time: string; active?: boolean };
 export type SidebarFolder = { name: string; open: boolean; chats: SidebarChat[]; more?: number };
 
+// Chats with no project: the "Conversations" section at the top of the sidebar's chat list, above "Projects"
+export const CONVERSATIONS: SidebarChat[] = [
+  { title: "Weekly sales report", time: "2h" },
+  { title: "Launch email draft", time: "1d" },
+];
+
 export const MASTERO_FOLDERS: SidebarFolder[] = [
   {
     name: PROJECT,
     open: true,
     chats: [
-      { title: CHAT_TITLE, time: "32m", active: true },
+      // (not marked as the open chat: the preview opens on a new, empty chat since 2026-12-03)
+      { title: CHAT_TITLE, time: "32m" },
       { title: "Fix the navbar on mobile", time: "4h" },
       { title: "Write tests for the API", time: "16h" },
     ],

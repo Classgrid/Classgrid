@@ -87,7 +87,7 @@ export const PLATFORM_RESOURCES: PlatformResource[] = [
   {
     label: "Classgrid AI",
     href: "https://chat.classgrid.in",
-    description: "Sign in or create an account to use Classgrid AI: Agent and Studio modes (with Project inside Studio), connected apps, and WhatsApp tasks.",
+    description: "Sign in or create an account to use Classgrid AI: Studio (with Project inside it), connected apps, and WhatsApp tasks.",
     category: "product",
     keywords: ["modules", "features", "product", "capabilities"],
   },

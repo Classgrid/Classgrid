@@ -19,7 +19,7 @@ async function getSidebarSections() {
   // Define the desired order of categories and their display names
   const categoryOrder = [
     { id: 'getting-started', label: 'Getting Started' },
-    { id: 'agent-mode', label: 'Agent mode' },
+    { id: 'agent-mode', label: 'AI agent' },
     { id: 'studio-mode', label: 'Studio Mode' },
     { id: 'project-mode', label: 'Project in Studio' },
     { id: 'grids', label: 'Grids' },

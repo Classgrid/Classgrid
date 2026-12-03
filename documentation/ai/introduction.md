@@ -20,12 +20,12 @@ Three things set Classgrid AI apart from a normal chatbot:
 
 | Part | What it is | Start here |
 |---|---|---|
-| **Agent mode** | The main AI chat: web search with sources, files, code, images, PDFs, websites, email, plugins and background tasks of up to 48 hours. | [Agent mode](/docs/agent-mode) |
+| **AI agent** | The main AI chat, in Studio: web search with sources, files, code, images, PDFs, websites, email, plugins and background tasks of up to 48 hours. | [AI agent](/docs/agent-mode) |
 | **Studio** | A full agentic workspace: the agent uses a live browser, your files and a terminal while you watch. **Project** sits in Studio's left sidebar: a full code editor in the browser, linked to your GitHub, where the AI sends every change as a pull request. | [Studio](/docs/studio-mode) and [Project](/docs/project-mode) |
 | **Grids** | 1:1 chats and groups with other Classgrid AI users, plus a shared AI chat for up to 4 people. | [Grids](/docs/grids) |
 | **WhatsApp** | Call Classgrid AI on WhatsApp, talk in English, and get results back on WhatsApp. | [WhatsApp calls](/docs/whatsapp-calls) |
 
-### Agent mode
+### AI agent
 
 This is the home screen of chat.classgrid.in. The message box says "Ask anything, analyse a file, or schedule a task…". From here you can:
 
@@ -40,7 +40,7 @@ This is the home screen of chat.classgrid.in. The message box says "Ask anything
 
 ### Studio and Project
 
-Classgrid AI has two modes: **Agent** and **Studio**. In Studio, the agent works in a live browser, your files and a terminal while you watch. See [Studio](/docs/studio-mode).
+Classgrid AI has one mode: **Studio**. In Studio, the agent works in a live browser, your files and a terminal while you watch. See [Studio](/docs/studio-mode).
 
 To work on your code, go to Studio and click **Project** in the left sidebar. You need a GitHub account. The agent reads, edits and runs your code, and saves your work as pull requests. See [Project](/docs/project-mode).
 
@@ -70,7 +70,7 @@ Verify your WhatsApp number, then WhatsApp-call Classgrid AI on **+91 81492 7703
 1. Follow the [Quickstart](/docs/quickstart) to sign up and run your first task.
 2. [Verify your WhatsApp](/docs/verify-whatsapp) to unlock calls and WhatsApp delivery.
 3. Learn how to [choose a model](/docs/choose-a-model), or just leave it on **Auto**.
-4. Read the [Agent mode](/docs/agent-mode) overview to see everything the agent can do.
+4. Read the [AI agent](/docs/agent-mode) overview to see everything the agent can do.
 
 <callout type="info">
 

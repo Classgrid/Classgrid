@@ -31,7 +31,7 @@ import { buildLangHref, type SupportedLang } from "@/lib/locale";
 
 const CATEGORIES = [
   {
-    title: "Agent Mode",
+    title: "AI Agent",
     value: "ai",
     description: "Answers, tool steps, research, or a task that stopped midway.",
     icon: Bot,

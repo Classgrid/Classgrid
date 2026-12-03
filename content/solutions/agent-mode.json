@@ -2,9 +2,9 @@
   "slug": "agent-mode",
   "order": 1,
   "menuGroup": "product",
-  "menuLabel": "Agent mode",
+  "menuLabel": "AI agent",
   "menuDescription": "One agent for everyday work",
-  "eyebrow": "Agent mode",
+  "eyebrow": "AI agent",
   "headline": "One agent. Real work done.",
   "subheadline": "Search the web, read your files, run code, make documents and websites, and keep working in the background, all from one chat.",
   "primaryCta": { "label": "Use Agent", "href": "https://chat.classgrid.in" },
@@ -144,7 +144,7 @@
         "floating": {
           "kind": "whatsapp",
           "sender": "Classgrid AI",
-          "text": "✅ Task completed. Your competitor comparison is ready: chat.classgrid.in/agent/5a1d4",
+          "text": "✅ Task completed. Your competitor comparison is ready: chat.classgrid.in/c/studio/5a1d4",
           "time": "9:12"
         }
       }
@@ -228,9 +228,9 @@
       "answer": "Yes. Sign up with your email and start on the Free plan. Move to Pro or Max when you need more."
     }
   ],
-  "plainEnglishHeading": "What Agent mode can do, in plain English",
+  "plainEnglishHeading": "What the agent can do, in plain English",
   "plainEnglish": [
-    "Agent mode is the main chat in Classgrid AI at chat.classgrid.in. You open it, type what you want in normal words, and the agent does the work for you. It is not only a chatbot that answers questions. It can search, read, write, make files, build small websites, send emails and keep working on a job in the background, and it comes back to you when the job is done.",
+    "Studio is the main chat in Classgrid AI at chat.classgrid.in. You open it, type what you want in normal words, and the agent does the work for you. It is not only a chatbot that answers questions. It can search, read, write, make files, build small websites, send emails and keep working on a job in the background, and it comes back to you when the job is done.",
     "It can look things up on the internet for you. When it answers from the web, it puts small numbers next to its sentences, and each number links to the page it read, so you can check where every fact came from. If you give it a link, it can open that page and read the whole thing, even a long one, and then explain it, summarise it or pull out what you need.",
     "It can read your files. You can drop in a PDF, a Word file, a PowerPoint (it also reads the speaker notes), an Excel sheet, a CSV, a plain text file, a photo or a voice recording, up to six files in one message. It understands what is inside, so you can ask it to turn a long document into notes, find the important numbers in a report, explain a chart in a photo, or turn a voice note into written text.",
     "It can make things for you, not just talk about them. It can draw an image from your idea, like a poster or a thumbnail. It can write and run real Python or JavaScript code on its own safe computer, so it can clean a messy spreadsheet, do the maths, draw charts and build files. It can hand you back finished files you can download: a PDF report, a Word document, a PowerPoint deck, an Excel sheet, or even a trimmed video or an audio clip.",
@@ -242,10 +242,10 @@
     "You choose how smart or how fast it should be. \"Auto\" picks the best model for each message by itself, or you can pick one yourself: Claude (Haiku, Sonnet, Opus and the most powerful one, Fable), DeepSeek, and more than ten other well-known models. Claude models are on Pro and Max. You can switch any time, even in the middle of a chat.",
     "It keeps your work tidy and private. Every file you upload or the agent makes is saved in your Library, where you can search and sort them. You can teach the agent about yourself, like your name, your job and how you like answers, and it will remember that in every chat. If you want a chat that is not saved at all, you can open an Incognito chat, and it disappears when you close it. You can delete any chat and disconnect any app whenever you want.",
     "You can also reach the agent on WhatsApp. After you verify your number, you can call the Classgrid number on WhatsApp, tell it what you need, hang up, and get the result back on WhatsApp. You can share any chat as a read-only link, or invite up to three other people into the same chat so you all work with the agent together.",
-    "In short: Agent mode is like having a smart helper who can research, read, write, calculate, design, build and remind, all from one chat box, and who keeps going even after you close the tab. It is free to start, and you can move to Pro or Max when you need more."
+    "In short: the agent is like having a smart helper who can research, read, write, calculate, design, build and remind, all from one chat box, and who keeps going even after you close the tab. It is free to start, and you can move to Pro or Max when you need more."
   ],
   "seo": {
-    "title": "Agent mode: an AI agent that does real work | Classgrid AI",
+    "title": "An AI agent that does real work | Classgrid AI",
     "description": "Search with sources, read files, run code, make charts, PDFs and websites, use your apps and keep working for up to 48 hours. Free to start."
   }
 }
