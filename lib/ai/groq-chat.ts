@@ -1,11 +1,10 @@
 /**
  * Multi-Provider LLM Client with Automatic Fallback & Tool Calling
  *
- * Provider chain: Gemini → Groq → Mistral
+ * Provider chain: GPT (Vercel AI Gateway) → GPT fallback → Gemini
  * Each provider uses the OpenAI-compatible chat completions format.
  * If the primary provider is rate-limited or fails, the next one is tried automatically.
  */
-import { MISTRAL_MODEL } from "@/lib/ai/mistral-model";
 import { GEMINI_MODEL } from "@/lib/ai/gemini-model";
 import google from 'googlethis';
 import * as cheerio from 'cheerio';
@@ -122,28 +121,10 @@ function getProviderChain(channel?: "web" | "whatsapp" | "telegram"): LLMProvide
     });
   }
 
-  // 2. Mistral (two keys)
-  const mistralKey = process.env.MISTRAL_API_KEY?.trim();
-  if (mistralKey) {
-    providers.push({
-      name: "mistral",
-      url: "https://api.mistral.ai/v1/chat/completions",
-      apiKey: mistralKey,
-      model: MISTRAL_MODEL,
-    });
-  }
+  // (No Mistral since 2026-12-04, owner: Mistral's Free plan ends API use on 1 January 2027 and Classgrid does not pay
+  // for it; it was also limited to 2 requests a minute and was rate-limited most of the time.)
 
-  const mistralKey2 = process.env.MISTRAL_API_KEY_2?.trim();
-  if (mistralKey2) {
-    providers.push({
-      name: "mistral-fallback",
-      url: "https://api.mistral.ai/v1/chat/completions",
-      apiKey: mistralKey2,
-      model: MISTRAL_MODEL,
-    });
-  }
-
-  // 3. Gemini last (Google AI Studio; its Flash models often answer "503 high demand")
+  // 2. Gemini last (Google AI Studio; its Flash models often answer "503 high demand")
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
   if (geminiKey) {
     providers.push({
@@ -634,7 +615,7 @@ export async function generateGroqReply({
   const chain = getProviderChain(channel);
 
   if (chain.length === 0) {
-    console.error("[llm] No API keys configured (GEMINI_API_KEY, GROQ_API_KEY, or MISTRAL_API_KEY)");
+    console.error("[llm] No API keys configured (AI_GATEWAY_API_KEY or GEMINI_API_KEY)");
     return null;
   }
 
