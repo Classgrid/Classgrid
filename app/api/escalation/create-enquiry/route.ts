@@ -1,4 +1,3 @@
-import { MISTRAL_MODEL } from "@/lib/ai/mistral-model";
 import { GEMINI_MODEL } from "@/lib/ai/gemini-model";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "next-sanity";
@@ -168,7 +167,7 @@ export async function GET(req: NextRequest) {
       console.log(`[create-enquiry] ✅ Updated Sanity ${escalationId} → ticket ${ticketId}`);
     }
 
-    // 4. Generate AI Draft response using Gemini (primary) + Mistral (fallback)
+    // 4. Generate AI Draft response using GPT (primary) + Gemini (fallback)
     const formattedTranscript = doc.chatTranscript?.map((t: any) => `${t.role}: ${t.content}`).join("\n") || "";
     const draftPrompt = `
       You are an expert customer success manager and support specialist for Classgrid (makers of Classgrid AI: one AI agent with no modes, available at chat.classgrid.in, in the desktop app, the Classgrid extension, Classgrid Code and the phone app, with Project for GitHub code, WhatsApp messages and calls, and connected apps like Gmail, Drive, Calendar, Notion, Slack and GitHub).
@@ -206,18 +205,7 @@ export async function GET(req: NextRequest) {
         apiKey: process.env.AI_GATEWAY_API_KEY?.trim() || "",
         model: process.env.AI_GATEWAY_MODEL_2?.trim() || "openai/gpt-5-mini",
       },
-      {
-        name: "mistral",
-        url: "https://api.mistral.ai/v1/chat/completions",
-        apiKey: process.env.MISTRAL_API_KEY?.trim() || "",
-        model: MISTRAL_MODEL,
-      },
-      {
-        name: "mistral-fallback",
-        url: "https://api.mistral.ai/v1/chat/completions",
-        apiKey: process.env.MISTRAL_API_KEY_2?.trim() || "",
-        model: MISTRAL_MODEL,
-      },
+      // (no Mistral since 2026-12-04: its Free plan ends API use on 1 January 2027, see lib/ai/groq-chat.ts)
       {
         name: "gemini",
         url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
