@@ -16,6 +16,10 @@
 // votes, feedback, dates and created date, so it keeps its place in lists), and the old one is deleted in the same
 // transaction. Before deleting, every document that still references an old one is checked: if one would still
 // reference it after the upload, nothing is written.
+// An old document that live documents reference (an old help category, which its articles point at) is deleted in a
+// SECOND transaction, right after the first has moved those references: Sanity refuses to delete a referenced
+// document in the transaction that moves its references away ("cannot be deleted as there are references to it",
+// seen with --check on 2026-12-03). Between the two the old category is empty, for a moment.
 import { sanityClient, readSeeds, readCategories } from "./lib/docs-seeds.mjs";
 
 const WRITE = process.argv.includes("--write");
@@ -210,6 +214,7 @@ for (const t of targets) {
 
 // ── Deleting the old documents ───────────────────────────────────────────────────────────────────
 const deleting = new Set(oldIds.filter((id) => live[id]).flatMap((id) => [id, ...(live[`drafts.${id}`] ? [`drafts.${id}`] : [])]));
+const deleteAfter = []; // referenced by live documents this upload re-points: deleted in the second transaction
 for (const id of deleting) {
   const refs = await client.fetch(`*[references($id)]{_id, _type, "ref": category._ref}`, { id });
   const blocking = refs.filter((r) => {
@@ -219,10 +224,11 @@ for (const id of deleting) {
     return !(plannedRef[base] && plannedRef[base] !== id);
   });
   if (blocking.length) fail(`${id} is still referenced by ${blocking.map((r) => `${r._id} (${r._type})`).join(", ")}`);
-  report.delete.push(`${id}${refs.length ? `  (its ${refs.length} references are moved or deleted first)` : "  (nothing references it)"}`);
+  if (refs.length) deleteAfter.push(id);
+  report.delete.push(`${id}${refs.length ? `  (its ${refs.length} references are moved or deleted first; deleted in the second step)` : "  (nothing references it)"}`);
 }
-// (patches above come first in the transaction, so references are moved before the deletes)
-for (const id of deleting) tx.delete(id);
+// (the ones nothing references go in this transaction; the referenced ones follow once it is written)
+for (const id of deleting) if (!deleteAfter.includes(id)) tx.delete(id);
 
 // ── Nothing may be left on an old category or with a duplicate address ──────────────────────────
 const strays = await client.fetch(`*[_type == "apiDoc" && category in $cats && !(_id in $ids)]._id`, {
@@ -265,6 +271,24 @@ if (!ops) {
 } else if (WRITE || CHECK) {
   const res = await tx.commit({ dryRun: !WRITE, returnDocuments: false, visibility: "sync" });
   console.log(`\n${WRITE ? "Written" : "Sanity accepted it (dry run, nothing written)"}: transaction ${res.transactionId || ""}, ${res.results.length} changes.`);
+  if (deleteAfter.length && !WRITE) {
+    console.log(`The second step (deleting ${deleteAfter.join(", ")}) can only be checked by Sanity once the first is written.`);
+  }
+  if (deleteAfter.length && WRITE) {
+    // Second step: the old documents whose references the first step moved. Checked again first: nothing may still
+    // point at one (the first step is written by now, so this stops WITHOUT undoing it and says what is left)
+    for (const id of deleteAfter) {
+      const left = await client.fetch(`*[references($id)]._id`, { id });
+      if (left.length) {
+        console.error(`\nThe first step is written, but ${id} is still referenced by ${left.join(", ")}: it was NOT deleted. Move those references, then run this again.`);
+        process.exit(1);
+      }
+    }
+    const tx2 = client.transaction();
+    for (const id of deleteAfter) tx2.delete(id);
+    const res2 = await tx2.commit({ returnDocuments: false, visibility: "sync" });
+    console.log(`Second step written: transaction ${res2.transactionId || ""}, deleted ${deleteAfter.join(", ")}.`);
+  }
   if (WRITE) {
     // The renamed documents kept their created date (their place in lists)?
     for (const [newId, oldId] of Object.entries(RENAMED)) {
