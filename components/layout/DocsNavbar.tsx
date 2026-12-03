@@ -135,6 +135,7 @@ const ICON_MAP: Record<string, any> = {
   "For Admins": ShieldCheck,
   "For Institutes": ShieldCheck,  // fallback alias
   "Agent mode": Bot,
+  "AI agent": Bot,
   "Grids": MessagesSquare,
   "WhatsApp calls": Phone,
   "Email & calendar": Mail,
@@ -245,7 +246,7 @@ export function DocsNavbar({
         {
           heading: "Classgrid AI",
           links: [
-            { label: "Agent mode",      href: "/solutions/agent-mode",     icon: Bot            },
+            { label: "AI agent",        href: "/solutions/agent-mode",     icon: Bot            },
             { label: "Project in Studio", href: "/solutions/project-mode", icon: Cpu          },
             { label: "Grids",           href: "/solutions/grids",    icon: MessagesSquare },
             { label: "WhatsApp calls",  href: "/solutions/whatsapp-calls", icon: Phone          },
@@ -286,7 +287,7 @@ export function DocsNavbar({
 
   const docsNavItems: NavItem[] = [
     { label: "Getting Started", href: "/docs" },
-    { label: "Agent mode", href: "/docs/agent-mode" },
+    { label: "AI agent", href: "/docs/agent-mode" },
     { label: "Studio", href: "/docs/studio-mode" },
     { label: "Grids", href: "/docs/grids" }
   ];
@@ -352,7 +353,7 @@ export function DocsNavbar({
             <nav className="hidden md:flex items-center gap-0.5">
               {[
                 { label: 'Getting Started', href: '/docs/introduction' },
-                { label: 'Agent mode',      href: '/docs/agent-mode' },
+                { label: 'AI agent',        href: '/docs/agent-mode' },
                 { label: 'Studio',          href: '/docs/studio-mode' },
                 { label: 'Grids',           href: '/docs/grids' },
                 { label: 'Changelog',       href: '/changelog' },
@@ -658,7 +659,7 @@ export function DocsNavbar({
                       <p className="mb-3 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Documentation</p>
                       {[
                         { label: 'Getting Started', href: '/docs/introduction' },
-                        { label: 'Agent mode',      href: '/docs/agent-mode' },
+                        { label: 'AI agent',        href: '/docs/agent-mode' },
                         { label: 'Studio',          href: '/docs/studio-mode' },
                         { label: 'Grids',           href: '/docs/grids' },
                         { label: 'Changelog',       href: '/changelog' },

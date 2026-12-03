@@ -94,11 +94,11 @@ export function ViewPlatformPreview() {
 
   const panelInput = (
     <form onSubmit={handleSubmit}>
-      {/* The "No project" tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
+      {/* The "Conversations" tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
       <div className="relative z-0 -mb-[24px] mx-[5px] flex items-center rounded-t-[22px] border border-b-0 border-black/[0.16] bg-black/[0.045] px-4 pb-[32px] pt-2 text-[13.5px] dark:border-white/[0.2] dark:bg-white/[0.06]" aria-hidden>
         <span className="flex h-7 items-center gap-1.5 text-[13px] text-muted-foreground">
           <FolderX className="size-[15px]" />
-          No project
+          Conversations
           <ChevronDown className="h-3.5 w-3.5 opacity-60" />
         </span>
       </div>

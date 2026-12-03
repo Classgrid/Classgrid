@@ -35,7 +35,7 @@ The agent sees your open file, your selection and the editor's errors, so you do
 
 ## Move a chat into a project
 
-Started something in Agent mode that became a coding job? Open the chat's menu, choose **Move to project**, and pick a project. The chat moves into that project and continues in Project.
+Started something in a Studio chat that became a coding job? Open the chat's menu, choose **Move to project**, and pick a project. The chat moves into that project and continues in Project.
 
 ## Good to know
 

@@ -158,7 +158,7 @@ function desktopPart(desktop: DesktopFacts | null): string[] {
 }
 
 const MODES_LINE =
-  "Modes: Classgrid AI has two modes, Agent and Studio. Project (the AI code editor for GitHub projects) is an item in Studio's left sidebar, at https://chat.classgrid.in/c/studio/project (old /c/project links open there). This is so on the website and in the desktop app since version 1.0.26 (16 November 2026). Never describe Project as a separate third mode.";
+  "Modes: Classgrid AI has one mode, Studio, on the website, in the desktop app and in the extension. What used to be Agent mode is now part of Studio: never describe Agent as a separate mode. Chats without a project are called Conversations. Project (the AI code editor for GitHub projects) is an item in Studio's left sidebar, at https://chat.classgrid.in/c/studio/project (old /c/project links open there). Project has been inside Studio on the website and in the desktop app since version 1.0.26 (16 November 2026). Never describe Project as a separate mode.";
 
 // The phone app: classgrid.in offers no phone download (no store link, no app file), so none is given
 const PHONE_LINE =

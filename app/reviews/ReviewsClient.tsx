@@ -14,7 +14,7 @@ const MotionDiv = motion.div as any;
 // Classgrid AI features a review can be about (old reviews with other values show no tag)
 const FEATURE_NAMES = ["Overall", "Agent Mode", "Project Mode", "WhatsApp", "Connected Apps", "Schedules", "Files & Reports", "Research", "AI Models"];
 // Labels shown for stored values that use old names (the stored value stays the same so old reviews keep their tag)
-const FEATURE_LABELS: Record<string, string> = { "Project Mode": "Studio & Project" };
+const FEATURE_LABELS: Record<string, string> = { "Agent Mode": "AI Agent", "Project Mode": "Studio & Project" };
 
 // Define the Review Type
 type Review = {
@@ -245,7 +245,7 @@ export default function ReviewsClient({ initialReviews }: { initialReviews: Revi
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Overall">Overall Experience</SelectItem>
-                      <SelectItem value="Agent Mode">Agent Mode</SelectItem>
+                      <SelectItem value="Agent Mode">AI Agent</SelectItem>
                       <SelectItem value="Project Mode">Studio &amp; Project</SelectItem>
                       <SelectItem value="WhatsApp">WhatsApp & Calls</SelectItem>
                       <SelectItem value="Connected Apps">Connected Apps</SelectItem>

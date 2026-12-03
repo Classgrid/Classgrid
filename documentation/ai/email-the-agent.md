@@ -45,7 +45,7 @@ You can also add details on WhatsApp while a task is running. See [Long tasks](/
 
 ## Let the agent send emails for you
 
-In any Agent mode chat, you can ask the agent to send an email. It sends it from **agent@classgrid.in**, and it can attach files it made or files you gave it.
+In any Studio chat, you can ask the agent to send an email. It sends it from **agent@classgrid.in**, and it can attach files it made or files you gave it.
 
 Examples:
 

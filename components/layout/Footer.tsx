@@ -81,7 +81,7 @@ const COLUMNS: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Product",
     links: [
-      { label: "Agent mode", href: "/solutions/agent-mode" },
+      { label: "AI agent", href: "/solutions/agent-mode" },
       { label: "Studio mode", href: "/docs/studio-mode" },
       { label: "Project in Studio", href: "/solutions/project-mode" },
       { label: "Grids", href: "/solutions/grids" },

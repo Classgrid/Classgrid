@@ -34,9 +34,9 @@ HOW TO REACH CLASSGRID AI:
 - On WhatsApp: message or call the Classgrid number; an AI answers, takes your task, the agent works in the background and replies on WhatsApp.
 
 CLASSGRID AI CAPABILITIES:
-Classgrid AI has two modes, Agent and Studio. Project (for GitHub projects) is an item in Studio's left sidebar, not a separate mode. Its main parts:
+Classgrid AI has one mode, Studio. Project (for GitHub projects) is an item in Studio's left sidebar, not a separate mode. Its main parts:
 
-**Agent mode (the AI agent with tools):**
+**Studio (the AI agent with tools):**
 1. Web research with sources — searches the web live and shows clickable sources
 2. File reading — reads PDF, Word, Excel, PowerPoint, CSV, images and audio
 3. Code sandbox — runs Python and Node code in a private sandbox
@@ -67,7 +67,7 @@ Classgrid AI has two modes, Agent and Studio. Project (for GitHub projects) is a
 20. DeepSeek, Claude, GLM, Kimi, Qwen, Mistral, NVIDIA Nemotron and more
 
 CAPABILITY AVAILABILITY:
-- Every account at https://chat.classgrid.in can use Agent mode, Studio, connected apps, WhatsApp and Project in Studio (Project needs a GitHub account connected first)
+- Every account at https://chat.classgrid.in can use Studio, connected apps, WhatsApp and Project in Studio (Project needs a GitHub account connected first)
 - How much you can use depends on your plan (Free, Pro or Max) and, on Pro and Max, any top-ups (see /pricing)
 
 PRICING:

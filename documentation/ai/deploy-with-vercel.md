@@ -59,12 +59,12 @@ Keep secret keys out of your website's code. Ask the agent to store them as envi
 |---|---|
 | A **Deploy** button in Project | Ask the agent to deploy with the Vercel plugin |
 | A **live preview** of a dev server running in the editor | Deploy a Vercel preview |
-| **Classgrid Cloud** hosting (`yourname.sites.classgrid.in`) | Available only in Agent mode. See [Publish a website](/docs/publish-a-website) |
+| **Classgrid Cloud** hosting (`yourname.sites.classgrid.in`) | Available only in Studio chats. See [Publish a website](/docs/publish-a-website) |
 | Rolling back a Vercel deploy or reading build logs through the agent | Use your Vercel dashboard |
 
 <callout type="warning">
 
-Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from an **Agent mode** chat. In Project, deploy with Vercel.
+Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from a **Studio** chat. In Project, deploy with Vercel.
 
 </callout>
 
@@ -72,7 +72,7 @@ Classgrid Cloud sites (`*.sites.classgrid.in`) can only be published from an **A
 
 | You want… | Use |
 |---|---|
-| A quick one-page site from a chat, no GitHub needed | Agent mode with [Publish a website](/docs/publish-a-website) |
+| A quick one-page site from a chat, no GitHub needed | A Studio chat with [Publish a website](/docs/publish-a-website) |
 | A real repo on GitHub with pull requests and your own hosting | Project in Studio with Vercel |
 
 ## FAQ
@@ -94,7 +94,7 @@ No. There is no live preview link for dev servers. Deploy a Vercel preview to se
 <details>
 <summary>Can I publish to sites.classgrid.in from Project?</summary>
 
-No. Classgrid Cloud sites are for Agent mode only.
+No. Classgrid Cloud sites are for Studio chats only.
 
 </details>
 

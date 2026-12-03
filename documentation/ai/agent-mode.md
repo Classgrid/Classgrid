@@ -1,12 +1,12 @@
 ---
-title: Agent Mode
+title: AI Agent
 slug: agent-mode
 category: agent-mode
 order: 1
 description: An overview of the Classgrid AI chat agent, its controls and everything it can do for you.
 ---
 
-Agent mode is the home screen of [chat.classgrid.in](https://chat.classgrid.in). It is an AI agent, not just a chatbot: it can search the web, read your files, run code, make files and images, publish websites, send email, use your connected apps and keep working in the background. You ask in plain words, and it picks the right tools.
+The home screen of [chat.classgrid.in](https://chat.classgrid.in) is Studio, where you chat with an AI agent, not just a chatbot: it can search the web, read your files, run code, make files and images, publish websites, send email, use your connected apps and keep working in the background. You ask in plain words, and it picks the right tools.
 
 ## The message box
 
@@ -75,15 +75,15 @@ You do not need special commands. Just say what you want, for example "Turn this
 - **Incognito chat** — "Incognito chats are not saved to your history or search." Closing the chat deletes it. See [Incognito](/docs/incognito).
 - **Library** — "Manage your uploaded and AI-generated files." See [Library](/docs/library).
 
-## Agent mode or Project?
+## Studio chat or Project?
 
-| Use Agent mode for | Use Project (in Studio) for |
+| Use a Studio chat for | Use Project (in Studio) for |
 |---|---|
 | Questions, research, files, images, documents, reminders | Working on a GitHub code repository |
 | Quick websites hosted at `sites.classgrid.in` | Changes saved as pull requests you review |
 | Plugins, email and WhatsApp | A full code editor with a terminal |
 
-To open Project, go to Studio and click **Project** in the left sidebar. A chat can be moved into a project with **Move to project**. See [Project](/docs/project-mode).
+To open Project, click **Project** in Studio's left sidebar. A chat can be moved into a project with **Move to project**. See [Project](/docs/project-mode).
 
 ## FAQ
 

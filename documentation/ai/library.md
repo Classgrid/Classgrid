@@ -49,7 +49,7 @@ The Library shows a **storage meter** so you can see how much space your files a
 
 ## Use a Library file in a new chat
 
-You don't need to upload the same file twice. From the message box in Agent mode:
+You don't need to upload the same file twice. From the message box in Studio:
 
 1. Type **@** in the message box to open the menu.
 2. Choose **Add from library** (*"Browse and search your files"*).

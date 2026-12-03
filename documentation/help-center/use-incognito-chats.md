@@ -10,7 +10,7 @@ An **Incognito chat** is a private, short-lived chat. It isn't saved to your his
 
 ## Steps
 
-1. In Agent mode, choose **Incognito chat**.
+1. In Studio, choose **Incognito chat**.
 2. The screen shows **"You're incognito"**.
 3. Type your message as usual.
 

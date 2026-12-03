@@ -78,7 +78,7 @@ export const placeholderChromeContent: ChromeContent = {
         {
           heading: "Classgrid AI",
           links: [
-            { label: "Agent mode", href: "/solutions/agent-mode" },
+            { label: "AI agent", href: "/solutions/agent-mode" },
             { label: "Project in Studio", href: "/solutions/project-mode" },
             { label: "Grids", href: "/solutions/grids" },
             { label: "WhatsApp calls", href: "/solutions/whatsapp-calls" },

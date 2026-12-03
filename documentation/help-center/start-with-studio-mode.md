@@ -3,22 +3,20 @@ title: How do I start with Studio Mode?
 slug: start-with-studio-mode
 category: studio-mode
 order: 1
-summary: Switch to Studio Mode, pick a project and let the agent work while you watch it in the browser, files and terminal.
+summary: Open Studio Mode, pick a project and let the agent work while you watch it in the browser, files and terminal.
 ---
 
 Studio Mode is a full agentic workspace: the agent browses, codes and runs commands for you. You chat on the left, and a pane on the right shows it working in a live browser, your files and a terminal.
 
-## Switch to Studio Mode
+## Open Studio Mode
 
-1. Sign in at [chat.classgrid.in](https://chat.classgrid.in).
-2. Click your name at the top of the sidebar.
-3. Under **Switch Mode**, choose **Studio**.
+Sign in at [chat.classgrid.in](https://chat.classgrid.in). Studio is the one mode of Classgrid AI, so it opens straight away.
 
 ## Pick a project (optional)
 
 To work on code, pick a project:
 
-1. On a new chat, click the project button above the chat box (it says **No project** at first).
+1. On a new chat, click the project button above the chat box (it says **Conversations** at first).
 2. Choose a project, or click **New project**.
 3. Wait for *"Getting [name] ready…"* to finish.
 

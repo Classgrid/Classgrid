@@ -62,9 +62,9 @@ You'll see **Welcome to Classgrid Agent**. Click **Start Chatting**.
 
 ![The Welcome to Classgrid Agent screen with the Start Chatting button](SCREENSHOT:onboarding-welcome)
 
-You land on the **Agent mode** home screen, with a greeting and a message box that says "Ask anything, analyse a file, or schedule a task…".
+You land on the **Studio** home screen, with a greeting and a message box that says "Ask anything, analyse a file, or schedule a task…".
 
-![The Agent mode home screen with the greeting and the message box](SCREENSHOT:home)
+![The Studio home screen with the greeting and the message box](SCREENSHOT:home)
 
 Type your first request right away. See [Start your first chat](/help-center/article/start-your-first-chat).
 

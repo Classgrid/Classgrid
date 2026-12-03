@@ -49,29 +49,30 @@ import {
   ListFilter,
   ListTree,
   Maximize2,
-  Mic,
   Minus,
   MoreVertical,
   PanelLeft,
   PanelRight,
   PanelRightClose,
   PanelRightOpen,
-  Paperclip,
   Phone,
   Plus,
   RotateCw,
   Search,
-  ShieldCheck,
+  Shield,
   Square,
   SquarePen,
   Terminal,
   ThumbsDown,
   ThumbsUp,
+  Users,
   Video,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FileBadge } from "@/components/sections/studio-preview/FileBadge";
+import { ClassgridLogoIcon } from "@/components/sections/studio-preview/ClassgridLogoIcon";
+import { StudioMessageBox } from "@/components/sections/studio-preview/StudioMessageBox";
 
 // The navbar stays at the top of the page (h-16); the window is held just under it
 const NAV_HEIGHT = 64;
@@ -94,7 +95,6 @@ const MONO = "font-[ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]";
 const SHIMMER =
   "animate-[shimmer_2.5s_linear_infinite] bg-[length:200%_100%] bg-clip-text text-transparent bg-[linear-gradient(110deg,#404040,35%,#fff,50%,#404040,75%,#404040)]";
 const ICON_BTN = "flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-[#e3e3dd] dark:hover:bg-[#262626]";
-const ROUND_BTN = "flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10";
 const ACTION_BTN =
   "flex h-7 w-7 items-center justify-center rounded-lg text-[#6b7280]/60 transition-colors hover:bg-[#f1f1ef] hover:text-black dark:text-[#ededed]/60 dark:hover:bg-[#181818] dark:hover:text-white";
 
@@ -103,12 +103,17 @@ const CHAT_TITLE = "Build a waitlist page";
 const PDF_NAME = "waitlist-brief.pdf";
 const QUESTIONS = ["What does this brief ask for?", "Build it.", "Run the tests and open the page."];
 
+// The desktop app's own rows, in its order (the platform repo's client AgentSidebar.tsx): Grids, Requests and Audit
+// Logs come after Project (owner, 2026-12-03, with a picture of the app's sidebar next to this one: "fix this too")
 const NAV = [
   { label: "New Chat", Icon: SquarePen },
   { label: "Schedule", Icon: Calendar },
   { label: "Library", Icon: Library },
   { label: "Calls", Icon: Phone },
   { label: "Project", Icon: CodeXml },
+  { label: "Grids", Icon: ClassgridLogoIcon },
+  { label: "Requests", Icon: Users },
+  { label: "Audit Logs", Icon: Shield },
 ];
 
 const OLD_CHATS = [
@@ -278,18 +283,6 @@ const FileChip = ({ path }: { path: string }) => (
     <FileBadge name={path} />
     {path}
   </span>
-);
-
-// The AI Hub button's icon, as the app draws it (AskAiPanel.tsx)
-const AiHubIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
-    <path d="M3 8h11" />
-    <circle cx="16" cy="8" r="2" />
-    <path d="M18 8h3" />
-    <path d="M3 16h3" />
-    <circle cx="8" cy="16" r="2" />
-    <path d="M10 16h11" />
-  </svg>
 );
 
 const CodeMark = () => (
@@ -975,67 +968,32 @@ export function StudioMotionDemo() {
                     </div>
                   </div>
 
-                  {/* Message box, as in an open chat (no project row). The visitor can write here; sending opens
-                      Classgrid Studio and sends the message there. */}
+                  {/* Message box, as in an open chat: the app's box since 2026-12-03 (StudioMessageBox.tsx, shared with the
+                      home page preview), with no strip under it and the AI Hub button in its row. The visitor can write
+                      here; sending opens Classgrid Studio and sends the message there. */}
                   <div className="mx-auto w-full max-w-[52rem] shrink-0 px-4 pb-10 sm:px-8">
-                    {/* The project tab on top of the message box, one shape with it (the desktop app since 1.0.74) */}
-                    <div className="mx-auto w-full sm:w-[80%]" aria-hidden>
-                      <div className="relative z-0 -mb-[24px] mx-[5px] flex items-center rounded-t-[22px] border border-b-0 border-black/[0.16] bg-black/[0.045] px-4 pb-[32px] pt-2 text-[13.5px] dark:border-white/[0.2] dark:bg-white/[0.06]">
-                        <span className={cn("flex h-7 items-center gap-1.5 text-[13px]", MUTED)}>
-                          <Folder className="size-[15px]" />
-                          {PROJECT}
-                          <ChevronDown className="h-3.5 w-3.5 opacity-60" />
-                        </span>
-                      </div>
-                    </div>
-                    <form
+                    <StudioMessageBox
+                      look="desktop"
+                      value={mine}
+                      onChange={setMine}
                       onSubmit={sendToStudio}
-                      className="@container relative z-[1] mx-auto w-full rounded-[24px] border border-black/[0.16] bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.18)] ring-[5px] ring-black/[0.03] transition-all duration-300 focus-within:border-black/80 focus-within:ring-1 focus-within:ring-black/80 sm:w-[80%] dark:border-white/[0.2] dark:bg-[#1e1e1e] dark:shadow-[0_8px_28px_-8px_rgba(0,0,0,0.7)] dark:ring-white/[0.035] dark:focus-within:border-white/50 dark:focus-within:ring-white/50"
-                    >
-                      {/* A taller box, as in the app: the words start at the top and the buttons sit under them. Enter sends. */}
-                      <textarea
-                        rows={2}
-                        value={mine}
-                        onChange={(e) => setMine(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.shiftKey) sendToStudio(e);
-                        }}
-                        aria-label="Message Classgrid Studio"
-                        placeholder="Ask a question..."
-                        className="mb-12 block min-h-[72px] w-full resize-none bg-transparent px-4 pb-1 pt-4 text-[15px] leading-6 outline-none [scrollbar-width:none] placeholder:text-[#6b7280] dark:placeholder:text-[#ededed]/60"
-                      />
-                      <div className={cn("absolute bottom-3 left-4 flex items-center gap-1", MUTED)} aria-hidden>
-                        <span data-d="clip" className={ROUND_BTN}>
-                          <Paperclip className="h-4 w-4 -rotate-45" />
-                        </span>
-                        <span className={ROUND_BTN}>
-                          <AiHubIcon className="h-4 w-4" />
-                        </span>
-                      </div>
-                      <div className={cn("absolute bottom-3 right-3 flex items-center gap-0.5", MUTED)}>
-                        <span className={ROUND_BTN}>
-                          <ShieldCheck className="h-4 w-4" />
-                        </span>
-                        <span className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium transition-colors hover:bg-black/[0.06] dark:hover:bg-white/10" title="DeepSeek V4.1 Flash">
-                          {/* The model's logo and name; a narrow box shows only the arrow */}
-                          <img src="/download/deepseek.svg" alt="" aria-hidden="true" className="h-3.5 w-3.5 shrink-0 scale-[1.7] object-contain @max-[28rem]:hidden" />
-                          <span className="whitespace-nowrap @max-[28rem]:hidden">DeepSeek V4.1 Flash</span>
-                          <ChevronDown className="h-3.5 w-3.5 shrink-0 opacity-60" />
-                        </span>
-                        <span className={ROUND_BTN}>
-                          <Mic className="h-4 w-4" />
-                        </span>
-                        {/* Send; while Classgrid AI works it is Stop */}
-                        <button type="submit" aria-label="Send to Classgrid Studio" className={cn("relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black text-white shadow-sm transition-opacity dark:bg-white dark:text-black", !mine.trim() && "opacity-50")}>
+                      ariaLabel="Message Classgrid Studio"
+                      placeholder="Ask a question..."
+                      sendLabel="Send to Classgrid Studio"
+                      model={{ name: "DeepSeek V4.1 Flash", logo: "/download/deepseek.svg", logoClassName: "h-3.5 w-3.5 scale-[1.7]", level: "Normal" }}
+                      plusHook="clip"
+                      sendContent={
+                        <>
+                          {/* Send; while Classgrid AI works it is Stop */}
                           <span data-d="send-arrow" className={cn("flex", mine.trim() && "!visible !opacity-100")}>
-                            <ArrowUp className="h-4 w-4" />
+                            <ArrowUp className="h-5 w-5" strokeWidth={2} />
                           </span>
                           <span data-d="stop" className={cn("invisible absolute inset-0 flex items-center justify-center opacity-0", mine.trim() && "!invisible")}>
                             <Square className="h-3 w-3 fill-current" />
                           </span>
-                        </button>
-                      </div>
-                    </form>
+                        </>
+                      }
+                    />
                   </div>
                   </div>
                 </div>

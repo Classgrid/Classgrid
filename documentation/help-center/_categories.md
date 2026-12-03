@@ -6,7 +6,7 @@ categories:
     icon: Zap
     order: 1
   - slug: agent-mode
-    title: Agent mode
+    title: AI agent
     description: Files, images, reminders, websites, the Library and other everyday tasks in the main chat.
     icon: Bot
     order: 2
@@ -45,7 +45,7 @@ categories:
 | Order | Slug | Title | Description | Icon |
 |---|---|---|---|---|
 | 1 | getting-started | Getting started | Create your account, run your first chat, verify WhatsApp and pick a model. | Zap |
-| 2 | agent-mode | Agent mode | Files, images, reminders, websites, the Library and other everyday tasks in the main chat. | Bot |
+| 2 | agent-mode | AI agent | Files, images, reminders, websites, the Library and other everyday tasks in the main chat. | Bot |
 | 3 | project-mode | Project in Studio | Work on your GitHub code in the browser, review the AI's changes and deploy. | Code2 |
 | 4 | grids | Grids | Chats, groups, polls and sharing your AI chats with other people. | MessagesSquare |
 | 5 | whatsapp | WhatsApp | Call Classgrid AI on WhatsApp and get your results and files there. | Phone |

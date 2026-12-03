@@ -10,7 +10,7 @@ Sometimes you want to ask something without it staying in your chat list. An **I
 
 ## Start an Incognito chat
 
-1. In Agent mode, choose **Incognito chat**.
+1. In Studio, choose **Incognito chat**.
 2. The screen shows **"You're incognito"**.
 3. Type your message as usual.
 

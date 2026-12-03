@@ -20,7 +20,7 @@ const segmentLabelMap: Record<string, string> = {
 };
 
 const solutionLabels: Record<string, string> = {
-  "agent-mode": "Agent mode",
+  "agent-mode": "AI agent",
   "project-mode": "Project in Studio",
   grids: "Grids",
   "whatsapp-calls": "WhatsApp calls",

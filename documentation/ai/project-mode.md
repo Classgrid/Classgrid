@@ -71,7 +71,7 @@ Confirmed languages are **Python 3.13** and **Node 20 / TypeScript**, with a bro
 
 ## Moving a chat into a project
 
-Started something in Agent mode that turned into a coding job? Open the chat's menu, choose **Move to project**, then pick a project (or create a new one). The chat moves into that project and continues in Project. Each project keeps its own chats.
+Started something in a Studio chat that turned into a coding job? Open the chat's menu, choose **Move to project**, then pick a project (or create a new one). The chat moves into that project and continues in Project. Each project keeps its own chats.
 
 ## Learn more
 
