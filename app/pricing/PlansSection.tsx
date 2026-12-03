@@ -306,11 +306,10 @@ function CompareCell({ value }: { value: CompareValue }) {
   return <span>{value}</span>;
 }
 
-// The real top-up, from the feed: any amount between its minimum and maximum
+// The real top-up, from the feed: the fixed packs the app sells
 function TopUps({ topup }: { topup: TopupInfo }) {
   const presets = useMemo(() => {
-    const steps = [topup.min, 500, 1000, 2000, 5000, topup.max].filter((n) => n >= topup.min && n <= topup.max);
-    return Array.from(new Set(steps)).slice(0, 6);
+    return Array.from(new Set(topup.packs)).slice(0, 6);
   }, [topup]);
   const [amount, setAmount] = useState(presets[Math.min(1, presets.length - 1)]);
   const credits = topup.creditsPerInr ? Math.floor(amount * topup.creditsPerInr) : null;
@@ -344,7 +343,7 @@ function TopUps({ topup }: { topup: TopupInfo }) {
           Use it when you need it
         </p>
         <p className="mt-3 max-w-md text-[14px] leading-6 text-muted-foreground">
-          Top-ups are for the Pro and Max plans (the Free plan has none). Any amount from {inr(topup.min)} to {inr(topup.max)}, from Settings &gt; Billing on chat.classgrid.in.
+          Top-ups are for the Pro and Max plans (the Free plan has none). Choose a pack from Settings &gt; Billing on chat.classgrid.in.
           {topup.validityDays ? ` It lasts ${topup.validityDays} days.` : ""}
         </p>
       </div>

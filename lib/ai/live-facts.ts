@@ -127,7 +127,7 @@ function plansPart(feed: unknown): string[] | null {
     const rate = topup.creditsPerInr ? ` Each ₹1 gives ${topup.creditsPerInr.toLocaleString("en-IN")} AI credits.` : "";
     const days = topup.validityDays ? ` and stays valid for ${topup.validityDays} days` : "";
     lines.push(
-      `Top-ups (extra AI credits): ${who}${notFor}. Any amount from ${rupees(topup.min)} to ${rupees(topup.max)}.${rate} A top-up is used after the plan's limit runs out${days}.`
+      `Top-ups (extra AI credits): ${who}${notFor}. Packs of ${list(topup.packs.map(rupees))}.${rate} A top-up is used after the plan's limit runs out${days}.`
     );
   } else {
     lines.push(`Top-ups: only for the paid plans${paid.length ? ` (${list(paid)})` : ""}. Their current amounts are on ${PRICING_URL}.`);
