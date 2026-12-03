@@ -18,7 +18,7 @@ Plugins connect Classgrid AI to the apps you already use, like Gmail, Google Cal
 6. Sign in to that app and allow Classgrid AI to use it.
 7. When you come back, the app shows as connected.
 
-![AI Hub, Plugins, showing the list of apps to connect](SCREENSHOT:ai-hub-plugins)
+![AI Hub, Plugins & Integrations, with apps like Notion, Gmail and Google Drive](https://cdn.sanity.io/images/a4wk6kp5/production/17d0f0c7f8b76b04c2769a46b078791de784e2dd-1600x1000.png)
 
 ## Use it in chat
 
@@ -41,7 +41,7 @@ The agent uses **your** account in each app. An email sent with Gmail comes from
 - Each plugin does a set list of things. For example, **Google Calendar** can list and create events but can't move or cancel them, and **Vercel** can deploy but can't roll back or show build logs. See [Plugins](/docs/plugins) for the full list.
 - The **WhatsApp Business** plugin needs your own Meta app details, and sends from your business number, not the Classgrid number.
 - The agent can use your connected apps during a [WhatsApp call](/help-center/article/call-classgrid-ai-on-whatsapp) too.
-- For Project in Studio, GitHub is connected separately. See [Connect GitHub and install the app](/help-center/article/connect-github-and-install-the-app).
+- For Project, GitHub is connected separately. See [Connect GitHub and install the app](/help-center/article/connect-github-and-install-the-app).
 
 ## If it doesn't work
 

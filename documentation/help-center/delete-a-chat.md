@@ -37,7 +37,7 @@ You don't need to delete an Incognito chat. Closing it deletes it, and it can't 
 
 ## Projects in Project
 
-Deleting a project in Project (inside Studio) doesn't delete your code: "Its code stays on GitHub. Only the project here is deleted." To delete the code, delete the repo on GitHub.
+Deleting a project in Project doesn't delete your code: "Its code stays on GitHub. Only the project here is deleted." To delete the code, delete the repo on GitHub.
 
 ## If it doesn't work
 

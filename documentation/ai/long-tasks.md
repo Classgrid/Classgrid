@@ -1,7 +1,7 @@
 ---
 title: Long Tasks
 slug: long-tasks
-category: agent-mode
+category: agent-guide
 order: 9
 description: How Classgrid AI keeps working in the background for up to 48 hours, pausing and waking up until the job is done.
 ---

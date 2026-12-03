@@ -1,5 +1,5 @@
 // The download page's pictures for what Classgrid AI does on the computer itself (all on the green panel):
-// ScreenPicture (it operates the apps on the screen), BrowserPicture (the Studio browser) and DataPicture
+// ScreenPicture (it operates the apps on the screen), BrowserPicture (the built-in browser) and DataPicture
 // (data and charts, screen recording, video and audio). Each one is a small story drawn with divs: the white
 // cards are pieces of the app and of the computer, and they stay white in dark mode (explicit colours only).
 import React from "react";
@@ -147,7 +147,7 @@ export function ScreenPicture() {
   );
 }
 
-// ───────────────────────────── 2. The Studio browser (half) ─────────────────────────────
+// ───────────────────────────── 2. The built-in browser (half) ─────────────────────────────
 
 type OrderStatus = "Pending" | "Shipped" | "Delivered";
 
@@ -176,7 +176,7 @@ export function BrowserPicture() {
           <span className="truncate">Agent · Reading the page</span>
         </div>
 
-        {/* the Studio browser, on the supplier's orders page */}
+        {/* the built-in browser, on the supplier's orders page */}
         <Card className="w-full">
           <div className="flex items-center gap-2 border-b border-black/[0.07] bg-black/[0.035] px-3 pb-2.5 pt-4">
             <ArrowLeft aria-hidden className="size-3.5 shrink-0 text-black/60" />

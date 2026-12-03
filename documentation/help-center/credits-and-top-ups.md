@@ -25,7 +25,7 @@ Bigger jobs, longer chats and stronger models use more than short, simple questi
 1. Sign in at [chat.classgrid.in](https://chat.classgrid.in).
 2. Open **Settings** > **Usage** to see how much of your limits you've used and when they come back.
 
-![Settings, Usage, showing how much of your limits you've used](SCREENSHOT:settings-usage)
+![Settings, Usage, showing how much of your limits you've used](https://cdn.sanity.io/images/a4wk6kp5/production/ef40df373db68a8076a8210dbabdfa7b7d1614be-1600x1000.png "dark:https://cdn.sanity.io/images/a4wk6kp5/production/bbac39ba8bbc9a3670133cbaed5543cbb9603a96-1600x1000.png")
 
 ## Get more on Free
 

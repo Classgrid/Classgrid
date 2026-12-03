@@ -1,7 +1,7 @@
 ---
 title: Files and Documents
 slug: files-and-documents
-category: agent-mode
+category: agent-guide
 order: 3
 description: Upload PDFs, Office files, spreadsheets, images, voice notes and videos, and ask the agent to read, summarise or work with them.
 ---

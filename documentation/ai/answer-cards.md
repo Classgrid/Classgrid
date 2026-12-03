@@ -1,7 +1,7 @@
 ---
 title: Answer Cards
 slug: answer-cards
-category: agent-mode
+category: agent-guide
 order: 7
 description: The rich cards Classgrid AI can reply with, from charts and diagrams to quizzes, planners, live weather and mini widgets.
 ---

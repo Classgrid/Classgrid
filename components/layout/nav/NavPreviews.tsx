@@ -3,15 +3,15 @@
 // the way Cal.com's header cards show their product.
 //
 // Where the pictures come from (nothing here is invented):
-//   studio       components/download/StudioMotionDemo.tsx (the Studio window, its sidebar, steps and workspace tabs)
-//   agent        components/sections/ViewPlatformPreview.tsx (Agent mode) + content/solutions/agent-mode.json
+//   studio       components/download/StudioMotionDemo.tsx (the desktop app's window, its sidebar, steps and workspace tabs)
+//   agent        components/sections/StudioModePreview.tsx (the chat at chat.classgrid.in) + content/solutions/agent-mode.json
 //   project      content/solutions/project-mode.json + documentation/ai/project-mode.md (the editor and Agent panel)
 //   grids        content/solutions/grids.json (the poll) + documentation/ai/ai-in-grids.md
 //   whatsapp     content/solutions/whatsapp-calls.json
 //   research, documents, email, content, reminders   content/solutions/<page>.json (each page's first demo tab)
-//   desktop      components/download/DownloadHero.tsx (the two app icons) + the Studio window
+//   desktop      components/download/DownloadHero.tsx (the two app icons) + the desktop app's window
 //   code         components/download/pictures/code.tsx (Classgrid Code: my-shop, ThemeToggle.tsx, the Agent's steps)
-//   android      components/sections/ViewPlatformPreview.tsx (the Agent home) + the Google Play mark
+//   android      components/sections/ViewPlatformPreview.tsx (the agent's home screen) + the Google Play mark
 //   vscode       the Agent's steps from code.tsx, inside VS Code, with VS Code's own mark
 //   caseStudies  components/case-studies/CaseStudiesClient.tsx (the page's heading and its four filters)
 //
@@ -19,6 +19,8 @@
 // Purely presentational: no state, no data, and only the small marks that are already in public/.
 import React from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUp,
   Bell,
   Calendar,
@@ -46,6 +48,7 @@ import {
   Mic,
   MicOff,
   Minus,
+  PanelLeft,
   Paperclip,
   Phone,
   PhoneOff,
@@ -84,6 +87,8 @@ const FAINT = "text-[#6b7280]/70 dark:text-[#ededed]/45";
 const LINE = "border-[#d4d4d8] dark:border-white/[0.14]";
 const PAGE = "bg-[#fbfbf8] dark:bg-[#121212]";
 const SIDE = "bg-[#f8f8f4] dark:bg-[#181818]";
+// The desktop app's frame: its title bar and the right pane (client global.css: #efefea light, #181818 dark)
+const FRAME = "bg-[#efefea] dark:bg-[#181818]";
 const CARD = "bg-white dark:bg-[#1e1e1e]";
 const BUBBLE = "bg-[#f1f1ef] text-[#37352f] dark:bg-[#2C2C2C] dark:text-[#F0EFED]";
 const HOVER = "bg-[#eaeaea] dark:bg-[#262626]";
@@ -129,7 +134,7 @@ const bleed = (left: number, top: number, right = -18, bottom = -18): React.CSSP
 /** The desktop app's title bar: the mark, the menus and Windows' own buttons */
 function TitleBar() {
   return (
-    <div className={cn("flex h-8 shrink-0 items-center border-b pl-3", LINE, SIDE)}>
+    <div className={cn("flex h-8 shrink-0 items-center border-b pl-3", LINE, FRAME)}>
       <Mark className="size-3.5" />
       <div className="ml-2.5 flex items-center gap-3 text-[11.5px]">
         {["File", "Edit", "View", "Help"].map((m) => (
@@ -151,63 +156,6 @@ function TitleBar() {
   );
 }
 
-const STUDIO_NAV = [
-  { label: "New Chat", Icon: SquarePen },
-  { label: "Schedule", Icon: Calendar },
-  { label: "Library", Icon: Library },
-  { label: "Calls", Icon: Phone },
-  { label: "Project", Icon: CodeXml },
-];
-
-/** The Studio sidebar (StudioMotionDemo.tsx): the name, the rows, the project with its chats, the account */
-function StudioSide({ width = 168 }: { width?: number }) {
-  return (
-    <div className={cn("flex shrink-0 flex-col border-r text-[#111827] dark:text-[#b4b4b4]", LINE, SIDE)} style={{ width }}>
-      <div className="flex h-11 shrink-0 items-center px-3">
-        <span className="text-[17px] font-semibold tracking-tight text-black dark:text-white">Classgrid</span>
-        <Search className={cn("ml-auto size-3.5", MUTED)} />
-      </div>
-      <div className="mx-1.5 border-b border-[#d4d4d8]/50 pb-2 dark:border-white/[0.07]">
-        {STUDIO_NAV.map(({ label, Icon }) => (
-          <div key={label} className="flex h-6 items-center gap-2 rounded-sm pl-2.5 text-[11.5px] font-medium">
-            <Icon className="size-3.5 shrink-0" />
-            {label}
-          </div>
-        ))}
-      </div>
-      <div className="min-h-0 flex-1 overflow-hidden px-1.5 pt-1.5">
-        <div className={cn("flex items-center px-1.5 py-1 text-[10px] font-medium", FAINT)}>
-          <span className="flex-1">Projects</span>
-          <ListFilter className="size-3" />
-        </div>
-        <div className="flex h-6 items-center gap-2 rounded-md px-1.5 text-[11.5px]">
-          <Folder className="size-3.5 shrink-0" />
-          <span className="min-w-0 flex-1 truncate">waitlist-app</span>
-          <ChevronDown className={cn("size-3", MUTED)} />
-        </div>
-        <div className="pl-3">
-          <div className={cn("flex h-6 items-center rounded-md px-1.5 text-[11.5px] font-medium", HOVER)}>
-            <span className="min-w-0 flex-1 truncate">Build a waitlist page</span>
-          </div>
-          {[
-            ["Add dark mode to settings", "3h"],
-            ["Make image uploads faster", "1d"],
-          ].map(([title, time]) => (
-            <div key={title} className="flex h-6 items-center gap-1.5 px-1.5 text-[11.5px]">
-              <span className="min-w-0 flex-1 truncate">{title}</span>
-              <span className={cn("text-[10px]", MUTED)}>{time}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className={cn("flex shrink-0 items-center gap-2 border-t px-3 py-2", LINE)}>
-        <Mark className="size-5" />
-        <span className="min-w-0 flex-1 truncate text-[11.5px] font-medium">Classgrid</span>
-        <Bell className="size-3.5" />
-      </div>
-    </div>
-  );
-}
 
 /** The person's message */
 function Bubble({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -334,7 +282,7 @@ const FileRow = ({ name, meta }: { name: string; meta?: string }) => (
   </Row>
 );
 
-/** A chat in Agent mode with one question and its finished reply (the solution pages' demo chats) */
+/** A chat with one question and its finished reply (the solution pages' demo chats) */
 function AgentChat({
   title,
   crumb,
@@ -418,7 +366,7 @@ function StudioChat({ running = true }: { running?: boolean }) {
 /** Studio's workspace on the browser tab: the page that was built (StudioMotionDemo.tsx) */
 function StudioPane({ width, className }: { width?: number | string; className?: string }) {
   return (
-    <div className={cn("flex shrink-0 flex-col border-l", LINE, SIDE, className)} style={{ width }}>
+    <div className={cn("flex shrink-0 flex-col border-l", LINE, FRAME, className)} style={{ width }}>
       <div className={cn("flex h-9 shrink-0 items-center gap-0.5 border-b px-1.5 text-[11px]", LINE, MUTED)}>
         <span className="flex h-6 items-center gap-1 px-1.5">
           <FolderOpen className="size-3" />
@@ -453,7 +401,7 @@ function StudioPane({ width, className }: { width?: number | string; className?:
   );
 }
 
-/** Studio: the window with its sidebar, the chat, and the workspace on the localhost tab */
+/** The desktop app: the window with the icon strip, its sidebar, the chat, and the workspace on the localhost tab */
 const Studio: Scene = ({ w, h }) => {
   const side = w >= 600;
   const pane = w >= 440;
@@ -473,7 +421,7 @@ const Studio: Scene = ({ w, h }) => {
     <Win style={bleed(22, 20)}>
       <TitleBar />
       <div className="flex min-h-0 flex-1">
-        {side ? <StudioSide width={150} /> : null}
+        {side ? (<><AppStrip /><ChatSide desktop project /></>) : null}
         <StudioChat />
         {pane ? <StudioPane width={side ? 226 : "44%"} /> : null}
       </div>
@@ -481,15 +429,16 @@ const Studio: Scene = ({ w, h }) => {
   );
 };
 
-/** The web app's icon strip on the far left (StudioIconStrip.tsx, smaller): Home, Library, Calls, Project, a short
- *  line, Grids, Requests, Audit Logs, and the bell and the account at its foot. Black in dark, the sidebar's colour
- *  with a hairline in light */
-function WebStrip() {
+/** The icon strip on the far left of the app, on the website and in the desktop app (StudioIconStrip.tsx, smaller):
+ *  Home, Library, Calls, Project, a short line, Grids, Requests, Audit Logs, and the bell and the account at its foot.
+ *  Light: #e0e0d9 with a line on its right, icons #55554f, the open one #cacac1. Dark: black, icons #afafaf, the open
+ *  one #2a2a2a */
+function AppStrip() {
   const btn = "flex size-[22px] shrink-0 items-center justify-center rounded-[6px]";
-  const rest = cn(MUTED, "dark:text-[#afafaf]");
+  const rest = "text-[#55554f] dark:text-[#afafaf]";
   return (
-    <div className={cn(LINE, SIDE, "flex w-[30px] shrink-0 flex-col items-center gap-2 border-r py-1.5 dark:border-r-0 dark:bg-black")}>
-      <span className={cn(btn, HOVER, "dark:bg-[#2a2a2a]")}>
+    <div className="flex w-[30px] shrink-0 flex-col items-center gap-2 border-r border-[#0d0d0d]/[0.08] bg-[#e0e0d9] py-1.5 dark:border-r-0 dark:bg-black">
+      <span className={cn(btn, "bg-[#cacac1] text-[#0d0d0d] dark:bg-[#2a2a2a] dark:text-white")}>
         <House className="size-3" />
       </span>
       {[Library, Phone, CodeXml].map((Icon, i) => (
@@ -513,59 +462,82 @@ function WebStrip() {
   );
 }
 
-/** The web app's sidebar beside the strip: the name with search and switch, the two rows (New Chat, Schedule), then
- *  Conversations (the open chat is one of them) and Projects. No account row: it is at the strip's foot */
-function AgentSide() {
-  const head = cn(FAINT, "flex items-center px-1.5 py-1 text-[10px] font-medium dark:text-[#afafaf]");
+/** The app's sidebar beside the strip (StudioSidebar.tsx, smaller): the name, then search and the sidebar's own button
+ *  (the desktop app has its back and forward arrows first); New Chat and Schedule; then Conversations (the chats with
+ *  no project) and Projects. No account row: it is at the strip's foot. Light #efefea, dark #1a1a1a with a line */
+function ChatSide({ desktop = false, project = false }: { desktop?: boolean; project?: boolean }) {
+  const muted = "text-[#8a8a84] dark:text-[#afafaf]";
+  const head = "flex items-center px-1.5 pb-1 pt-0.5 text-[10px] font-medium text-[#8a8a84]/70 dark:text-[#afafaf]";
+  const row = "flex h-6 items-center rounded-[6px] px-1.5 text-[11.5px]";
+  const open = "bg-[#e3e3dd] font-medium text-black dark:bg-[#2c2c2c] dark:text-[#ededed]";
   return (
-    <div className={cn(LINE, SIDE, "flex w-[128px] shrink-0 flex-col border-r dark:border-white/[0.08] dark:bg-[#141414] dark:text-[#ededed]/80")}>
-      <div className="flex h-9 shrink-0 items-center gap-1.5 px-2.5">
-        <span className="mr-auto text-[14px] font-semibold tracking-tight text-black dark:text-[#ededed]">Classgrid</span>
-        <Search className={cn("size-3", MUTED)} />
-        <ChevronsUpDown className={cn("size-3", MUTED)} />
+    <div className="flex w-[128px] shrink-0 flex-col bg-[#efefea] text-black/[0.62] dark:border-r dark:border-white/[0.08] dark:bg-[#1a1a1a] dark:text-[#ededed]/80">
+      <div className="flex h-9 shrink-0 items-center pl-2.5 pr-1">
+        <span className="mr-auto text-[12.5px] font-semibold text-black dark:text-[#ededed]">Classgrid</span>
+        <span className={cn("flex items-center gap-1.5", muted)}>
+          {desktop ? (
+            <>
+              <ArrowLeft className="size-3" />
+              <ArrowRight className="size-3 opacity-40" />
+            </>
+          ) : null}
+          <Search className="size-3" />
+          <PanelLeft className="size-3" />
+        </span>
       </div>
-      <div className="mx-1.5 border-b border-[#d4d4d8]/50 pb-1.5 dark:border-white/[0.08]">
+      <div className="px-1 pb-2">
         {[
           { label: "New Chat", Icon: SquarePen },
           { label: "Schedule", Icon: Calendar },
         ].map(({ label, Icon }) => (
-          <div key={label} className="flex h-6 items-center gap-2 rounded-md px-1.5 text-[11.5px] font-medium">
-            <Icon className="size-3.5 shrink-0" />
+          <div key={label} className={cn(row, "gap-1.5")}>
+            <Icon className="size-3 shrink-0" />
             {label}
           </div>
         ))}
       </div>
-      <div className="min-h-0 flex-1 overflow-hidden px-1.5 pt-1.5">
+      <div className="min-h-0 flex-1 overflow-hidden px-1">
         <div className={head}>
           <span>Conversations</span>
           <ChevronDown className="ml-0.5 size-2.5" />
           <ListFilter className="ml-auto size-3" />
           <FolderPlus className="ml-1.5 size-3" />
         </div>
-        <div className={cn(HOVER, "flex h-6 items-center rounded-md px-1.5 text-[11.5px] font-medium text-black dark:bg-[#2a2a2a] dark:text-[#ededed]")}>
+        <div className={cn(row, !project && open)}>
           <span className="min-w-0 flex-1 truncate">Weekly sales report</span>
         </div>
-        <div className="flex h-6 items-center gap-1.5 px-1.5 text-[11.5px]">
+        <div className={cn(row, "gap-1.5")}>
           <span className="min-w-0 flex-1 truncate">Launch email draft</span>
-          <span className={cn("text-[10px]", MUTED)}>1d</span>
+          <span className={cn("text-[10px]", muted)}>1d</span>
         </div>
-        <div className={cn(head, "mt-1")}>Projects</div>
-        <div className="flex h-6 items-center gap-2 rounded-md px-1.5 text-[11.5px]">
-          <Folder className="size-3.5 shrink-0" />
-          <span className="min-w-0 flex-1 truncate">classgrid-hero</span>
-          <ChevronRight className={cn("size-3", MUTED)} />
+        <div className={cn(head, "mt-3")}>Projects</div>
+        <div className={cn(row, "gap-1.5", project ? "text-[#111827] dark:text-[#ededed]/80" : muted)}>
+          <Folder className="size-3 shrink-0" />
+          <span className="min-w-0 flex-1 truncate">{project ? "waitlist-app" : "classgrid-hero"}</span>
+          {project ? <ChevronDown className={cn("size-3", muted)} /> : <ChevronRight className={cn("size-3", muted)} />}
         </div>
+        {project ? (
+          <div className="pl-2">
+            <div className={cn(row, open)}>
+              <span className="min-w-0 flex-1 truncate">Build a waitlist page</span>
+            </div>
+            <div className={cn(row, "gap-1.5")}>
+              <span className="min-w-0 flex-1 truncate">Add dark mode to settings</span>
+              <span className={cn("text-[10px]", muted)}>3h</span>
+            </div>
+          </div>
+        ) : null}
       </div>
     </div>
   );
 }
 
-/** Studio's message box in an open chat, as the app draws it since 2026-12-03 (StudioMessageBox.tsx, smaller): the
- *  text on top, and one row under it: "+", the shield and the AI Hub sliders; the model with its thinking level, the
- *  mic and the round send button (greyed: the box is empty) */
+/** The message box under an open chat, as the app draws it (StudioMessageBox.tsx, smaller): flat, a black 10% edge
+ *  in light and #212121 with a hairline in dark; the text on top, and one row under it: "+", the shield and the AI Hub
+ *  sliders; the model with its thinking level, the mic and the round send button (greyed: the box is empty) */
 function StudioBox({ className }: { className?: string }) {
   return (
-    <div className={cn(LINE, "rounded-[18px] border bg-white shadow-sm dark:border-transparent dark:bg-[#212121] dark:shadow-[inset_0_0_1px_0_rgba(255,255,255,0.2)]", className)}>
+    <div className={cn("rounded-[18px] border border-black/[0.1] bg-white dark:border-0 dark:bg-[#212121] dark:shadow-[inset_0_0_1px_0_rgba(255,255,255,0.2)]", className)}>
       <div className={cn(MUTED, "px-3.5 pt-2.5 text-[12px] dark:text-[#afafaf]")}>Ask a question...</div>
       <div className={cn("flex items-center gap-2.5 px-3 pb-2 pt-2.5", MUTED)}>
         <Plus className="size-3.5" />
@@ -573,7 +545,7 @@ function StudioBox({ className }: { className?: string }) {
         <AiHubIcon className="size-3.5" />
         <span className="ml-auto flex items-center gap-1 text-[11px]">
           Auto
-          <span className={FAINT}>Normal</span>
+          <span className={FAINT}>Medium</span>
         </span>
         <Mic className="size-3.5" />
         <span className="flex size-5 items-center justify-center rounded-full bg-black text-white opacity-50 dark:bg-[#ededed] dark:text-black">
@@ -597,8 +569,8 @@ const Agent: Scene = ({ w, h }) => {
         <div className="flex min-h-0 flex-1">
           {side ? (
             <>
-              <WebStrip />
-              <AgentSide />
+              <AppStrip />
+              <ChatSide />
             </>
           ) : null}
           <AgentChat
@@ -639,7 +611,7 @@ function ProjectTerminal({ className }: { className?: string }) {
   );
 }
 
-/** Project in Studio: the editor with its Agent panel, and the pull request it opened (project-mode.json) */
+/** Project: the editor with its Agent panel, and the pull request it opened (project-mode.json) */
 const Project: Scene = ({ w, h }) => {
   const editor = w >= 600;
   const tall = h > 500;
@@ -1083,7 +1055,7 @@ function AppTiles({ className, style, vertical = false }: { className?: string; 
   );
 }
 
-/** Classgrid for desktop: the Studio window, with the two apps of the one download in front of it */
+/** Classgrid for desktop: the desktop app's window, with the two apps of the one download in front of it */
 const Desktop: Scene = ({ w, h }) => {
   if (h > 500) {
     return (
@@ -1098,7 +1070,7 @@ const Desktop: Scene = ({ w, h }) => {
       <Win style={bleed(22, 20)}>
         <TitleBar />
         <div className="flex min-h-0 flex-1">
-          {w >= 440 ? <StudioSide width={150} /> : null}
+          {w >= 440 ? (<><AppStrip /><ChatSide desktop project /></>) : null}
           <div className={cn("flex min-w-0 flex-1", w >= 600 && "pr-[236px]")}>
             <StudioChat running={false} />
           </div>
@@ -1215,7 +1187,7 @@ const Code: Scene = ({ w, h }) => {
   );
 };
 
-/** The Classgrid app on Android: the Agent home in a phone, and Google Play beside it */
+/** The Classgrid app on Android: the agent's home screen in a phone, and Google Play beside it */
 const Android: Scene = ({ w, h }) => {
   const tall = h > 500;
   const phoneW = tall ? 240 : Math.min(210, w * 0.5);

@@ -1,16 +1,16 @@
 ---
 title: Connect GitHub
 slug: connect-github
-category: project-mode
+category: project-guide
 order: 2
 description: Connect your GitHub account, install the Classgrid app, and create a project with or without a repo.
 ---
 
-Project, inside Studio, works on top of GitHub. Before you can open a project, you connect your GitHub account and install the Classgrid GitHub app on the repos you want to work on. Then you create a project and link it to a repo, or start without one and let the agent make the repo for you.
+Project works on top of GitHub. Before you can open a project, you connect your GitHub account and install the Classgrid GitHub app on the repos you want to work on. Then you create a project and link it to a repo, or start without one and let the agent make the repo for you.
 
 ## Step 1: Connect GitHub
 
-The first time you open Project (go to Studio and click **Project** in the left sidebar), you're asked to connect GitHub. Project needs your GitHub account: "Your code is only kept on GitHub, never on our servers."
+The first time you open Project (click **Project** in the icon strip on the far left), you're asked to connect GitHub. Project needs your GitHub account: "Your code is only kept on GitHub, never on our servers."
 
 1. Click **Connect GitHub**.
 2. Sign in to GitHub and allow access.

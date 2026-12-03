@@ -1,7 +1,7 @@
 ---
 title: Images
 slug: images
-category: agent-mode
+category: agent-guide
 order: 4
 description: Create images from a text description with Create image, and get better results with a few simple tips.
 ---

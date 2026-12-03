@@ -46,8 +46,8 @@ type PageProps = {
 
 /** The Solutions pages (their content lives in Sanity) */
 const SOLUTION_SLUGS = [
-  "agent-mode",
-  "project-mode",
+  "agent-guide",
+  "project-guide",
   "grids",
   "whatsapp-calls",
   "research",

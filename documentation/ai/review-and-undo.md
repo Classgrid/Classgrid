@@ -1,7 +1,7 @@
 ---
 title: Review and Undo
 slug: review-and-undo
-category: project-mode
+category: project-guide
 order: 4
 description: Check every file the agent changed, reject what you don't want, or put the project back the way it was.
 ---

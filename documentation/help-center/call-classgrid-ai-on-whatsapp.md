@@ -27,7 +27,7 @@ This is a WhatsApp call, not a normal phone call. Dialling the number from your 
 
 - **Quick questions** are answered live. The AI can use your connected apps, like Gmail, Google Calendar, Google Drive, Notion, GitHub and Vercel.
 - If an answer takes more than about 90 seconds, it's sent to you on WhatsApp instead.
-- **Bigger jobs**, like writing a report, are saved as a task for after the call. Coding work goes into Project in Studio.
+- **Bigger jobs**, like writing a report, are saved as a task for after the call. Coding work goes into Project.
 
 ## After you hang up
 

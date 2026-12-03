@@ -1,7 +1,7 @@
 ---
 title: Publish a Website
 slug: publish-a-website
-category: agent-mode
+category: agent-guide
 order: 6
 description: Ask the agent to build a website and put it live at yourname.sites.classgrid.in, all in one chat.
 ---
@@ -18,7 +18,7 @@ Classgrid AI can build a website for you and put it live on the internet in one 
 
 <callout type="info">
 
-Publishing works in **Studio** chats only. It is not available in Project chats or in tasks started from a WhatsApp call or an email. To put a site from Project online, use the Vercel plugin. See [Deploy with Vercel](/docs/deploy-with-vercel).
+Publishing works only in a chat outside Project. It is not available in Project chats or in tasks started from a WhatsApp call or an email. To put a site from Project online, use the Vercel plugin. See [Deploy with Vercel](/docs/deploy-with-vercel).
 
 </callout>
 
@@ -70,8 +70,8 @@ Anything you publish is public. Anyone with the link can see it, so do not put p
 
 | You need… | Use |
 |---|---|
-| A quick site live in minutes | Publishing from a Studio chat (this page) |
-| Your code kept in GitHub with every change reviewed | [Project in Studio](/docs/project-mode) |
+| A quick site live in minutes | Publishing from a chat (this page) |
+| Your code kept in GitHub with every change reviewed | [Project](/docs/project-guide) |
 | Hosting on your own Vercel account | [Deploy with Vercel](/docs/deploy-with-vercel) |
 
 ## FAQ
@@ -79,7 +79,7 @@ Anything you publish is public. Anyone with the link can see it, so do not put p
 <details>
 <summary>Can I publish from Project?</summary>
 
-No. Classgrid's `sites.classgrid.in` hosting works in Studio chats only. In Project, connect the Vercel plugin and ask the agent to deploy. See [Deploy with Vercel](/docs/deploy-with-vercel).
+No. Classgrid's `sites.classgrid.in` hosting works only in chats outside Project. In Project, connect the Vercel plugin and ask the agent to deploy. See [Deploy with Vercel](/docs/deploy-with-vercel).
 
 </details>
 

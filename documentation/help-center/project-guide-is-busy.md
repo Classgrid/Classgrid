@@ -1,6 +1,6 @@
 ---
 title: Why does it say Project is busy?
-slug: project-mode-is-busy
+slug: project-guide-is-busy
 category: troubleshooting
 order: 3
 summary: Project can only run a set number of editors at once; wait a few minutes and try again.
@@ -22,7 +22,7 @@ Your code is safe. It's kept on GitHub, and nothing is lost.
 
 ## While you wait
 
-- Use a **Studio** chat for questions, research or files. Go back to the Studio chat and click **New Chat**.
+- Use a chat for questions, research or files: click **Home** in the icon strip on the far left, then **New Chat**.
 - Read your code or pull requests on GitHub.
 
 ## Other loading messages
@@ -44,4 +44,4 @@ Your code is safe. It's kept on GitHub, and nothing is lost.
 
 If you keep seeing the busy message for a long time, contact us from the [support page](/support).
 
-Full details: [Project in Studio](/docs/project-mode).
+Full details: [Project](/docs/project-guide).

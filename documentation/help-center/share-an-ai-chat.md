@@ -14,7 +14,7 @@ summary: Use Share Grid to invite up to 4 people in total into one AI chat to wr
 2. In the chat header, tap the **Share Grid** icon. (It's an icon with no text.)
 3. The **Invite people** panel opens.
 
-![The Share Grid Invite people panel showing People 2 of 4](SCREENSHOT:share-grid)
+![The Share Grid panel with Copy invite link, Add from Grids and Invite](https://cdn.sanity.io/images/a4wk6kp5/production/24d4b08ebf41b82b1bbb4db1bce46a9adad7d27b-1600x1000.png)
 
 ## Invite people
 

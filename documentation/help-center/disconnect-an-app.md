@@ -15,7 +15,7 @@ You can disconnect any app at any time. After that, the agent can no longer use 
 3. Tap the connected app.
 4. Tap **Disconnect**.
 
-![AI Hub, Plugins, with a connected app open](SCREENSHOT:ai-hub-plugins)
+![AI Hub, Plugins & Integrations, with apps like Notion, Gmail and Google Drive](https://cdn.sanity.io/images/a4wk6kp5/production/17d0f0c7f8b76b04c2769a46b078791de784e2dd-1600x1000.png)
 
 ## What happens after you disconnect
 

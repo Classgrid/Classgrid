@@ -12,7 +12,7 @@ This guide takes you from a new account to your first real result in a few minut
 
 1. Go to [chat.classgrid.in](https://chat.classgrid.in).
 2. Create your account and sign in.
-3. You land on the Studio home screen, with a greeting and a message box that says "Ask anything, analyse a file, or schedule a task…".
+3. You land on the home screen, with a greeting and a message box that says "Ask anything, analyse a file, or schedule a task…".
 
 You start on the **Free** plan, which costs nothing. When you need more, move to **Pro** or **Max** from **Settings** > **Billing**. See [Plans and top-ups](/docs/credits-and-top-ups).
 
@@ -76,13 +76,13 @@ This is a WhatsApp voice call, not a normal phone call. A regular phone call wil
 
 | Want to… | Read |
 |---|---|
-| See everything the chat agent can do | [AI agent](/docs/agent-mode) |
+| See everything the chat agent can do | [AI agent](/docs/agent-guide) |
 | Pick a different AI model | [Choose a model](/docs/choose-a-model) |
 | Set a daily reminder | [Schedules and reminders](/docs/schedules-and-reminders) |
 | Let the agent work for hours in the background | [Long tasks](/docs/long-tasks) |
 | Hand off a task by email | [Email the agent](/docs/email-the-agent) |
 | Teach the AI how you like answers | [Skills and custom instructions](/docs/skills-and-custom-instructions) |
-| Work on your code with GitHub | [Project in Studio](/docs/project-mode) |
+| Work on your code with GitHub | [Project](/docs/project-guide) |
 | Chat and share an AI chat with friends | [Grids](/docs/grids) |
 
 ## FAQ

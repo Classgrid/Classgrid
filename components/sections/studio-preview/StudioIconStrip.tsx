@@ -1,9 +1,12 @@
-// The icon strip on the far left of the Classgrid web app (chat.classgrid.in, from 768px up), drawn from the app's own
-// code: client AgentSidebar.tsx (#cg-icon-strip), SidebarFooterUser.tsx (the bell and the account at its foot) and
-// styles/chat-dark.css. 52px wide, full height; 36px buttons with 10px corners, 18px icons and 16px gaps: Home,
-// Library, Calls, Project, a short line, then Grids, Requests and Audit Logs; the bell and the account's picture at
-// the foot. Dark: a black strip, grey icons, the open one white on dark grey. Light: the sidebar's own colour with a
-// hairline on its right. The website only: the desktop app has no strip (its sidebar keeps these as rows).
+// The icon strip on the far left of the Classgrid app (chat.classgrid.in and the desktop app, from 768px up), drawn
+// from the app's own code: client AgentSidebar.tsx (#cg-icon-strip), SidebarFooterUser.tsx (the bell and the account
+// at its foot) and styles/chat-dark.css section 4. 52px wide, full height; 36px buttons with 10px corners, 18px icons
+// and 16px gaps: Home, Library, Calls, Project, a short line, then Grids, Requests and Audit Logs; the bell and the
+// account's picture at the foot.
+// Dark: a black strip with no line beside it, icons #afafaf, white on #1f1f1f when hovered and on #2a2a2a when open.
+// Light: Classgrid's warm grey, one step darker than the sidebar (#e0e0d9) with a 8% line on its right, icons #55554f,
+// hovered #d5d5cd, open #cacac1, both with a #0d0d0d icon. The website and the desktop app both have it (the desktop
+// app since 2026-12-03); only Classgrid Code's panel has none.
 import { Bell, CodeXml, House, Library, Phone, Shield, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ClassgridLogoIcon } from "./ClassgridLogoIcon";
@@ -22,15 +25,15 @@ const PAGES = [
 ];
 
 const BUTTON = "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-[10px] transition-colors";
-const REST = "text-black/55 hover:bg-[#e3e3dd] hover:text-black dark:text-[#afafaf] dark:hover:bg-[#1f1f1f] dark:hover:text-white";
-const OPEN = "bg-[#e3e3dd] text-[#0d0d0d] dark:bg-[#2a2a2a] dark:text-white";
+const REST = "text-[#55554f] hover:bg-[#d5d5cd] hover:text-[#0d0d0d] dark:text-[#afafaf] dark:hover:bg-[#1f1f1f] dark:hover:text-white";
+const OPEN = "bg-[#cacac1] text-[#0d0d0d] dark:bg-[#2a2a2a] dark:text-white";
 
 /** active: the open section's label ("Home" on the chat screen) */
 export function StudioIconStrip({ className, active = "Home" }: { className?: string; active?: string }) {
   return (
     <div
       className={cn(
-        "w-[52px] shrink-0 flex-col items-center gap-4 border-r border-[#e8e8ea] bg-[#efefea] py-2 dark:border-r-0 dark:bg-black",
+        "w-[52px] shrink-0 flex-col items-center gap-4 border-r border-[#0d0d0d]/[0.08] bg-[#e0e0d9] py-2 dark:border-r-0 dark:bg-black",
         className,
       )}
     >

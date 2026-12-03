@@ -38,9 +38,9 @@ const CATEGORIES = [
     delay: 0.1,
   },
   {
-    title: "Studio & Project",
+    title: "Project & Code",
     value: "project-mode",
-    description: "Studio, Project, your repo, the code editor, pull requests, and deploys.",
+    description: "Project, your repo, the code editor, pull requests, and deploys.",
     icon: Terminal,
     delay: 0.15,
   },

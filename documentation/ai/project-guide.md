@@ -1,12 +1,12 @@
 ---
-title: Project in Studio
-slug: project-mode
-category: project-mode
+title: Project
+slug: project-guide
+category: project-guide
 order: 1
-description: Project, inside Studio, is a full code editor in your browser, linked to your GitHub, with the Classgrid agent built in.
+description: Project is a full code editor in your browser, linked to your GitHub, with the Classgrid agent built in.
 ---
 
-Project (Classgrid Code) is a real code editor that runs in your browser, with the Classgrid agent working beside you. It is an item in Studio's left sidebar, not a separate mode. You open a GitHub repo, ask the agent to build, fix or explain things, review every change it makes, and send the work back to GitHub as a pull request.
+Project (Classgrid Code) is a real code editor that runs in your browser, with the Classgrid agent working beside you. You open it from the icon strip on the far left of chat.classgrid.in. You open a GitHub repo, ask the agent to build, fix or explain things, review every change it makes, and send the work back to GitHub as a pull request.
 
 ## What Project is for
 
@@ -19,8 +19,7 @@ Project (Classgrid Code) is a real code editor that runs in your browser, with t
 ## Open Project
 
 1. Open chat.classgrid.in and sign in.
-2. Go to **Studio**. See [Studio Mode](/docs/studio-mode).
-3. In Studio's left sidebar, click **Project**.
+2. In the icon strip on the far left, click **Project**.
 
 Project's page is [chat.classgrid.in/c/studio/project](https://chat.classgrid.in/c/studio/project).
 
@@ -71,7 +70,7 @@ Confirmed languages are **Python 3.13** and **Node 20 / TypeScript**, with a bro
 
 ## Moving a chat into a project
 
-Started something in a Studio chat that turned into a coding job? Open the chat's menu, choose **Move to project**, then pick a project (or create a new one). The chat moves into that project and continues in Project. Each project keeps its own chats.
+Started something in a chat that turned into a coding job? Open the chat's menu, choose **Move to project**, then pick a project (or create a new one). The chat moves into that project and continues in Project. Each project keeps its own chats.
 
 ## Learn more
 

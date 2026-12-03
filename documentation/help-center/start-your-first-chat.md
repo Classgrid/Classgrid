@@ -16,7 +16,7 @@ Classgrid AI is an agent, not just a chatbot. You ask in plain words, and it pic
 4. Watch the steps appear as the agent works. It may search the web, open pages, run code or build files before it answers.
 5. Read the answer. Ask a follow-up, ask for changes, or tap a suggested next question.
 
-![An answer in the chat with the steps the agent took](SCREENSHOT:chat-answer)
+![A chat in Classgrid AI with the agent's answer as a table](https://cdn.sanity.io/images/a4wk6kp5/production/96a338df440f18a492695ea3ce2d89002148b307-1600x1000.png)
 
 ## Good first things to try
 
@@ -45,4 +45,4 @@ Use an **Incognito chat**. It is not saved to your history. See [Use Incognito c
 - If the agent stops because you reached your plan's limit, see [Out of credits](/help-center/article/out-of-credits).
 - If the page seems stuck, reload it and send your message again.
 
-Learn more in [AI agent](/docs/agent-mode).
+Learn more in [AI agent](/docs/agent-guide).

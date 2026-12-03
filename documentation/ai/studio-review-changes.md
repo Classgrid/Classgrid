@@ -1,12 +1,12 @@
 ---
 title: Review Changes
 slug: studio-review-changes
-category: studio-mode
+category: studio-guide
 order: 5
 description: See exactly what the agent changed in each answer, keep it or throw it away, in the Review tab.
 ---
 
-Before every answer in a project, Classgrid takes a snapshot of your code. So in Studio Mode you can see exactly what the agent changed, and put any file back the way it was.
+Before every answer in a project, Classgrid takes a snapshot of your code. So in the side pane beside the chat you can see exactly what the agent changed, and put any file back the way it was.
 
 ## The "files changed" box
 
@@ -84,7 +84,7 @@ Files the agent created in that answer are removed.
 
 ## Undo a whole answer
 
-Undo puts the **whole project** back to how it was before an answer, including any later changes. In Studio, do it from Project:
+Undo puts the **whole project** back to how it was before an answer, including any later changes. From a chat, do it in Project:
 
 1. Hide the pane, then click **Open** at the top right of the chat. The chat opens in Project.
 2. Click **Undo** in the answer's files changed box, and confirm.
@@ -95,7 +95,7 @@ If you only want to remove some files, use **Reject file** in the Review tab ins
 
 ## When changes can't be reviewed
 
-Snapshots are kept while your project's code is ready on Classgrid. After you leave Studio for about 30 minutes, the working copy is removed, and the next time the project downloads fresh from GitHub. Older answers then can't be reviewed or rejected: *"This answer's changes can't be reviewed anymore."*
+Snapshots are kept while your project's code is ready on Classgrid. After you leave the project for about 30 minutes, the working copy is removed, and the next time the project downloads fresh from GitHub. Older answers then can't be reviewed or rejected: *"This answer's changes can't be reviewed anymore."*
 
 The Review tab also lists only the answers you've seen since you last opened the page. Push your work before you leave.
 

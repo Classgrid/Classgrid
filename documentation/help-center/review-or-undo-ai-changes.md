@@ -1,12 +1,14 @@
 ---
 title: How do I review or undo the AI's changes?
 slug: review-or-undo-ai-changes
-category: project-mode
+category: project-guide
 order: 3
 summary: Check each file the agent changed, reject what you don't want, or undo a whole answer.
 ---
 
 Every time the agent answers in Project, Classgrid takes a snapshot of your project. You can check what changed, reject single files, or undo a whole answer.
+
+![The agent saving its work as a pull request](https://cdn.sanity.io/images/a4wk6kp5/production/6274dc281a09462c917faf3e3224efa2b6b038bb-1600x1000.png)
 
 ## The "files changed" box
 

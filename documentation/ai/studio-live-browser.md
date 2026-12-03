@@ -1,12 +1,12 @@
 ---
 title: The Live Browser
 slug: studio-live-browser
-category: studio-mode
+category: studio-guide
 order: 3
-description: A real browser in Studio Mode that you and the agent share. The agent opens sites, clicks, types and takes screenshots; you can use it too.
+description: A real browser in the side pane beside the chat that you and the agent share. The agent opens sites, clicks, types and takes screenshots; you can use it too.
 ---
 
-The **Browser** tab in Studio Mode is a real browser (Chrome) running for you in the cloud. The agent can use it like a person would, and you can watch every step. You can also click and type in it yourself, for example to sign in.
+The **Browser** tab in the side pane beside the chat is a real browser that you and the agent share. At chat.classgrid.in it is a browser (Chrome) running for you in the cloud; in the desktop app it is the app's built-in browser, on your computer. The agent can use it like a person would, and you can watch every step. You can also click and type in it yourself, for example to sign in.
 
 ## What the agent can do
 
@@ -65,7 +65,7 @@ You and the agent share the same browser, so when a site needs you to sign in, *
 
 If a page blocks the agent, for example with a captcha or a login wall, it stops and tells you instead of trying to get around it.
 
-Your sign-ins are remembered in your browser, across all your Studio chats.
+Your sign-ins are remembered in your browser, across all your chats.
 
 ## Each chat has its own page
 
@@ -80,7 +80,7 @@ The agent can test the app you're building:
 2. It runs the server in the background (you'll see it in the **Terminal** tab) and opens it at `localhost` in the live browser.
 3. Now it can click through your app, check the design and fix what's broken.
 
-Only your own Studio can reach your dev server. It needs a project open, and the server must be started in the same chat.
+Only your own live browser can reach your dev server. It needs a project open, and the server must be started in the same chat.
 
 ## When the browser closes
 
@@ -101,7 +101,7 @@ The browser keeps running while you use it. After about **30 minutes** with nobo
 <details>
 <summary>Is the browser running on my computer?</summary>
 
-No. It runs in the cloud, just for you. You see it live in the Browser tab.
+At chat.classgrid.in, no: it runs in the cloud, just for you, and you see it live in the Browser tab. In the desktop app, yes: the Browser tab is the app's built-in browser.
 
 </details>
 
@@ -115,6 +115,6 @@ No. Each person has their own browser, and their own sign-ins.
 <details>
 <summary>Can I use the live browser in Project?</summary>
 
-No, the live browser is only in the Studio chat. In Project, go back to the Studio chat to use it.
+No, the live browser is only in the side pane beside a chat. In Project, go back to your chat to use it.
 
 </details>

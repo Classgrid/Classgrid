@@ -1,7 +1,7 @@
 ---
 title: Email the Agent
 slug: email-the-agent
-category: agent-mode
+category: agent-guide
 order: 10
 description: Hand Classgrid AI a task by email to agent@classgrid.in, and let the agent send emails with files for you.
 ---
@@ -35,7 +35,7 @@ Files attached to your email are passed to the agent, so it can read them just l
 
 ### Where the task shows up
 
-A task started by email is created as a project in Project, so you can find its chat there (go to Studio and click **Project** in the left sidebar). See [Project in Studio](/docs/project-mode).
+A task started by email is created as a project in Project, so you can find its chat there (click **Project** in the icon strip on the far left). See [Project](/docs/project-guide).
 
 ## Add more to a running task
 
@@ -45,7 +45,7 @@ You can also add details on WhatsApp while a task is running. See [Long tasks](/
 
 ## Let the agent send emails for you
 
-In any Studio chat, you can ask the agent to send an email. It sends it from **agent@classgrid.in**, and it can attach files it made or files you gave it.
+In any chat, you can ask the agent to send an email. It sends it from **agent@classgrid.in**, and it can attach files it made or files you gave it.
 
 Examples:
 

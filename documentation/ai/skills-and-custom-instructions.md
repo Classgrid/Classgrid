@@ -1,7 +1,7 @@
 ---
 title: Skills and Custom Instructions
 slug: skills-and-custom-instructions
-category: agent-mode
+category: agent-guide
 order: 12
 description: Teach Classgrid AI how you like answers, tell it about yourself, and add your own skills.
 ---

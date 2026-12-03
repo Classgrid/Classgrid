@@ -3,15 +3,19 @@
 export const PROJECT = "classgrid-hero";
 export const CHAT_TITLE = "Add a pricing section";
 
-export type SidebarChat = { title: string; time: string; active?: boolean };
+export type SidebarChat = { title: string; time?: string; active?: boolean };
 export type SidebarFolder = { name: string; open: boolean; chats: SidebarChat[]; more?: number };
 
-// Chats with no project: the "Conversations" section at the top of the sidebar's chat list, above "Projects"
+// The sidebar's chat list, in the app's order (client AgentSidebar.tsx): Pinned, Conversations (the chats with no
+// project), Mastero projects, Projects. A pinned chat shows a chat bubble before its name and no time.
+export const PINNED: SidebarChat[] = [{ title: "Team weekly sync notes" }];
+
 export const CONVERSATIONS: SidebarChat[] = [
   { title: "Weekly sales report", time: "2h" },
   { title: "Launch email draft", time: "1d" },
 ];
 
+// Mastero projects (on the computer and in the cloud, with GitHub as the master copy): their own section
 export const MASTERO_FOLDERS: SidebarFolder[] = [
   {
     name: PROJECT,

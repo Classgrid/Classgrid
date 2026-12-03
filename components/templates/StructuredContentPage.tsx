@@ -140,8 +140,8 @@ const LEFT_NAV = [
   {
     section: "Classgrid AI",
     items: [
-      { label: "AI agent", href: "/solutions/agent-mode", icon: School },
-      { label: "Project in Studio", href: "/solutions/project-mode", icon: Cpu },
+      { label: "AI agent", href: "/solutions/agent-guide", icon: School },
+      { label: "Project", href: "/solutions/project-guide", icon: Cpu },
       { label: "Grids", href: "/solutions/grids", icon: GraduationCap },
       { label: "WhatsApp calls", href: "/solutions/whatsapp-calls", icon: BookOpen },
       { label: "Research & data", href: "/solutions/research", icon: Target },

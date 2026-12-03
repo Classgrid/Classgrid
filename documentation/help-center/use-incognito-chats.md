@@ -1,7 +1,7 @@
 ---
 title: How do I use Incognito chats?
 slug: use-incognito-chats
-category: agent-mode
+category: agent-guide
 order: 6
 summary: Start a chat that isn't saved to your history and is deleted when you close it.
 ---
@@ -10,7 +10,7 @@ An **Incognito chat** is a private, short-lived chat. It isn't saved to your his
 
 ## Steps
 
-1. In Studio, choose **Incognito chat**.
+1. On a new chat, click the ghost icon (**Incognito chat**) at the top right.
 2. The screen shows **"You're incognito"**.
 3. Type your message as usual.
 

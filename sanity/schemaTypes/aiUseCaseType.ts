@@ -96,7 +96,7 @@ export const aiUseCaseType = defineType({
       type: 'object',
       fields: [
         defineField({ name: 'label', title: 'Label', type: 'string' }),
-        defineField({ name: 'href', title: 'Link', type: 'string', description: 'For example /solutions/agent-mode' }),
+        defineField({ name: 'href', title: 'Link', type: 'string', description: 'For example /solutions/agent-guide' }),
       ],
     }),
     defineField({ name: 'order', title: 'Order', type: 'number' }),

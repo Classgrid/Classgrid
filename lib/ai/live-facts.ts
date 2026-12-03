@@ -157,8 +157,9 @@ function desktopPart(desktop: DesktopFacts | null): string[] {
   return lines;
 }
 
-const MODES_LINE =
-  "Modes: Classgrid AI has one mode, Studio, on the website, in the desktop app and in the extension. What used to be Agent mode is now part of Studio: never describe Agent as a separate mode. Chats without a project are called Conversations. Project (the AI code editor for GitHub projects) is an item in Studio's left sidebar, at https://chat.classgrid.in/c/studio/project (old /c/project links open there). Project has been inside Studio on the website and in the desktop app since version 1.0.26 (16 November 2026). Never describe Project as a separate mode.";
+// Classgrid has no modes: one AI agent, available in several places (owner's rule, 2026-12-03)
+const ONE_AGENT_LINE =
+  "No modes: Classgrid has no modes. Classgrid AI is one AI agent, and the same agent is available on the web at https://chat.classgrid.in, in the Classgrid desktop app (which has a built-in browser), in the Classgrid extension for VS Code and other editors, in Classgrid Code (a code editor built on VS Code with the agent built in, installed with the desktop app) and in the Classgrid phone app. When someone asks 'which mode', 'what modes', or about an 'Agent mode', 'Studio mode' or 'Project mode', answer that Classgrid has no modes: it is one AI agent, and name the places above where it is available. Never call any of these places, or any part of Classgrid AI, a mode (dark mode and light mode are display settings and can be named as they are). In a chat, the agent can work in a real browser while you watch, in a side pane with Browser, Files and Terminal tabs. Chats without a project are called Conversations. Project (the AI code editor for your GitHub projects) is in the left sidebar on the website and in the desktop app, at https://chat.classgrid.in/c/studio/project (old /c/project links open there).";
 
 // The phone app: classgrid.in offers no phone download (no store link, no app file), so none is given
 const PHONE_LINE =
@@ -175,7 +176,7 @@ export function formatLiveFacts(feed: unknown, desktop: DesktopFacts | null): st
     ...(plans ?? []),
     "",
     ...desktopPart(desktop),
-    MODES_LINE,
+    ONE_AGENT_LINE,
     PHONE_LINE,
   ].join("\n");
 }

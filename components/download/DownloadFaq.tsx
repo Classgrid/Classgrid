@@ -15,7 +15,7 @@ const QUESTIONS = [
   },
   {
     q: "What do I get in one install?",
-    a: "Two apps: Classgrid, with Studio mode for chats, projects and helpers, and Classgrid Code, a code editor built on VS Code with the Agent next to your code.",
+    a: "Two apps: Classgrid, the desktop app with a built-in browser, for chats, projects and helpers, and Classgrid Code, a code editor built on VS Code with the Agent next to your code.",
   },
   {
     q: "Do I need a second login for Classgrid Code?",
@@ -23,7 +23,7 @@ const QUESTIONS = [
   },
   {
     q: "Where are my chats kept?",
-    a: "Your Studio mode chats stay on your computer. Mastero keeps a project in sync with GitHub.",
+    a: "Your chats in the desktop app stay on your computer. Mastero keeps a project in sync with GitHub.",
   },
   {
     q: "Does the app update itself?",

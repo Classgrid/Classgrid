@@ -14,7 +14,7 @@ Classgrid AI can answer with many AI models. Most people leave it on **Auto**, w
 2. Pick a model from the list, or open **More models** to see the rest.
 3. Send your message. That message is answered by the model you picked.
 
-![The model picker open, showing Auto and the model list](SCREENSHOT:model-picker)
+![The model picker open, showing Auto, Claude and DeepSeek models](https://cdn.sanity.io/images/a4wk6kp5/production/38dc1e7519ef76170b8b9a00e311a22760b9f878-1600x1000.png)
 
 ## Which one should I pick?
 

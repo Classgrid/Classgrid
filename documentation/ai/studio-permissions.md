@@ -1,18 +1,18 @@
 ---
 title: Permissions
 slug: studio-permissions
-category: studio-mode
+category: studio-guide
 order: 4
 description: Choose how often the agent asks before it acts, and answer the permission card to allow, block or skip a step.
 ---
 
-In Studio, including Project, you decide how much the agent can do without asking. Pick a mode with the **shield**, and answer the **permission card** when the agent asks.
+In your chats, and in Project, you decide how much the agent can do without asking. Pick a permission mode with the **shield**, and answer the **permission card** when the agent asks.
 
 ## The shield
 
-The shield sits in the chat box, to the left of the model picker, once a chat has started. Hover over it to see the mode: *"Permissions: [mode]"*. Click it to change.
+The shield sits in the chat box, to the left of the model picker, once a chat has started. Hover over it to see the permission mode: *"Permissions: [mode]"*. Click it to change.
 
-| Mode | What it means |
+| Permission mode | What it means |
 |---|---|
 | **Request Review** | *"Every command asks you first."* |
 | **Default** | *"Asks before sensitive actions."* |
@@ -27,7 +27,7 @@ The shield hides when the chat column is very narrow. Make the chat wider, or ma
 
 </callout>
 
-## What asks in each mode
+## What asks in each permission mode
 
 ✅ = runs without asking · ❓ = asks you first
 
@@ -47,11 +47,11 @@ The shield hides when the chat column is very narrow. Make the chat wider, or ma
 
 Commands started in the background, like a dev server, follow the same rules as other commands.
 
-Helpers follow the same mode, and their permission cards show in the same chat. See [Helpers and the scratchpad](/docs/studio-browser-helpers).
+Helpers follow the same permission mode, and their permission cards show in the same chat. See [Helpers and the scratchpad](/docs/studio-browser-helpers).
 
 <callout type="warning">
 
-**File changes never ask, in any mode.** The agent can create and edit files freely. Use the **Review** tab to check them and reject what you don't want. See [Review changes](/docs/studio-review-changes).
+**File changes never ask, in any permission mode.** The agent can create and edit files freely. Use the **Review** tab to check them and reject what you don't want. See [Review changes](/docs/studio-review-changes).
 
 </callout>
 
@@ -105,7 +105,7 @@ The agent always knows what you chose:
 
 If your answer can't be sent, the card comes back with *"Could not send your answer"*. The card also goes away when the agent's answer ends.
 
-## Which mode should I use?
+## Which permission mode should I use?
 
 - **Default** is right for most people: everyday commands run, but the agent asks before installing, deleting, pushing, opening websites or typing into pages.
 - **Request Review** if you want to see every command before it runs.

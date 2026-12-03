@@ -69,7 +69,7 @@ function Tile({
 
 /* ═════════════════════════════════════════════ Our name ═════════════════════════════════════════════ */
 
-const PRODUCT_NAMES = ["Classgrid AI", "Classgrid Code", "Studio mode"];
+const PRODUCT_NAMES = ["Classgrid AI", "Classgrid Code", "Classgrid extension"];
 const RIGHT_FORMS = ["Classgrid", "Classgrid AI", "Classgrid Code"];
 const WRONG_FORMS = ["ClassGrid", "Class Grid", "classgrid", "CLASSGRID", "Class-grid", "Classgrid.ai"];
 

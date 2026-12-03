@@ -1,7 +1,7 @@
 ---
 title: How do I email a task to the agent?
 slug: email-a-task-to-the-agent
-category: agent-mode
+category: agent-guide
 order: 8
 summary: Send an email to agent@classgrid.in from your account email and the agent works on it in the background.
 ---
@@ -25,7 +25,7 @@ The inbox is checked about every 45 seconds. You get a short automatic reply, an
 
 ## Where to find the work
 
-A task started by email is created as a project in **Project** (in Studio's left sidebar), so you can find its chat there. Tasks run for up to **48 hours**.
+A task started by email is created as a project in **Project** (in the icon strip on the far left), so you can find its chat there. Tasks run for up to **48 hours**.
 
 ## Add more to a running task
 
@@ -33,7 +33,7 @@ Send another email from your account email. It adds to the task that is already 
 
 ## Let the agent send emails for you
 
-In any Studio chat, ask the agent to send an email. It sends from **agent@classgrid.in** and can attach files:
+In any chat, ask the agent to send an email. It sends from **agent@classgrid.in** and can attach files:
 
 - "Make this report a PDF and email it to priya@example.com."
 - "Email me the meeting notes with the slides attached."

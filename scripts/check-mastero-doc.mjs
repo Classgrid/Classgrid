@@ -1,4 +1,4 @@
-// Checks the Project Mode docs order and that the Mastero note is in the projects page.
+// Checks the order of the Project docs and that the Mastero note is in the projects page.
 // Run: node scripts/check-mastero-doc.mjs
 import dotenv from "dotenv";
 import { createClient } from "@sanity/client";
@@ -14,7 +14,7 @@ const client = createClient({
 });
 
 const docs = await client.fetch(
-  `*[_type == "apiDoc" && docsVersion == "ai" && category == "project-mode"] | order(coalesce(order, 999) asc, title asc) { title, "slug": slug.current, order }`
+  `*[_type == "apiDoc" && docsVersion == "ai" && category == "project-guide"] | order(coalesce(order, 999) asc, title asc) { title, "slug": slug.current, order }`
 );
 console.log(JSON.stringify(docs, null, 1));
 
