@@ -189,10 +189,6 @@ function bytesLabel(mb: number) {
   if (mb >= 1024) return `${num(mb / 1024)} GB`;
   return `${num(mb)} MB`;
 }
-function tokensLabel(t: number) {
-  if (t >= 1_000_000) return `${t % 1_000_000 ? (t / 1_000_000).toFixed(1) : t / 1_000_000}M tokens`;
-  return `${Math.round(t / 1000)}K tokens`;
-}
 // "1 week" / "week" -> "a week", "2 weeks" -> "every 2 weeks"
 function periodLabel(period: string | undefined) {
   const m = /^\s*(\d+)?\s*([a-z]+?)s?\s*$/i.exec(period || "month");
@@ -313,10 +309,10 @@ function buildCompare(plans: FeedPlan[]): CompareGroup[] {
         row("Claude models", (l) => cell(l.claudeUsageX ?? undefined, timesLabel)),
         row("Claude Fable", (l) => cell(l.fableSharePercent, (n) => `Up to ${n}% of Claude use`)),
         // (owner, 2026-12-04: the page must say what a plan really gets. Every plan gives the AI the whole chat: the
-        // latest messages word for word and everything older as a summary it can look up. The plan's number is only
-        // the most text those latest messages may hold, so it is shown as that, not as "the chat's memory")
+        // latest messages word for word and everything older as a summary it can look up. The plan's token number
+        // (32K, 128K, 400K) is only the most text those latest messages may hold, a size no chat reaches on Pro or
+        // Max. It was shown as "the chat's memory", then as its own row, and is now not shown at all: "just remove it".)
         row("Memory of a chat", (l) => (isNum(l.contextTokens) ? "Whole chat, older messages as a summary" : "")),
-        row("Latest messages kept word for word", (l) => cell(l.contextTokens, (n) => `Up to ${tokensLabel(n)}`)),
         row("Helpers working at once", (l) => cell(l.helpersPerChat, num)),
       ],
     },
