@@ -308,11 +308,11 @@ function buildCompare(plans: FeedPlan[]): CompareGroup[] {
         row("Usage a week", (l) => cell(l.weeklyUsageX ?? undefined, timesLabel)),
         row("Claude models", (l) => cell(l.claudeUsageX ?? undefined, timesLabel)),
         row("Claude Fable", (l) => cell(l.fableSharePercent, (n) => `Up to ${n}% of Claude use`)),
-        // (owner, 2026-12-04: the page must say what a plan really gets. Every plan gives the AI the whole chat: the
-        // latest messages word for word and everything older as a summary it can look up. The plan's token number
-        // (32K, 128K, 400K) is only the most text those latest messages may hold, a size no chat reaches on Pro or
-        // Max. It was shown as "the chat's memory", then as its own row, and is now not shown at all: "just remove it".)
-        row("Memory of a chat", (l) => (isNum(l.contextTokens) ? "Whole chat, older messages as a summary" : "")),
+        // (no row about a chat's memory: owner, 2026-12-04, "why is this both not getting removed". Every plan gives
+        // the AI the whole chat, the latest messages word for word and everything older as a summary, so there is
+        // nothing to compare between plans; and the plan's token number (32K, 128K, 400K) is only the most text those
+        // latest messages may hold, a size no chat reaches on Pro or Max. Both rows are gone: "Memory of a chat" and
+        // "Latest messages kept word for word".)
         row("Helpers working at once", (l) => cell(l.helpersPerChat, num)),
       ],
     },
