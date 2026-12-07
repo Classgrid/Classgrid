@@ -37,7 +37,9 @@ import { Badge } from "@/components/ui/badge";
 
 // The page is in English only (owner, 2026-12-07: "delete Hindi Marathi from it, keep only English"): its Hindi and
 // Marathi versions were removed from Sanity, so there is no language switch.
-const PDF_LINK = "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-EN.pdf";
+// The file name carries the date of the text it was built from: the CDN keeps a file for a long time and its cache
+// cannot be cleared from here, so a changed PDF gets a new name (the undated file is updated too).
+const PDF_LINK = "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-EN-2026-12-07.pdf";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   BookOpen,
