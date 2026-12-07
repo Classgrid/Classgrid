@@ -3,15 +3,15 @@ title: How do I upload and analyse files?
 slug: upload-and-analyse-files
 category: agent-guide
 order: 1
-summary: Attach up to 6 files to a message and ask the agent to read, summarise or work with them.
+summary: Attach files to a message and ask the agent to read, summarise or work with them.
 ---
 
-Classgrid AI can read PDFs, Word, PowerPoint, Excel, CSV, text files, images, audio and video. You can attach up to **6 files** to one message.
+Classgrid AI can read PDFs, Word, PowerPoint, Excel, CSV, text files, images, audio and video. In one message you can attach up to **[the number of files your plan allows](plan:files-per-message)**.
 
 ## Upload from your computer
 
 1. Click the paperclip (**Attach file**) in the message box. Or type `@` and pick **Add photos & files**.
-2. Choose up to 6 files.
+2. Choose your files: up to [the number of files your plan allows](plan:files-per-message) in one message.
 3. Type what you want, for example "Turn this PDF into clear notes", and send.
 
 ![The @ menu with Add photos & files, Add from library and Create image](https://cdn.sanity.io/images/a4wk6kp5/production/1e958fcd150148d3f7d4c6ff67cf3c4f30a17166-1600x1000.png)
@@ -46,7 +46,7 @@ For a YouTube video, just paste the link and ask for a summary.
 
 ## If it doesn't work
 
-- **More than 6 files?** Send the rest in your next message.
+- **More files than your plan allows in one message?** Send the rest in your next message.
 - **Photo is hard to read?** Use a clear, well-lit photo or scan.
 - **File is in Google Drive or Notion?** Connect that app first. See [Connect an app](/help-center/article/connect-an-app).
 

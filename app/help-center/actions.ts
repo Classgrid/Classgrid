@@ -1,6 +1,7 @@
 "use server";
 
 import { client } from "@/sanity/lib/client";
+import { fillPlanFacts } from "@/lib/pricing/plan-facts-live";
 
 export async function getInitialSupportData() {
   const [fetchedArticles, fetchedCategories] = await Promise.all([
@@ -49,8 +50,10 @@ export async function searchSupportArticles(query: string) {
   );
 }
 
+// (the article's text as the site shows it: a plan number in it comes from the live plans feed, it is never typed in
+// the article; lib/pricing/plan-facts.ts. Only an article that carries one asks for the feed.)
 export async function fetchArticleData(slug: string) {
-  return await client.fetch(
+  const article = await client.fetch(
     `*[_type == "helpArticle" && slug.current == $slug][0]{
       title,
       "category": category->title,
@@ -64,4 +67,8 @@ export async function fetchArticleData(slug: string) {
     }`,
     { slug }
   );
+  if (article && typeof article.markdownBody === "string") {
+    return { ...article, markdownBody: await fillPlanFacts(article.markdownBody) };
+  }
+  return article;
 }

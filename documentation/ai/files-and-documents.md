@@ -6,7 +6,7 @@ order: 3
 description: Upload PDFs, Office files, spreadsheets, images, voice notes and videos, and ask the agent to read, summarise or work with them.
 ---
 
-Classgrid AI can read the files you upload and work with them: summarise a long PDF, pull numbers out of a spreadsheet, describe an image or turn a voice note into text. You can attach up to 6 files to one message.
+Classgrid AI can read the files you upload and work with them: summarise a long PDF, pull numbers out of a spreadsheet, describe an image or turn a voice note into text. In one message you can attach up to [the number of files your plan allows](plan:files-per-message).
 
 ## File types it reads
 
@@ -26,7 +26,7 @@ Classgrid AI can read the files you upload and work with them: summarise a long 
 ### Upload from your computer
 
 1. Click the paperclip (**Attach file**) in the message box, or type `@` and pick **Add photos & files** ("Upload from computer").
-2. Choose up to **6 files** for one message.
+2. Choose your files: up to **[the number of files your plan allows](plan:files-per-message)** in one message.
 3. Type what you want and send.
 
 ### Reuse a file from your Library
@@ -84,7 +84,7 @@ Want to use a file from Google Drive, Notion or another app? Connect it as a [pl
 <details>
 <summary>How many files can I attach?</summary>
 
-Up to 6 files per message. You can add more in your next message.
+Up to [the number of files your plan allows](plan:files-per-message) per message. You can add more in your next message.
 
 </details>
 

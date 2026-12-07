@@ -12,8 +12,11 @@ import { DocsNavigation } from '@/components/docs/docs-navigation';
 import { DocsFAQItem, DocsFAQSummary } from '@/components/docs/docs-faq';
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CopyPageMenu } from '@/components/docs/copy-page-menu';
+import { fillPlanFacts } from '@/lib/pricing/plan-facts-live';
 
-// Kept for a day, and built again at once when a doc is published in Sanity (app/api/sync-embeddings/route.ts)
+// Kept for a day, and built again at once when a doc is published in Sanity (app/api/sync-embeddings/route.ts).
+// (A doc whose text carries a plan number is built again every 5 minutes, with the plans feed: the number is never
+// typed in the doc, lib/pricing/plan-facts.ts)
 export const revalidate = 86400;
 
 // No doc is built ahead: each is built on its first visit and then kept. (Without this function the server would
@@ -56,6 +59,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
   if (!doc) {
     notFound();
   }
+
+  // The doc's text as the site shows it: its plan numbers come from the live plans feed
+  const content: string | undefined = typeof doc.content === "string" ? await fillPlanFacts(doc.content) : undefined;
 
   const displayDate = new Date(doc.publishedAt || doc._createdAt);
   const updatedAt = new Date(doc._updatedAt);
@@ -105,9 +111,9 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
       <div 
         id="markdown-content-wrapper"
         className="docs-content max-w-none"
-        data-markdown={doc.content}
+        data-markdown={content}
       >
-        {doc.content ? (
+        {content ? (
           <ReactMarkdown 
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw, rehypeSlug]}
@@ -170,7 +176,7 @@ export default async function DocPage({ params }: { params: Promise<{ slug?: str
               ),
             }}
           >
-            {doc.content}
+            {content}
           </ReactMarkdown>
         ) : (
           <p className="text-slate-600 dark:text-zinc-400">This documentation page is currently empty.</p>

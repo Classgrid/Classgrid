@@ -36,7 +36,7 @@ Type `@` in the box to open a quick menu:
 | Capability | What it means | Learn more |
 |---|---|---|
 | **Web search** | Finds current news and facts, with numbered **[n]** citations. It can also open and read any link you give it. | [Web research](/docs/web-research) |
-| **Read files** | PDF, Word, PowerPoint, Excel, CSV, text, images, audio and video. Up to 6 files per message. | [Files and documents](/docs/files-and-documents) |
+| **Read files** | PDF, Word, PowerPoint, Excel, CSV, text, images, audio and video. Up to [the number of files your plan allows](plan:files-per-message) per message. | [Files and documents](/docs/files-and-documents) |
 | **Create images** | Makes a picture from your description. | [Images](/docs/images) |
 | **Code and data** | Writes and runs Python, JavaScript or shell code in a safe sandbox. Cleans data, draws charts, and makes Word, PowerPoint, Excel and PDF files. | [Code and data](/docs/code-and-data) |
 | **Publish a website** | Builds a site and puts it live at `yourname.sites.classgrid.in`. | [Publish a website](/docs/publish-a-website) |

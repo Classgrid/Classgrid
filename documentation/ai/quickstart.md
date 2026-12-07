@@ -35,7 +35,7 @@ Prefer talking? Click **Dictate** (the mic) in the message box and speak. Your w
 ## 3. Upload a file
 
 1. Click the paperclip (**Attach file**), or type `@` and pick **Add photos & files**.
-2. Choose up to 6 files. PDF, Word, PowerPoint, Excel, CSV, text, images, audio and video all work.
+2. Choose your files: up to [the number of files your plan allows](plan:files-per-message) in one message. PDF, Word, PowerPoint, Excel, CSV, text, images, audio and video all work.
 3. Ask something about them, for example "Turn this PDF into clear notes and 10 flashcards."
 
 Files you have uploaded before are in your [Library](/docs/library). Type `@` and pick **Add from library** to reuse one. More in [Files and documents](/docs/files-and-documents).

@@ -1,3 +1,5 @@
+import { planFactsAsWords } from "../pricing/plan-facts";
+
 export type PageContext = {
   path?: string;
   slug?: string;
@@ -146,9 +148,12 @@ export function normalizeText(input: unknown): string {
     .trim();
 }
 
+// Every text saved in the knowledge base passes through here (appendSection, mergeSections). A plan fact in a page's
+// text, "[the number of files your plan allows](plan:files-per-message)", is saved as its own words: the knowledge
+// base holds no plan number, the AI's numbers are the LIVE FACTS (lib/pricing/plan-facts.ts).
 function normalizeMultiLineText(input: unknown): string {
   if (typeof input !== "string") return "";
-  return input
+  return planFactsAsWords(input)
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
