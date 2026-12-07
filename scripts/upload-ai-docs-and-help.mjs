@@ -6,6 +6,12 @@
 //   node scripts/upload-ai-docs-and-help.mjs --check   the same, then sends the transaction to Sanity as a dry run
 //                                                       (Sanity checks it and commits nothing)
 //   node scripts/upload-ai-docs-and-help.mjs --write   writes it
+//   ... --only <id,id,...>                              with any of the three: limits the run to these documents (the
+//                                                       ids as this script prints them, comma separated). Only their
+//                                                       creates and changes (and their drafts, and the old document a
+//                                                       renamed one replaces) go into the transaction; every other
+//                                                       document is left exactly as it is, and the report says how
+//                                                       many were left out. An id no seed uploads stops the run.
 //
 // Ids: a docs page is doc-ai-<slug> (type apiDoc), a help article help-article-<slug>, a help category
 // help-cat-<slug> (the slug from _categories.md). Only the fields the seeds carry are set; everything else a live
@@ -24,6 +30,11 @@ import { sanityClient, readSeeds, readCategories } from "./lib/docs-seeds.mjs";
 
 const WRITE = process.argv.includes("--write");
 const CHECK = process.argv.includes("--check");
+// --only <id,id,...> (or --only=<id,id,...>): the documents the run is limited to; null = all of them
+const onlyAt = process.argv.findIndex((a) => a === "--only" || a.startsWith("--only="));
+const onlyArg = onlyAt < 0 ? null : process.argv[onlyAt].startsWith("--only=") ? process.argv[onlyAt].slice(7) : process.argv[onlyAt + 1] || "";
+const ONLY = onlyArg === null ? null : new Set(onlyArg.split(",").map((s) => s.trim()).filter(Boolean));
+const included = (id) => !ONLY || ONLY.has(id);
 const client = sanityClient();
 const now = new Date().toISOString();
 
@@ -138,12 +149,25 @@ const liveBySlug = await client.fetch(
 for (const t of targets) {
   const hits = liveBySlug.filter((d) => d._type === t.type && d.slug === t.owned.slug.current);
   if (hits.length > 1) fail(`${hits.map((h) => h._id).join(" and ")} both have the address ${t.owned.slug.current}`);
-  if (hits.length) t.id = hits[0]._id;
+  if (hits.length && hits[0]._id !== t.id) {
+    t.usualId = t.id;
+    t.id = hits[0]._id;
+  }
 }
 const seen = new Map();
 for (const t of targets) {
   if (seen.has(t.id)) fail(`${t.file || t.id} and ${seen.get(t.id)} both upload ${t.id}`);
   seen.set(t.id, t.file || t.id);
+}
+// --only: every id in it must be one a seed uploads (a mistyped id must not pass as "nothing to do")
+if (ONLY) {
+  if (!ONLY.size) fail("--only needs the ids of the documents, comma separated");
+  const unknown = [...ONLY].filter((id) => !seen.has(id));
+  const hint = (id) => {
+    const t = targets.find((x) => x.usualId === id);
+    return t ? `${id} (${t.file} uploads as ${t.id})` : id;
+  };
+  if (unknown.length) fail(`--only names ${unknown.map(hint).join(", ")}: no seed uploads ${unknown.length > 1 ? "these ids" : "this id"}`);
 }
 
 // ── What is live ─────────────────────────────────────────────────────────────────────────────────
@@ -156,8 +180,22 @@ const live = Object.fromEntries(liveList.map((d) => [d._id, d]));
 const tx = client.transaction();
 const report = { create: [], update: [], same: [], draft: [], delete: [] };
 const plannedRef = {}; // help article id -> the category it will point at
+// Left out by --only: counted for the report, never put in the transaction
+const left = { create: 0, update: 0, draft: 0, delete: 0, same: 0 };
+// (the old documents whose new one is outside --only: they stay, for a full run to delete)
+const oldOutside = Object.entries(RENAMED).filter(([newId]) => !included(newId)).map(([, oldId]) => oldId);
 
 for (const t of targets) {
+  if (!included(t.id)) {
+    const differs = (doc) => Object.entries(t.owned).some(([p, v]) => !same(get(doc, p), v));
+    const cur = live[t.id];
+    const draft = live[`drafts.${t.id}`];
+    if (!cur) left.create++;
+    else if (differs(cur)) left.update++;
+    else left.same++;
+    if (draft && differs(draft)) left.draft++;
+    continue;
+  }
   if (t.type === "helpArticle") plannedRef[t.id] = t.owned.category._ref;
   const cur = live[t.id];
   const oldId = RENAMED[t.id];
@@ -213,7 +251,9 @@ for (const t of targets) {
 }
 
 // ── Deleting the old documents ───────────────────────────────────────────────────────────────────
-const deleting = new Set(oldIds.filter((id) => live[id]).flatMap((id) => [id, ...(live[`drafts.${id}`] ? [`drafts.${id}`] : [])]));
+const withDraft = (id) => [id, ...(live[`drafts.${id}`] ? [`drafts.${id}`] : [])];
+const deleting = new Set(oldIds.filter((id) => live[id] && !oldOutside.includes(id)).flatMap(withDraft));
+left.delete = oldOutside.filter((id) => live[id]).flatMap(withDraft).length;
 const deleteAfter = []; // referenced by live documents this upload re-points: deleted in the second transaction
 for (const id of deleting) {
   const refs = await client.fetch(`*[references($id)]{_id, _type, "ref": category._ref}`, { id });
@@ -231,23 +271,26 @@ for (const id of deleting) {
 for (const id of deleting) if (!deleteAfter.includes(id)) tx.delete(id);
 
 // ── Nothing may be left on an old category or with a duplicate address ──────────────────────────
+// (with --only, the old documents left for a full run are known ones, not strays, and only the addresses of the
+// documents in the run are checked)
+const knownIds = [...targetIds, ...[...deleting], ...oldOutside, ...oldOutside.map((id) => `drafts.${id}`)];
 const strays = await client.fetch(`*[_type == "apiDoc" && category in $cats && !(_id in $ids)]._id`, {
   cats: OLD_DOC_CATEGORIES,
-  ids: [...targetIds, ...[...deleting]],
+  ids: knownIds,
 });
 const strayDrafts = strays.filter((id) => !(id.startsWith("drafts.") && targetIds.includes(id.slice(7))));
 if (strayDrafts.length) fail(`these docs still have an old category and no seed: ${strayDrafts.join(", ")}`);
-const slugs = targets.filter((t) => t.type !== "helpCategory").map((t) => t.owned.slug.current);
+const slugs = targets.filter((t) => t.type !== "helpCategory" && included(t.id)).map((t) => t.owned.slug.current);
 const clashes = await client.fetch(
   `*[_type in ["apiDoc", "helpArticle"] && slug.current in $slugs && !(_id in $ids) && !(_id in path("drafts.**"))]{_id, "slug": slug.current}`,
-  { slugs, ids: [...targetIds, ...[...deleting]] }
+  { slugs, ids: knownIds }
 );
 if (clashes.length) fail(`another document already uses the address of a seed: ${clashes.map((c) => `${c._id} (${c.slug})`).join(", ")}`);
 
 // Live documents with no seed: left as they are
 const unseeded = await client.fetch(
   `*[((_type == "apiDoc" && docsVersion == "ai") || _type in ["helpArticle", "helpCategory"]) && !(_id in $ids) && !(_id in path("drafts.**"))]._id`,
-  { ids: [...targetIds, ...[...deleting]] }
+  { ids: knownIds }
 );
 
 // ── Report, then write ───────────────────────────────────────────────────────────────────────────
@@ -257,6 +300,12 @@ const list = (title, rows) => {
 };
 console.log(WRITE ? "WRITING to Sanity." : CHECK ? "Dry run, checked by Sanity: nothing is written." : "Dry run: nothing is written. Add --write to write it.");
 console.log(`Dataset: ${process.env.NEXT_PUBLIC_SANITY_DATASET}. Seeds: ${targets.filter((t) => t.type === "apiDoc").length} docs pages, ${targets.filter((t) => t.type === "helpArticle").length} help articles, ${categories.length} help categories.`);
+if (ONLY) {
+  console.log(`\nLIMITED by --only to ${ONLY.size} document${ONLY.size > 1 ? "s" : ""}: ${[...ONLY].join(" ")}`);
+  console.log(
+    `Left out and not touched (${targets.length - ONLY.size} seeds): ${left.create} to create, ${left.update} to update, ${left.draft} drafts to bring in line, ${left.delete} to delete, ${left.same} already the same. The create, update, draft, delete and "already the same" lists below are only the documents in the run.`
+  );
+}
 list("Create", report.create);
 list("Update (fields that change)", report.update);
 list("Drafts brought in line", report.draft);
@@ -293,7 +342,7 @@ if (!ops) {
     // The renamed documents kept their created date (their place in lists)?
     for (const [newId, oldId] of Object.entries(RENAMED)) {
       const was = live[oldId]?._createdAt;
-      if (!was) continue;
+      if (!was || !included(newId)) continue;
       const nowDoc = await client.getDocument(newId);
       if (nowDoc && nowDoc._createdAt !== was) console.log(`  Note: ${newId} has the created date ${nowDoc._createdAt}, not ${was}`);
     }
