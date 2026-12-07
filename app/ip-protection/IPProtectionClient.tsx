@@ -581,7 +581,7 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
   );
 }
 
-function SectionHeading({ icon: Icon, title }: { icon: React.ElementType; title: string }) {
+function SectionHeading({ icon: Icon, title }: { icon: LucideIcon; title: string }) {
   return (
     <div className="mb-4 flex items-center gap-3">
       <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-white/10">

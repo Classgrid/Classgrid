@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "Intellectual Property Protection Policy",
     description:
       "How Classgrid protects its intellectual property through copyright, trade secrets and its trademarks, why it has not sought a patent, and why its public code repository is not open source.",
-    slug: "ip-protection",
+    path: "/ip-protection",
   });
 }
 
