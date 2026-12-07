@@ -23,13 +23,6 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ThemeModeSwitcher } from "@/components/layout/ThemeModeSwitcher";
 import {
   Table,
@@ -42,7 +35,9 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-type Language = "en" | "hi" | "mr";
+// The page is in English only (owner, 2026-12-07: "delete Hindi Marathi from it, keep only English"): its Hindi and
+// Marathi versions were removed from Sanity, so there is no language switch.
+const PDF_LINK = "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-EN.pdf";
 
 const ICON_MAP: Record<string, LucideIcon> = {
   BookOpen,
@@ -67,15 +62,7 @@ interface IPProtectionClientProps {
 
 export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
   const [activeSection, setActiveSection] = useState("purpose");
-  const [lang, setLang] = useState<Language>("en");
-
-  const pdfLinks: Record<Language, string> = {
-    en: "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-EN.pdf",
-    hi: "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-HI.pdf",
-    mr: "https://cdn.classgrid.in/our_ip_policy/Classgrid-IP-Protection-Policy-MR.pdf",
-  };
-
-  const currentDoc = dataByLang[lang];
+  const currentDoc = dataByLang.en;
   if (!currentDoc) return null;
 
   const s = currentDoc.content;
@@ -83,7 +70,7 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
     ...sec,
     icon: ICON_MAP[sec.iconName] || BookOpen,
   }));
-  const industryExamples = currentDoc.industryExamples;
+  const industryExamples = currentDoc.industryExamples ?? [];
   const protectionMethods = currentDoc.protectionMethods.map((pm) => ({
     ...pm,
     icon: ICON_MAP[pm.iconName] || Shield,
@@ -149,22 +136,6 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <Select
-              value={lang}
-              onValueChange={(value) => setLang(value as Language)}
-            >
-              <SelectTrigger className="h-8 w-fit gap-2 rounded-lg bg-white px-3 py-1.5 font-medium dark:bg-white/5">
-                <Globe className="h-4 w-4 text-slate-400" />
-                <SelectValue>
-                  {lang === "en" ? "English" : lang === "hi" ? "हिंदी" : "मराठी"}
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="en">English</SelectItem>
-                <SelectItem value="hi">हिंदी</SelectItem>
-                <SelectItem value="mr">मराठी</SelectItem>
-              </SelectContent>
-            </Select>
             <div className="hidden sm:block">
               <ThemeModeSwitcher />
             </div>
@@ -174,7 +145,7 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
               asChild
               className="hidden sm:flex items-center gap-1.5"
             >
-              <a href={pdfLinks[lang]} target="_blank" rel="noopener noreferrer">
+              <a href={PDF_LINK} target="_blank" rel="noopener noreferrer">
                 <Printer className="h-3.5 w-3.5" />
                 {s.print}
               </a>
@@ -343,12 +314,19 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
           <section id="why-no-patent" className="mb-12 scroll-mt-24">
             <SectionHeading icon={FileText} title={sections[2]?.title ?? ""} />
 
-            <h3 className="mb-3 mt-6 text-base font-semibold text-slate-800 dark:text-white">
-              {s.p3_1}
-            </h3>
-            <p className="mb-4 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
-              {s.p3_1_desc}
-            </p>
+            {/* A heading or paragraph with no text in Sanity is left out, and so is the table of examples when it has
+                no rows (the page has none since 2026-12-07), so nothing empty is drawn. */}
+            {s.p3_1 && (
+              <h3 className="mb-3 mt-6 text-base font-semibold text-slate-800 dark:text-white">
+                {s.p3_1}
+              </h3>
+            )}
+            {s.p3_1_desc && (
+              <p className="mb-4 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                {s.p3_1_desc}
+              </p>
+            )}
+            {industryExamples.length > 0 && (
             <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white dark:border-white/5 dark:bg-transparent">
               <Table>
                 <TableHeader>
@@ -383,37 +361,56 @@ export function IPProtectionClient({ dataByLang }: IPProtectionClientProps) {
                 </TableBody>
               </Table>
             </div>
+            )}
 
-            <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
-              {s.p3_2}
-            </h3>
-            <div className="rounded-xl border border-amber-200/60 bg-amber-50/50 p-4 dark:border-amber-500/10 dark:bg-amber-500/5">
-              <p className="whitespace-pre-line text-sm leading-relaxed text-amber-900 dark:text-amber-200">
-                {s.p3_2_desc}
+            {s.p3_2 && (
+              <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
+                {s.p3_2}
+              </h3>
+            )}
+            {s.p3_2_desc && (
+              <div className="rounded-xl border border-amber-200/60 bg-amber-50/50 p-4 dark:border-amber-500/10 dark:bg-amber-500/5">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-amber-900 dark:text-amber-200">
+                  {s.p3_2_desc}
+                </p>
+              </div>
+            )}
+
+            {s.p3_3 && (
+              <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
+                {s.p3_3}
+              </h3>
+            )}
+            {s.p3_3_desc && (
+              <p className="mb-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                {s.p3_3_desc}
               </p>
-            </div>
+            )}
 
-            <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
-              {s.p3_3}
-            </h3>
-            <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
-              {s.p3_3_desc}
-            </p>
-
-            <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
-              {s.p3_4}
-            </h3>
-            <p className="mb-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
-              {s.p3_4_desc}
-            </p>
-            <ul className="mb-4 list-inside list-disc space-y-1.5 text-[15px] text-slate-700 dark:text-slate-200">
-              {(s.executionList ?? []).map((item: string, idx: number) => (
-                <li key={idx}>{item}</li>
-              ))}
-            </ul>
-            <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
-              {s.p3_4_outro}
-            </p>
+            {s.p3_4 && (
+              <h3 className="mb-3 mt-8 text-base font-semibold text-slate-800 dark:text-white">
+                {s.p3_4}
+              </h3>
+            )}
+            {s.p3_4_desc && (
+              <p className="mb-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                {s.p3_4_desc}
+              </p>
+            )}
+            {(s.executionList ?? []).length > 0 && (
+              <ul className="mb-4 list-inside list-disc space-y-1.5 text-[15px] text-slate-700 dark:text-slate-200">
+                {(s.executionList ?? []).map((item: string, idx: number) => (
+                  <li key={idx}>{item}</li>
+                ))}
+              </ul>
+            )}
+            {/* (the sentence after the list is p3_3_outro in Sanity; the page only ever read p3_4_outro, which does not
+                exist there, so that sentence was never shown) */}
+            {(s.p3_3_outro || s.p3_4_outro) && (
+              <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                {s.p3_3_outro || s.p3_4_outro}
+              </p>
+            )}
           </section>
 
           {/* Section 4: How Protected */}

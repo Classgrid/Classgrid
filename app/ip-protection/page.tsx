@@ -8,7 +8,8 @@ import { client } from "@/sanity/lib/client";
 // the webhook does not fire for.
 export const revalidate = 3600;
 
-const IP_PROTECTION_QUERY = `*[_type == "ipProtectionPage"]{
+// (the page is in English only since 2026-12-07)
+const IP_PROTECTION_QUERY = `*[_type == "ipProtectionPage" && language == "en"]{
   language,
   content,
   sections,
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata({
     title: "Intellectual Property Protection Policy",
     description:
-      "How Classgrid protects its intellectual property through copyright, trade secrets, trademark, and MSME registration — and why SaaS products are not patented.",
+      "How Classgrid protects its intellectual property through copyright, trade secrets and its trademarks, why it has not sought a patent, and why its public code repository is not open source.",
     slug: "ip-protection",
   });
 }
