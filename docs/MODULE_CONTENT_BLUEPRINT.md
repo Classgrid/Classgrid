@@ -231,7 +231,7 @@ C:\Users\nikhi\OneDrive\Documents\classgrid_marketting
 Sanity credentials:
 - projectId: a4wk6kp5
 - dataset: production
-- token: REMOVED
+- token: SANITY_API_WRITE_TOKEN from .env.local (never write the token itself in a file)
 
 INSTRUCTIONS:
 
