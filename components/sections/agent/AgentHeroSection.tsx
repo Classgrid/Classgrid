@@ -5,14 +5,15 @@ import { cn } from "@/lib/utils";
 const CHAT_APP_URL = "https://chat.classgrid.in";
 const ICON_BASE = "https://cdn.classgrid.in/classgrid_intgration";
 
-// Codex shows "Trusted by top teams" + monochrome logos. We show the model makers the agent really runs
-// (same logo files as the app's model picker), turned black like a wordmark strip.
-const MODEL_MAKERS = [
-  { name: "Claude", src: `${ICON_BASE}/Claude_AI_symbol.svg` },
+// Provider marks use the supplied brand assets, rendered monochrome for each theme.
+const MODEL_MAKERS: { name: string; src: string; className?: string }[] = [
+  { name: "Anthropic", src: "https://cdn.classgrid.in/companies_llogo/Anthropic-Icon--Streamline-Svg-Logos.svg" },
   { name: "Google", src: `${ICON_BASE}/google.svg` },
   { name: "OpenAI", src: `${ICON_BASE}/chatgpt-light_(1).svg` },
-  { name: "Meta", src: `${ICON_BASE}/Meta_Platforms_logo.svg` },
-  { name: "Mistral", src: `${ICON_BASE}/mistral-ai-icon.svg` },
+  { name: "AWS", src: "https://cdn.classgrid.in/companies_llogo/Amazon_Web_Services_Logo.svg" },
+  { name: "xAI", src: "https://cdn.classgrid.in/companies_llogo/x-ai-logo-dark.svg" },
+  { name: "Moonshot", src: "https://cdn.classgrid.in/companies_llogo/moonshot.svg" },
+  { name: "DeepSeek", src: "https://api-docs.deepseek.com/img/logo.svg" },
 ];
 
 // Fine grain, like the brushed texture on the Codex hero
@@ -150,22 +151,31 @@ export function AgentHeroSection({
 
         {/* "Trusted by top teams" strip */}
         {showModelStrip ? (
-        <div className="cgh-rise mt-24 w-full md:mt-[110px]" style={{ animationDelay: "0.55s" }}>
+        <div className="cgh-rise mt-24 w-full text-[#0d0d0d] md:mt-[110px]" style={{ animationDelay: "0.55s" }}>
           <p className="text-lg text-black/85 md:text-[22px]">Powered by leading AI models</p>
-          <ul className="mx-auto mt-10 flex max-w-[1600px] flex-wrap items-center justify-center gap-x-5 gap-y-5 sm:gap-x-12 sm:gap-y-8 md:mt-14 lg:justify-between lg:px-6">
-            {MODEL_MAKERS.map((maker) => (
-              <li key={maker.name} className="flex items-center gap-2 text-[18px] font-semibold tracking-[-0.02em] sm:gap-3 sm:text-[26px] md:text-[32px]">
-                <span className="flex h-6 w-6 items-center justify-center overflow-hidden sm:h-8 sm:w-8 md:h-10 md:w-10">
+          {/* Row 1: first five, spread full width. Row 2: the rest (Moonshot, DeepSeek...), centred below. */}
+          {[MODEL_MAKERS.slice(0, 5), MODEL_MAKERS.slice(5)].filter((row) => row.length > 0).map((row, rowIdx) => (
+          <ul
+            key={rowIdx}
+            className={cn(
+              "mx-auto flex max-w-[1600px] flex-wrap items-center justify-center gap-x-5 gap-y-5 sm:gap-x-12 sm:gap-y-8",
+              rowIdx === 0 ? "mt-10 md:mt-14 lg:justify-between lg:px-6" : "mt-5 sm:mt-8 md:mt-10 lg:gap-x-24"
+            )}
+          >
+            {row.map((maker) => (
+              <li key={maker.name} className="flex shrink-0 items-center whitespace-nowrap gap-2 text-[18px] font-semibold tracking-[-0.02em] sm:gap-3 sm:text-[26px] md:text-[32px]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden sm:h-8 sm:w-8 md:h-10 md:w-10">
                   <img
                     src={maker.src}
                     alt=""
-                    className={cn("h-full w-full object-contain brightness-0")}
+                    className={cn("h-full w-full object-contain brightness-0", maker.className)}
                   />
                 </span>
                 {maker.name}
               </li>
             ))}
           </ul>
+          ))}
         </div>
         ) : null}
       </div>
