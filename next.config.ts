@@ -32,11 +32,18 @@ const nextConfig: NextConfig = {
       },
     ];
 
+    // A static page in public/ loses to the root dynamic route app/(legal)/[slug] for any single-segment
+    // path, so /debate-video 404s without this. The rewrite runs before route resolution and wins.
+    const staticPageRewrites = [
+      { source: "/debate-video", destination: "/debate-video/index.html" },
+    ];
+
     // Only proxy to external backend when REQUEST_DEMO_API_BASE_URL is set
     // Without it, the local app/api/request-demo/route.ts handles demos via MongoDB directly
-    if (!requestDemoApiBase) return aiRewrites;
+    if (!requestDemoApiBase) return [...staticPageRewrites, ...aiRewrites];
     
     return [
+      ...staticPageRewrites,
       ...aiRewrites,
       {
         source: "/api/request-demo",
