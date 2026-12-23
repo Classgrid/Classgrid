@@ -21,6 +21,7 @@ export const teamMemberType = defineType({
         list: [
           { title: 'CEO & Founder', value: 'CEO & Founder' },
           { title: 'Co-Founder', value: 'Co-Founder' },
+          { title: 'CFO', value: 'CFO' },
           { title: 'CTO', value: 'CTO' },
           { title: 'CMO', value: 'CMO' },
           { title: 'Lead Engineer', value: 'Lead Engineer' },
