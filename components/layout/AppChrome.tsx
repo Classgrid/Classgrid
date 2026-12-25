@@ -105,6 +105,9 @@ export function AppChrome({ children, chromeContent, latestReleaseDate, initialS
   const pathname = usePathname();
   const isStudioRoute = pathname.startsWith("/studio");
   const isAuthRoute = pathname === "/login" || pathname === "/logout" || pathname === "/onboarding" || pathname === "/ip-protection";
+  // /year-in-classgrid is a one-screen story with its own navigation: no site header above it, and the footer
+  // (with its light and dark switch) below it
+  const isYearRoute = pathname.startsWith("/year-in-classgrid");
   const [askAiOpen, setAskAiOpen] = useState(false);
   const [docsSearchOpen, setDocsSearchOpen] = useState(false);
   const [pageTitle, setPageTitle] = useState(chromeContent?.brandName || "Classgrid");
@@ -332,7 +335,8 @@ export function AppChrome({ children, chromeContent, latestReleaseDate, initialS
       <div className="flex min-h-screen">
         {/* ── Page column: normal document flow, shrinks when AI sidebar opens ── */}
         <div className="relative flex min-w-0 flex-1 flex-col">
-        <GlobalScrollProgress />
+        {!isYearRoute && <GlobalScrollProgress />}
+        {!isYearRoute && (
         <Suspense fallback={null}>
           <Navbar
             brandName={chromeContent?.brandName}
@@ -355,7 +359,8 @@ export function AppChrome({ children, chromeContent, latestReleaseDate, initialS
             sessionStatus={status}
           />
         </Suspense>
-        {pathname !== "/blog/unsubscribed" && pathname !== "/careers" && pathname !== "/brand" && pathname !== "/reviews" && !pathname.startsWith("/agent") && !pathname.startsWith("/plugins") && <RouteBreadcrumb />}
+        )}
+        {!isYearRoute && pathname !== "/blog/unsubscribed" && pathname !== "/careers" && pathname !== "/brand" && pathname !== "/reviews" && !pathname.startsWith("/agent") && !pathname.startsWith("/plugins") && <RouteBreadcrumb />}
         <SmoothScrollHandler />
         <main className={`flex-1 ${isDocsRoute ? '' : 'overflow-x-clip'}`}>{children}</main>
         {(
